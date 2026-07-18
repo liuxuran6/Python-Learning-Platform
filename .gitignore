@@ -38,13 +38,15 @@ frontend/build.log
 frontend/build2.log
 frontend/tsconfig.tsbuildinfo
 
-# ===== 运行时数据（不提交数据库和向量库） =====
+# ===== 运行时数据 =====
+# 数据库和向量缓存已提交仓库供开箱即用，其它临时数据仍排除
 *.db
 *.sqlite
 *.sqlite3
-data/app.db
-backend/data/app.db
-backend/data/chroma/
+# 但明确允许下面这些必须的数据文件（题库/讲解/视频/关卡/向量缓存）
+!backend/data/app.db
+!backend/data/chroma/
+!backend/data/chroma/**
 .uploads/
 
 # ===== 日志 =====
@@ -63,8 +65,6 @@ Thumbs.db
 # 早期设计稿和静态原型
 design/
 python-learning-platform/
-# 参考教材（有版权）
-资料/
 # 答辩演示相关
 答辩PPT.pptx
 create_ppt.js
