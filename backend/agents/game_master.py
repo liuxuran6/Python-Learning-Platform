@@ -185,34 +185,46 @@ class GameMasterAgent(BaseAgent):
         xp_earned = 0
         gems_earned = 0
         level_completed = False
+        already_completed = False  # 该 phase 是否已经完成过（幂等保护）
 
         if phase == "learn":
-            progress.learn_completed = True
-            progress.phase = "practice"
-            xp_earned = 10
+            if progress.learn_completed:
+                already_completed = True
+            else:
+                progress.learn_completed = True
+                progress.phase = "practice"
+                xp_earned = 10
         elif phase == "practice":
-            progress.practice_completed = True
-            progress.phase = "boss"
-            xp_earned = 20
+            if progress.practice_completed:
+                already_completed = True
+            else:
+                progress.practice_completed = True
+                progress.phase = "boss"
+                xp_earned = 20
         elif phase == "boss":
-            progress.boss_completed = True
-            progress.phase = "completed"
-            progress.completed_at = datetime.utcnow()
-            level_completed = True
-            xp_earned = 50
-            gems_earned = 10
-            self._unlock_next_level(student_id, level)
+            if progress.boss_completed:
+                # 重复完成 Boss：不重复奖励，不重复解锁，但返回 level_completed=True 供前端展示
+                already_completed = True
+                level_completed = True
+            else:
+                progress.boss_completed = True
+                progress.phase = "completed"
+                progress.completed_at = datetime.utcnow()
+                level_completed = True
+                xp_earned = 50
+                gems_earned = 10
+                self._unlock_next_level(student_id, level)
 
-            record = StudyRecord(
-                student_id=student_id,
-                level_id=level_id,
-                phase="boss",
-                action_type="level_complete",
-                kp=kp,
-                detail=f"完成关卡: {level.name}",
-                created_at=datetime.utcnow()
-            )
-            self.db.add(record)
+                record = StudyRecord(
+                    student_id=student_id,
+                    level_id=level_id,
+                    phase="boss",
+                    action_type="level_complete",
+                    kp=kp,
+                    detail=f"完成关卡: {level.name}",
+                    created_at=datetime.utcnow()
+                )
+                self.db.add(record)
 
         self.db.commit()
         self.db.refresh(progress)
@@ -226,7 +238,8 @@ class GameMasterAgent(BaseAgent):
             "next_phase": progress.phase,
             "xp_earned": xp_earned,
             "gems_earned": gems_earned,
-            "level_completed": level_completed
+            "level_completed": level_completed,
+            "already_completed": already_completed
         }
 
     def check_unlock(self, student_id: int, level_id: int) -> bool:

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
@@ -28,6 +28,14 @@ interface CodeMeta {
 }
 
 export default function BossPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg-base-secondary)] flex items-center justify-center"><div className="w-10 h-10 border-4 border-[var(--bg-brand)] border-t-transparent rounded-full animate-spin" /></div>}>
+      <BossPageInner />
+    </Suspense>
+  );
+}
+
+function BossPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isReviewMode = searchParams.get('review') === '1';

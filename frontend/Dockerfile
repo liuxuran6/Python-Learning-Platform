@@ -2,9 +2,9 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# 安装依赖
+# 安装依赖（包含 devDeps，Next.js build 需要 TypeScript / Tailwind 等）
 COPY package.json package-lock.json ./
-RUN npm ci --only=production
+RUN npm ci
 
 # 复制源码
 COPY . .

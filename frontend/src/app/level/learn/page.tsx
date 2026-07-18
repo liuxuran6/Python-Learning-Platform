@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Header from '@/components/Header';
 import Sidebar from '@/components/Sidebar';
@@ -51,6 +51,14 @@ interface SectionData {
 }
 
 export default function LearnPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg-base-secondary)] flex items-center justify-center"><div className="w-10 h-10 border-4 border-[var(--bg-brand)] border-t-transparent rounded-full animate-spin" /></div>}>
+      <LearnPageInner />
+    </Suspense>
+  );
+}
+
+function LearnPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const requestedLevelId = searchParams.get('level');

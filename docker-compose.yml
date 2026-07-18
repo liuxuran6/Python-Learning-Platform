@@ -35,6 +35,10 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-https://spark-api-open.xf-yun.com/v1}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-generalv3.5}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-2048}
     volumes:
       - backend_data:/app/data
     depends_on:
