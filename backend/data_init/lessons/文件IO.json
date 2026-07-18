@@ -1,0 +1,33 @@
+{
+  "kp": "文件IO",
+  "title": "读写文件：让程序记住一切",
+  "content": "想让程序记住用户输入、存储计算结果，就需要文件读写（文件IO）。Python通过pathlib模块让操作文件变得简单：读取时就像打开书本，写入时就像在笔记本上记录。读取文件可以一口气读完（read_text），也可以逐行分析（splitlines）；写入文件前先准备字符串，再调用write_text保存。但文件读写出错很常见，比如文件不存在或磁盘满了，这时需要异常处理来避免程序崩溃。使用try-except代码块，就能优雅地提示用户，让程序更加稳健。学会了文件读写和异常处理，你的程序就能处理大量数据、保存用户进度，真正成为实用工具。",
+  "code_example": "from pathlib import Path\n\n# 尝试打开一个文件并分析单词数\npath = Path('alice.txt')\ntry:\n    contents = path.read_text(encoding='utf-8')\nexcept FileNotFoundError:\n    print(f\"抱歉，找不到文件 {path}\")\nelse:\n    words = contents.split()\n    num_words = len(words)\n    print(f\"文件 {path} 大约包含 {num_words} 个单词。\")\n",
+  "sections": [
+    {
+      "title": "读取文件全部内容",
+      "content": "就像打开一本书直接翻看，使用Path对象和read_text()方法可一次性获取文件所有文字。默认会返回一个字符串，末尾可能多个空白行，用rstrip()就能去掉。处理小文件时特别方便。",
+      "code_example": "from pathlib import Path\n\npath = Path('pi_digits.txt')\ncontents = path.read_text().rstrip()\nprint(contents)\n"
+    },
+    {
+      "title": "逐行分析文件",
+      "content": "处理日志、数据分析等场景，需要一行一行查看。splitlines()能把文件内容按行拆成列表，再用for循环逐个处理。例如，可以拼接出不含空格的圆周率字符串。",
+      "code_example": "from pathlib import Path\n\npath = Path('pi_digits.txt')\ncontents = path.read_text()\nlines = contents.splitlines()\nfor line in lines:\n    print(line)\n"
+    },
+    {
+      "title": "将数据写入文件",
+      "content": "把信息存下来就靠write_text()。它会新建或覆盖文件。要写入多行时，可以在字符串里加入换行符\\n。注意，write_text只接受字符串，数字要先转成str。",
+      "code_example": "from pathlib import Path\n\nmessage = \"I love programming.\\n\"\nmessage += \"I love Python.\\n\"\npath = Path('programming.txt')\npath.write_text(message)\n"
+    },
+    {
+      "title": "捕获文件找不到的错误",
+      "content": "当文件路径写错或文件被删除时，Python会抛出FileNotFoundError，程序就会崩溃。用try-except抓住这个异常，显示友好提示，程序还能继续运行。",
+      "code_example": "from pathlib import Path\n\npath = Path('missing.txt')\ntry:\n    contents = path.read_text()\nexcept FileNotFoundError:\n    print(f\"文件 {path} 不存在，请检查路径。\")\n"
+    },
+    {
+      "title": "应对其他运行时异常",
+      "content": "除法计算器里，用户可能输入0作除数，这会让程序崩溃。把可能出错的代码放在try里，用except ZeroDivisionError处理，再用else部分执行成功后的操作，这样无论用户怎么输入，程序都稳稳的。",
+      "code_example": "print(\"输入两个数，我来相除。\")\nfirst = input(\"第一个数: \")\nsecond = input(\"第二个数: \")\ntry:\n    result = int(first) / int(second)\nexcept ZeroDivisionError:\n    print(\"除数不能为0！\")\nexcept ValueError:\n    print(\"请输入数字！\")\nelse:\n    print(f\"结果是 {result}\")\n"
+    }
+  ]
+}

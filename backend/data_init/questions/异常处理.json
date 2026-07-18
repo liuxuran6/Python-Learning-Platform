@@ -1,0 +1,434 @@
+[
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在Python中,用于捕获处理异常的正确代码结构是？",
+    "options": [
+      "A. if: ... else: ...",
+      "B. try: ... except: ...",
+      "C. for: ... except: ...",
+      "D. while: ... catch: ..."
+    ],
+    "answer": 1,
+    "explanation": "try-except是Python中捕获异常的标准结构；if-else用于条件判断,for和while是循环结构,catch是其他语言(如Java)的关键字。因此B正确,其他三个都不是异常处理的正确语法。",
+    "hints": [
+      "想一想,当程序可能出错时,Python用什么关键字来'尝试'执行代码？",
+      "与其配对的关键字是except,用于处理错误,而不是if、for或catch。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行除法运算时若除数为0,应使用哪个异常类型进行捕获？",
+    "options": [
+      "A. ValueError",
+      "B. FileNotFoundError",
+      "C. ZeroDivisionError",
+      "D. TypeError"
+    ],
+    "answer": 2,
+    "explanation": "ZeroDivisionError是Python内置的表示除零错误的异常类型；ValueError是数值转换失败时引发,FileNotFoundError是文件不存在,TypeError是类型错误。因此C正确。",
+    "hints": [
+      "异常类型的名称通常能反映错误的性质,思考除数为零是什么错误？",
+      "ZeroDivisionError直译就是'零除错误',其他选项分别对应值错误、文件未找到和类型错误。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在except块中只写一个pass语句,其效果是什么？",
+    "options": [
+      "A. 打印错误信息并停止程序",
+      "B. 重新抛出异常",
+      "C. 静默地忽略异常并继续执行",
+      "D. 终止当前循环"
+    ],
+    "answer": 2,
+    "explanation": "pass是一个空操作语句,表示什么也不做；当异常被捕获后执行pass,程序不会显示任何信息,只会安静地跳过该异常并继续运行。A会打印并停止,B会重新抛出异常,D与循环无关。因此C正确。",
+    "hints": [
+      "pass在Python中通常表示'什么也不做',那么当异常被捕获后什么都不做会怎样？",
+      "程序既不会打印错误,也不会停止,相当于悄悄地把错误忽略掉了。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "try-except-else结构中,else块在什么情况下会执行？",
+    "options": [
+      "A. try块没有引发任何异常时",
+      "B. try块引发了异常时",
+      "C. 无论是否异常都执行",
+      "D. 在except块之前执行"
+    ],
+    "answer": 0,
+    "explanation": "else块仅在try中的代码正常执行完毕、没有引发任何异常的情况下运行；若出现异常,程序跳转到except块,不会进入else。因此A正确,其他选项违背else的执行逻辑。",
+    "hints": [
+      "else与try的关系和if-else不同,回忆我们什么时候希望执行'后续成功依赖的代码'？",
+      "只有当try中的操作成功时,才需要运行else里的代码,出错时应该走except。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "阅读下面代码,如果用户在输入First number时直接输入'q'并回车,程序会怎样？\n\nprint(\"Give me two numbers.\")\nprint(\"Enter 'q' to quit.\")\nwhile True:\n    first = input(\"First number: \")\n    if first == 'q':\n        break\n    second = input(\"Second number: \")\n    if second == 'q':\n        break\n    try:\n        result = int(first) / int(second)\n    except ZeroDivisionError:\n        print(\"You can't divide by 0!\")\n    except ValueError:\n        print(\"Please enter numbers only.\")\n    else:\n        print(f\"The result is {result}\")",
+    "options": [
+      "A. 程序报错并退出",
+      "B. 程序结束循环并退出",
+      "C. 提示\"Please enter numbers only.\"",
+      "D. 再次要求输入First number"
+    ],
+    "answer": 1,
+    "explanation": "当first输入'q'时,if条件成立,执行break跳出while循环,程序不再进行后续输入和除法,直接结束循环并退出。因此B正确,A、C、D均不会发生。",
+    "hints": [
+      "注意输入'q'后的if判断,它会立即执行什么关键字？",
+      "break会跳出整个循环,所以不会再要求输入第二个数,也不会执行try里的运算。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "使用try-except打开文件,若文件存在且读取成功,我们希望接着处理文件数据。这部分数据处理代码最好放在哪里？",
+    "options": [
+      "A. except块",
+      "B. try块",
+      "C. else块",
+      "D. finally块"
+    ],
+    "answer": 2,
+    "explanation": "else块只在try中没有发生异常时执行,适合放置依赖于成功操作的后续代码；except用于处理异常,try内可能引发异常的代码不应包含所有后续逻辑,finally无论是否异常都会执行,不适合仅成功路径。因此C最佳。",
+    "hints": [
+      "成功的操作需要后续处理,但又不想和异常处理代码混在一起,有什么专门的结构？",
+      "try-except-else中的else正是为'无异常时要做的后续工作'准备的。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在代码中使用except FileNotFoundError:捕获文件不存在的错误时,是否需要事先导入某个模块？",
+    "options": [
+      "A. 不需要,它是Python的内置异常",
+      "B. 需要 import os",
+      "C. 需要 import sys",
+      "D. 需要 import exceptions"
+    ],
+    "answer": 0,
+    "explanation": "FileNotFoundError是Python标准内置异常之一,不需要额外导入任何模块即可直接使用。os和sys模块提供与操作系统交互的功能,但与此异常无关；exceptions这个模块名也不是标准库。因此A正确。",
+    "hints": [
+      "Python有很多内置异常,如ValueError、ZeroDivisionError,它们不需要导入就能用。",
+      "FileNotFoundError也属于这类内置异常,直接写即可,不用import任何东西。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "运行以下代码后的输出是什么？\n\ntry:\n    x = 1 / 0\nexcept Exception:\n    print(\"捕获Exception\")\nexcept ZeroDivisionError:\n    print(\"捕获ZeroDivisionError\")",
+    "options": [
+      "A. 捕获ZeroDivisionError",
+      "B. 捕获Exception 然后 捕获ZeroDivisionError",
+      "C. 捕获Exception",
+      "D. 程序直接报错"
+    ],
+    "answer": 2,
+    "explanation": "ZeroDivisionError是Exception的子类；Python从上到下匹配except块,第一个匹配到Exception就已捕获,第二个except永远不会执行,因此只输出'捕获Exception'。选项A不会发生,B错误,D不会报错。因此C正确。",
+    "hints": [
+      "多个except会按顺序匹配,看看哪个异常类型更宽泛。",
+      "Exception是所有内建异常的基类,它匹配了ZeroDivisionError,所以后面的except根本不会被用到。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "当 Python 程序运行中遇到未处理的异常时，默认会发生什么？",
+    "options": [
+      "程序会跳过出错行继续执行下一行",
+      "程序停止并打印 traceback 错误信息",
+      "程序自动重启并重新执行",
+      "程序忽略错误并返回 None"
+    ],
+    "answer": 1,
+    "explanation": "Python 遇到未处理异常时会创建异常对象，停止程序并在屏幕打印 traceback。因此选项 B 正确。A 的“跳过出错行”、C 的“自动重启”、D 的“忽略错误并返回 None”均不符合 Python 实际行为。",
+    "hints": [
+      "回想你写过的一段没有 try-except 的代码，当出现除以 0 时会看到什么？",
+      "程序会显示红色的错误信息并终止运行。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列哪段代码能够正确捕获除零错误并打印“出错”？",
+    "options": [
+      "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print('出错')",
+      "try:\n    x = 10 / 0\nexcept ValueError:\n    print('出错')",
+      "try:\n    x = 10 / 0\nfinally:\n    print('出错')",
+      "try:\n    x = 10 / 0\nelse:\n    print('出错')"
+    ],
+    "answer": 0,
+    "explanation": "选项 A 用 except ZeroDivisionError 正确捕获了除零异常并打印‘出错’。B 的 ValueError 无法捕获除零错误；C 中 finally 不能捕获异常，它只在 try 后必定执行；D 中 else 仅在 try 无异常时执行，此时有除零异常，else 不会运行。",
+    "hints": [
+      "捕获异常时需要在 except 后面写上正确的异常类型。",
+      "finally 和 else 都不是用来捕获异常的。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 except 块中使用 pass 语句会有什么效果？",
+    "options": [
+      "程序会立即终止运行",
+      "捕获异常后什么都不做，继续执行",
+      "将异常信息打印到控制台",
+      "跳过 try 块重新执行一次"
+    ],
+    "answer": 1,
+    "explanation": "pass 是空语句，表示什么也不做。在 except 里写 pass 意味着捕获异常后既不报错也不做任何处理，程序继续执行后面的代码。A 错误，因为程序不会终止；C 的描述是 print 的功能；D 并不会重新执行 try。",
+    "hints": [
+      "pass 在 Python 中常用来占位，自身没有任何操作。",
+      "使用 pass 后异常被“吞掉”，程序静默继续运行。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "有以下代码：try:\n    content = path.read_text()\nexcept FileNotFoundError:\n    print(\"文件未找到\")\nelse:\n    print(content)\n如果 path 指向的文件不存在，程序会输出什么？",
+    "options": [
+      "文件未找到",
+      "文件内容",
+      "程序报错并显示 traceback",
+      "无任何输出"
+    ],
+    "answer": 0,
+    "explanation": "文件不存在时引发 FileNotFoundError，执行 except 块打印“文件未找到”；else 块只在 try 成功时运行，因此 content 不会被打印。所以输出为“文件未找到”。由于异常被捕获，程序不会崩溃，C 错误。",
+    "hints": [
+      "异常被捕获后就不会再出现红色错误信息。",
+      "else 块仅在 try 没有出错时才会执行。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在 try-except-else 结构中，else 代码块会在什么情况下执行？",
+    "options": [
+      "try 块抛出任何异常时",
+      "try 块正常执行没有引发异常时",
+      "except 块执行完毕之后",
+      "无论是否出现异常都会执行"
+    ],
+    "answer": 1,
+    "explanation": "else 块仅在 try 块中的所有代码都没有引发异常时才会执行。如果 try 中出现了异常，程序会跳转到对应的 except 块，而跳过 else。因此 B 正确，A、C、D 的理解都不准确。",
+    "hints": [
+      "else 可以理解为“try 成功后的后续步骤”。",
+      "如果 try 里出了错，except 会接管，else 不会运行。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "有如下代码：\nfirst = input(\"输入第一个数：\")\nsecond = input(\"输入第二个数：\")\ntry:\n    result = int(first) / int(second)\nexcept ZeroDivisionError:\n    print(\"不能除以 0!\")\nexcept ValueError:\n    print(\"请输入数字。\")\nelse:\n    print(\"结果是\", result)\n如果用户依次输入 ten 和 5，程序会输出什么？",
+    "options": [
+      "结果是 2.0",
+      "不能除以 0!",
+      "请输入数字。",
+      "程序报错并显示 traceback"
+    ],
+    "answer": 2,
+    "explanation": "int('ten') 会引发 ValueError，被 except ValueError 捕获，因此打印“请输入数字。”并跳过 else。选项 A 和 B 分别是无异常和除零时的输出，选项 D 因异常被捕获而不会出现。",
+    "hints": [
+      "想一想哪个输入会导致 int() 转换失败。",
+      "ValueError 会匹配非数字字符串的转换错误。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "运行以下代码，当 a.txt 存在而 b.txt 不存在时，输出是什么？\nfilenames = ['a.txt', 'b.txt']\nfor file in filenames:\n    try:\n        open(file).read()\n    except FileNotFoundError:\n        print(file, '未找到')\n    else:\n        print(file, '读取成功')",
+    "options": [
+      "a.txt 读取成功\nb.txt 未找到",
+      "a.txt 未找到\nb.txt 读取成功",
+      "a.txt 读取成功\nb.txt 读取成功",
+      "程序崩溃"
+    ],
+    "answer": 0,
+    "explanation": "首先处理 a.txt，文件存在，try 成功，else 打印‘a.txt 读取成功’。接着处理 b.txt，文件不存在，引发 FileNotFoundError，被 except 捕获并打印‘b.txt 未找到’。程序不会崩溃。",
+    "hints": [
+      "for 循环会依次处理列表中的每个文件名。",
+      "异常被捕获后，不会影响后续文件的处理。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "运行下面的程序，并依次输入 5、0、2、q，最终的输出是什么？\nwhile True:\n    num = input(\"请输入一个数字（q 退出）: \")\n    if num == 'q':\n        break\n    try:\n        result = 1 / int(num)\n    except ZeroDivisionError:\n        print(\"不能计算倒数！\")\n    except ValueError:\n        print(\"请输入有效数字。\")\n    else:\n        print(\"倒数是\", result)",
+    "options": [
+      "倒数是 0.2\n不能计算倒数！\n倒数是 0.5",
+      "倒数是 0.2\n倒数是 0.5",
+      "不能计算倒数！\n倒数是 0.5",
+      "倒数是 0.2\n请输入有效数字。\n倒数是 0.5"
+    ],
+    "answer": 0,
+    "explanation": "输入 5 时计算 1/5 = 0.2，打印‘倒数是 0.2’；输入 0 引发 ZeroDivisionError，打印‘不能计算倒数！’；输入 2 计算 1/2 = 0.5，打印‘倒数是 0.5’；输入 q 退出循环。因此 A 为正确输出序列。",
+    "hints": [
+      "逐次跟踪循环：5 正常，0 触发除零错误，2 再次正常。",
+      "输入 0 时程序不会崩溃，而是打印提示后继续下一次循环。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 Python 程序中，当除以零发生时，解释器会做什么？",
+    "options": [
+      "A. 引发 ZeroDivisionError 并停止程序",
+      "B. 返回无穷大 inf 并继续运行",
+      "C. 自动将除数变为 1 避免错误",
+      "D. 不报错但结果为空值 None"
+    ],
+    "answer": 0,
+    "explanation": "除以零会触发 ZeroDivisionError，Python 创建一个异常对象并停止程序，打印 traceback。其他选项描述的不是 Python 实际行为。该题考察对异常基本概念的理解，属于入门级，对应讲解第一节。",
+    "hints": [
+      "回想一下 Python 遇到错误时的默认反应，是悄悄处理还是会报错？",
+      "Python 的异常机制会用特定的对象来报告错误，除以零会引发哪种异常？"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下哪项是使用 try-except 结构的主要目的？",
+    "options": [
+      "A. 让程序能捕获并处理运行时错误",
+      "B. 加快代码执行速度",
+      "C. 将代码拆分成多个模块",
+      "D. 自动修复用户输入中的拼写错误"
+    ],
+    "answer": 0,
+    "explanation": "try-except 用来捕获异常，防止程序崩溃并提供备选方案。速度、模块拆分和自动修复都不是其目标。该题考察异常处理的基本目的，属于入门级。",
+    "hints": [
+      "try-except 是用来应对程序运行时的不确定情况的。",
+      "它的作用是避免程序因错误而直接中断，而不是优化性能或修复错误本身。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 try-except 块中，如果 try 部分没有出错，以下哪个块会被执行？",
+    "options": [
+      "A. else 块中的代码",
+      "B. except 块中的代码",
+      "C. 仅执行 try 块，其他都不执行",
+      "D. 重新执行 try 块一次"
+    ],
+    "answer": 0,
+    "explanation": "当 try 顺利执行，except 被跳过，之后可以执行 else 块（如果存在）。except 块只在异常触发时执行；没有 else 时只执行 try 也是对的，但题目问哪个会被执行，存在 else 时它会被执行。该题考察 try-except-else 流程，入门级。",
+    "hints": [
+      "try 不出错时，专门处理错误的代码块当然不会执行。",
+      "教材中提到可以用 else 块来放置依赖于 try 成功的后续代码。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "阅读以下程序片段：\ntry:\n    num = int(input(\"输入数字: \"))\n    print(10 / num)\nexcept ZeroDivisionError:\n    print(\"不能除以0\")\nexcept ValueError:\n    print(\"请输入数字\")\n若用户输入字母 a，哪条信息会被打印？",
+    "options": [
+      "A. 请输入数字",
+      "B. 不能除以0",
+      "C. 什么也不打印",
+      "D. 程序崩溃并显示 traceback"
+    ],
+    "answer": 0,
+    "explanation": "输入字母 a 导致 int() 抛出 ValueError，程序跳转到对应的 except ValueError 块，打印“请输入数字”。ZeroDivisionError 块不会被触发，程序不会崩溃。考察根据异常类型匹配 except 的能力，入门级。",
+    "hints": [
+      "想想 int('a') 会引发什么类型的错误？",
+      "代码中专门用了一个 except 来捕获数字格式错误，正是用于这种情况。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下代码执行后，输出是什么？\ntry:\n    print(\"A\")\n    1/0\n    print(\"B\")\nexcept ZeroDivisionError:\n    print(\"C\")\nelse:\n    print(\"D\")",
+    "options": [
+      "A. A 换行 C",
+      "B. A 换行 B 换行 C 换行 D",
+      "C. A 换行 C 换行 D",
+      "D. C 换行 D"
+    ],
+    "answer": 0,
+    "explanation": "先打印 A，然后 1/0 触发 ZeroDivisionError，try 块中后续的 B 不再执行，跳到 except 打印 C，由于 try 失败，else 的 D 不执行。所以输出 A 和 C。该题测试异常发生时的执行流程，基础级。",
+    "hints": [
+      "异常出现后，try 块中错误点之后的代码还会运行吗？",
+      "else 块只有在 try 成功时才执行，这里 try 出错了。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "尝试打开一个不存在的文件，可能引发哪种异常？",
+    "options": [
+      "A. FileNotFoundError",
+      "B. ZeroDivisionError",
+      "C. ValueError",
+      "D. TypeError"
+    ],
+    "answer": 0,
+    "explanation": "当文件不存在时，Python 抛出 FileNotFoundError。这是讲解中文件处理异常部分明确提到的异常类型。其余选项对应不同错误情境。该题考察常见异常类型与场景的匹配，基础级。",
+    "hints": [
+      "它与文件路径有关，属于 I/O 类的异常。",
+      "教材中特别指出读取文件时如果文件不存在会引发 FileNotFoundError。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在 except 块中只写 pass 会产生什么效果？",
+    "options": [
+      "A. 异常被捕获但不做任何处理，程序继续运行",
+      "B. 异常被忽略，并且程序会退出",
+      "C. 异常被重新抛出给上层调用者",
+      "D. 跳过 pass 直接结束程序"
+    ],
+    "answer": 0,
+    "explanation": "pass 是一个空语句，激活 except 块后执行 pass，什么也不做，异常被安静地处理掉，程序照常执行后续代码。这是静默失败的实现方式。该题考察 pass 在异常处理中的作用，基础级。",
+    "hints": [
+      "pass 在 Python 中代表什么操作都不做。",
+      "教材里提到用 pass 可以让程序在遇到错误时什么也不说，继续运行。"
+    ]
+  },
+  {
+    "kp": "异常处理",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "以下代码运行后的输出是什么？\ntry:\n    num = int(\"9\")\n    result = 100 / num\n    print(\"结果\", result)\nexcept ValueError:\n    print(\"值错误\")\nexcept ZeroDivisionError:\n    print(\"除零错误\")\nelse:\n    print(\"成功完成\")\n假设输入有效，不会引发 ValueError，num 也不为 0。",
+    "options": [
+      "A. 结果 11.111…  换行 成功完成",
+      "B. 结果 11.111…",
+      "C. 值错误",
+      "D. 除零错误"
+    ],
+    "answer": 0,
+    "explanation": "int(\"9\") 成功，num=9，100/9 ≈ 11.111…，try 块顺利执行，打印“结果 11.111…”，接着由于 try 未出错，进入 else 打印“成功完成”。没有异常发生。这题考察完整 try-except-else 的正常路径，要求理解多个 except 分支跳过和 else 执行条件，属于进阶。",
+    "hints": [
+      "try 中的代码有没有抛出任何异常？int(\"9\") 和除法是否安全？",
+      "如果 try 没出错，except 会被跳过，else 会执行。注意打印的顺序。"
+    ]
+  }
+]

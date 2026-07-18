@@ -1,0 +1,452 @@
+[
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "一个Python源代码文件通常使用什么扩展名？",
+    "options": [
+      "A. .py",
+      "B. .pyt",
+      "C. .python",
+      "D. .txt"
+    ],
+    "answer": 0,
+    "explanation": "Python源代码文件的标准扩展名是.py，编辑器和Python解释器通过该扩展名识别文件类型。选项B和C并非标准扩展名，选项D是纯文本文件，不会主动关联Python解释器。",
+    "hints": [
+      "回忆在VS Code中保存文件时，输入的文件名后缀是什么。",
+      "Python文件的专用扩展名只有两个小写字母。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在Python中，想要在屏幕上显示“Hello”，正确的语句是？",
+    "options": [
+      "A. print(Hello)",
+      "B. print(\"Hello\")",
+      "C. echo \"Hello\"",
+      "D. printf(\"Hello\")"
+    ],
+    "answer": 1,
+    "explanation": "在Python中，使用print()函数输出内容，字符串必须用引号括起来。选项A缺少引号，会导致错误；选项C和D都不是Python的输出函数。",
+    "hints": [
+      "你在hello_world.py中用到了什么函数？",
+      "print()函数里的文字必须用双引号或单引号包裹。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在终端输入什么命令可以启动Python交互式解释器？",
+    "options": [
+      "A. python",
+      "B. python interactive",
+      "C. run python",
+      "D. startpython"
+    ],
+    "answer": 0,
+    "explanation": "在终端中输入python（或python3）可进入交互式解释器，出现>>>提示符。选项B、C和D并非系统识别的标准命令，无法启动Python。",
+    "hints": [
+      "想看到>>>提示符，需要输入一个简单的英文单词。",
+      "就是与语言名字相同的命令行工具。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "安装Python时，务必勾选哪个选项才能确保在终端直接使用python命令？",
+    "options": [
+      "A. Add Python to PATH",
+      "B. Install for all users",
+      "C. Precompile standard library",
+      "D. Download debugging symbols"
+    ],
+    "answer": 0,
+    "explanation": "勾选“Add Python to PATH”会将Python的安装路径添加到系统环境变量中，使得终端可以识别python命令。选项B、C、D不解决命令识别问题。",
+    "hints": [
+      "这个选项与系统如何找到Python有关。",
+      "选项名称中含有“PATH”一词。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在VS Code中，为编写Python代码获得语法高亮和运行支持，应当安装哪个扩展？",
+    "options": [
+      "A. Python",
+      "B. Pylance",
+      "C. Jupyter",
+      "D. Code Runner"
+    ],
+    "answer": 0,
+    "explanation": "VS Code官方提供的Python扩展（由Microsoft发布）能赋予编辑器完整的Python支持。Pylance是增强语言服务的配套插件，Jupyter用于笔记本，Code Runner是通用执行工具，并非专门针对Python。",
+    "hints": [
+      "在扩展市场搜索语言名称本身。",
+      "Microsoft发布的那个名称与语言同名。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在Python代码中，单行注释应该使用哪个符号开头？",
+    "options": [
+      "A. #",
+      "B. //",
+      "C. /*",
+      "D. --"
+    ],
+    "answer": 0,
+    "explanation": "Python使用井号#表示单行注释，解释器会忽略#之后到行尾的内容。//是Java、C++等语言的注释符号，/*是多行注释的开头，--在SQL中使用，均不适用于Python。",
+    "hints": [
+      "回顾hello_world.py中的解释性文字前用了什么符号。",
+      "这个符号在社交网络上常用来表示话题标签。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "运行 message = \"Hello\"; print(message) 这段代码后，屏幕上显示什么？",
+    "options": [
+      "A. message",
+      "B. Hello",
+      "C. \"Hello\"",
+      "D. Hello message"
+    ],
+    "answer": 1,
+    "explanation": "变量message存储了字符串\"Hello\"，print(message)会输出变量所引用的值，即不带引号的Hello。选项A误以为输出变量名，C会多出引号，D则添加了额外内容。",
+    "hints": [
+      "print()函数会输出变量指向的数据，而不是变量名本身。",
+      "运行后看到的应该是问候语，没有引号。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下哪一行是合法的Python注释？",
+    "options": [
+      "A. # 这是一个注释",
+      "B. // 这是一个注释",
+      "C. <!-- 这是一个注释 -->",
+      "D. ' 这是一个注释"
+    ],
+    "answer": 0,
+    "explanation": "Python中只有#引导的单行注释（以及用三引号实现的多行字符串用作注释）。其他语言的注释符号在Python中无效。选项B是C系注释，C是HTML注释，D是无效语法。",
+    "hints": [
+      "Python程序中的说明文字需要用特定符号标记。",
+      "这个符号是一个井号，放在文字最前面。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在终端中进入>>>提示符后，可以做什么？",
+    "options": [
+      "A. 直接输入Python代码并立即看到执行结果",
+      "B. 编辑并保存.py文件",
+      "C. 编译Python程序为可执行文件",
+      "D. 调试多行脚本"
+    ],
+    "answer": 0,
+    "explanation": ">>>是Python交互式解释器的提示符，在该模式下可以逐行输入代码，立即获得反馈。它不具备文件编辑、编译或复杂调试的功能，这些任务需要在编辑器或IDE中完成。",
+    "hints": [
+      "这就像与Python直接对话，每输入一行它就会回应。",
+      "想测试一行简单代码时，这是最快的方式。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下哪个命令可以查看已安装的Python版本？",
+    "options": [
+      "A. python --version",
+      "B. python version",
+      "C. python -v",
+      "D. python -check"
+    ],
+    "answer": 0,
+    "explanation": "在终端中使用python --version（或python3 --version）可以输出当前安装的Python版本号。其他选项中的写法不符合Python命令行的参数规范，无法得到版本信息。",
+    "hints": [
+      "这是一个双连字符选项，常用于查看软件版本。",
+      "选项名本身与“版本”的英文单词相关。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在VS Code中新建Python源文件，保存时文件扩展名应该填写什么？",
+    "options": [
+      "A. .py",
+      "B. .txt",
+      "C. .pyt",
+      "D. .python"
+    ],
+    "answer": 0,
+    "explanation": "Python源文件必须使用.py扩展名，VS Code才能将其识别为Python程序并提供相应的语法支持。.txt是纯文本，.pyt和.python不是标准扩展名。",
+    "hints": [
+      "保存文件时，文件名后方跟着一个点和两个小写字母。",
+      "这个扩展名与Python语言名称的前两个字母相同。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下哪段代码可以在屏幕上输出两行，第一行是Hello，第二行是World？",
+    "options": [
+      "A. print(\"Hello\\nWorld\")",
+      "B. print(\"Hello\", \"World\")",
+      "C. print(\"Hello\" + \"World\")",
+      "D. print(\"Hello\") print(\"World\")"
+    ],
+    "answer": 0,
+    "explanation": "\\n是换行符，会使输出换行。选项B在同一行输出Hello World，选项C输出HelloWorld，选项D犯了语法错误，两个print之间缺少分号且放在同一行会报错。",
+    "hints": [
+      "需要在一个字符串中间插入一个特殊符号来换行。",
+      "这个符号由反斜杠和字母n组成。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "Python交互式解释器的默认提示符是什么？",
+    "options": [
+      "A. >>>",
+      "B. $",
+      "C. C:\\>",
+      "D. #"
+    ],
+    "answer": 0,
+    "explanation": "在终端中启动Python后，会看到三个大于号组成的>>>提示符，表明已进入交互模式，可以开始编写Python语句。$是Linux Shell的提示符，C:\\>是Windows命令提示符，#一般是Shell中root用户的提示符或在Python中用作注释。",
+    "hints": [
+      "你打开Python交互模式时，第一眼看到的是什么符号？",
+      "三个连续的相同符号，指向右边。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "假设文件hello.py在当前目录下，要在终端运行它，应输入什么命令？",
+    "options": [
+      "A. python hello.py",
+      "B. run hello.py",
+      "C. exec hello.py",
+      "D. python hello"
+    ],
+    "answer": 0,
+    "explanation": "在终端里运行Python脚本的标准格式是 python 文件名.py。选项B和C不是合法命令，选项D缺少扩展名，Python解释器无法找到匹配的文件。",
+    "hints": [
+      "命令由两部分组成：解释器名字和文件名。",
+      "文件名必须包含完整的扩展名。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下哪一条print语句可以输出两行文字（Hello和World各占一行）？",
+    "options": [
+      "A. print(\"Hello\\nWorld\")",
+      "B. print(\"Hello\", \"World\")",
+      "C. print(\"Hello\" + \"World\")",
+      "D. print(\"Hello\") print(\"World\")"
+    ],
+    "answer": 0,
+    "explanation": "只有A选项中的\\n换行符能产生换行效果。B输出“Hello World”在同一行，C输出“HelloWorld”，D是错误的语法，不能把两个print写在同一行且不加分号。",
+    "hints": [
+      "要让一行print()产生两行输出，必须在字符串里加入特殊字符。",
+      "反斜杠与字母n的组合代表换行。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在终端运行python程序时提示“python 不是内部或外部命令”，最可能的原因是什么？",
+    "options": [
+      "A. 安装Python时未勾选Add Python to PATH",
+      "B. 程序代码有拼写错误",
+      "C. 文件扩展名不是.py",
+      "D. VS Code未安装"
+    ],
+    "answer": 0,
+    "explanation": "该错误表示系统找不到python命令，通常是因为Python的安装目录没有加入PATH环境变量，终端无法识别。代码错误或文件扩展名问题会引发其他类型的报错，VS Code缺失不会影响命令行。",
+    "hints": [
+      "问题出在系统环境，而不是代码本身。",
+      "安装时有一个容易被忽略的勾选框。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在VS Code中运行Python程序而不进行调试的默认快捷键是？",
+    "options": [
+      "A. Ctrl+F5",
+      "B. F5",
+      "C. Ctrl+Shift+F5",
+      "D. Ctrl+R"
+    ],
+    "answer": 0,
+    "explanation": "在VS Code里，按Ctrl+F5将以“运行而不调试”的方式执行当前Python文件。F5通常用于启动调试，Ctrl+Shift+F5和Ctrl+R不是默认的Python运行快捷键。",
+    "hints": [
+      "菜单Run -> Run Without Debugging 会显示对应的组合键。",
+      "它用到Ctrl键和一个功能键，功能键不是F5（那是调试）。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "下面代码的输出是什么？\nprint(\"Hello\" + \" \" + \"World!\")",
+    "options": [
+      "A. Hello World!",
+      "B. HelloWorld!",
+      "C. Hello+World!",
+      "D. \"Hello World!\""
+    ],
+    "answer": 0,
+    "explanation": "加号+可以将字符串拼接起来，代码先将\"Hello\"、空格和\"World!\"拼接成\"Hello World!\"，然后print输出该结果，不带引号。",
+    "hints": [
+      "+ 号在字符串间起连接作用。",
+      "输出结果中不会包含加号本身。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "关于traceback，以下说法正确的是？",
+    "options": [
+      "A. traceback是错误报告，能够帮助定位问题位置和类型",
+      "B. traceback是程序正常运行时的输出日志",
+      "C. traceback是Python的包管理工具",
+      "D. traceback是VS Code的插件名称"
+    ],
+    "answer": 0,
+    "explanation": "当Python程序出错时，会生成traceback，其中包含出错的行号、调用栈和错误类型，便于程序员排查。它只在异常发生时出现，不是日志或工具。",
+    "hints": [
+      "程序出错后终端里出现的那些红色信息就是它。",
+      "它能告诉你错误发生在第几行。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "关于从终端运行Python程序，以下哪一项描述是正确的？",
+    "options": [
+      "A. 需要先用cd命令切换到文件所在目录，然后执行python 文件名",
+      "B. 必须通过VS Code打开终端才能运行",
+      "C. 直接双击.py文件就能在终端看到输出",
+      "D. 必须将.py文件编译为.exe后才能运行"
+    ],
+    "answer": 0,
+    "explanation": "在终端运行Python脚本的标准流程是：使用cd进入目标文件夹，然后执行python 文件名.py。VS Code终端只是终端的一种，双击.py文件通常会一闪而过，不会稳定显示输出；Python是解释型语言，不需要编译成exe。",
+    "hints": [
+      "终端需要知道文件在哪里，先调整目录。",
+      "cd命令用来改变当前工作目录。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "想要输出句子 I'm learning，以下哪一行代码是正确的？",
+    "options": [
+      "A. print(\"I'm learning\")",
+      "B. print('I'm learning')",
+      "C. print(I'm learning)",
+      "D. print(\"I'm learning'\")"
+    ],
+    "answer": 0,
+    "explanation": "使用双引号包裹字符串时，可以安全地包含单引号。选项B中的单引号与字符串定界符冲突，导致语法错误；C缺少引号；D末尾多了一个单引号。",
+    "hints": [
+      "如果字符串内已有单引号，外部包裹应该用什么引号？",
+      "使用双引号作为字符串的外壳可以避免冲突。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "在终端执行 python hello.py 时出现“can't open file 'hello.py': [Errno 2] No such file or directory”，应首先采取什么措施？",
+    "options": [
+      "A. 使用cd命令进入文件所在的目录",
+      "B. 重新安装Python",
+      "C. 检查代码中的拼写错误",
+      "D. 安装最新版的VS Code"
+    ],
+    "answer": 0,
+    "explanation": "该错误表示Python解释器在当前工作目录中找不到hello.py，通常是因为终端当前目录与文件所在目录不一致。使用cd切换到正确目录即可解决；代码错误会报SyntaxError等，不会提示文件未找到。",
+    "hints": [
+      "错误信息提到找不到文件，而不是文件内容有问题。",
+      "终端当前目录可能不是桌面上的python_work文件夹。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "下列哪一行代码会在运行时引发错误？",
+    "options": [
+      "A. print(\"Hello\")",
+      "B. print(Hello)",
+      "C. print('Hello')",
+      "D. print(\"Hello World\")"
+    ],
+    "answer": 1,
+    "explanation": "选项B中的Hello没有用引号括起来，也不是已定义的变量名，Python会抛出NameError。其他选项都正确地使用了引号包裹字符串，因此不会出错。",
+    "hints": [
+      "缺少引号会导致Python认为Hello是一个变量。",
+      "未定义的变量名会触发NameError。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "运行 print('Hello) 这段代码会报错，错误的原因是什么？",
+    "options": [
+      "A. 字符串缺少配对的引号",
+      "B. 不能使用单引号作为字符串定界符",
+      "C. print的函数名拼写有误",
+      "D. 缺少右括号"
+    ],
+    "answer": 0,
+    "explanation": "代码中的字符串用单引号开头，却没有对应的闭合单引号，导致SyntaxError。选项B错误，单引号完全可以；C的拼写正确；D括号是成对的。",
+    "hints": [
+      "观察引号的数量是否成对。",
+      "开始时有一个单引号，但字符串结尾处缺少同样的引号。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "小明编写的程序保存为my program.py，在终端输入 python my program.py 会发生什么？",
+    "options": [
+      "A. 报错，因为空格被当作参数分隔符",
+      "B. 正常运行并输出结果",
+      "C. 系统会要求输入密码",
+      "D. 自动打开记事本编辑文件"
+    ],
+    "answer": 0,
+    "explanation": "终端将空格视为参数分隔，python my program.py 会被理解为运行my文件并提供program.py作为参数，从而导致找不到文件。解决方法是用引号包裹文件名，或避免文件名中出现空格。",
+    "hints": [
+      "命令行中的空格有特殊含义，会分割不同的参数。",
+      "带空格的文件名需要用双引号保护起来。"
+    ]
+  }
+]

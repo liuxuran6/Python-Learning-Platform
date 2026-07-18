@@ -1,0 +1,72 @@
+# ===== 密钥与本地配置 =====
+.env
+.env.local
+.env.*.local
+backend/.env
+# 保留示例文件
+!backend/.env.example
+!.env.example
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+ENV/
+backend/venv/
+
+# ===== Node / Next.js =====
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+frontend/build.log
+frontend/build2.log
+frontend/tsconfig.tsbuildinfo
+
+# ===== 运行时数据（不提交数据库和向量库） =====
+*.db
+*.sqlite
+*.sqlite3
+data/app.db
+backend/data/app.db
+backend/data/chroma/
+.uploads/
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== IDE / 系统 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===== 项目内不上传的目录/文件 =====
+# 早期设计稿和静态原型
+design/
+python-learning-platform/
+# 参考教材（有版权）
+资料/
+# 答辩演示相关
+答辩PPT.pptx
+create_ppt.js
+# 误创建的文件
+--css-path

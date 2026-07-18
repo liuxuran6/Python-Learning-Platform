@@ -1,0 +1,33 @@
+{
+  "kp": "循环基础",
+  "title": "让程序重复执行：while 循环入门",
+  "content": "想让程序自动重复做一件事，直到某个条件改变？while 循环就是为此而生。它像一个耐心的助手，只要你说“条件满足就继续”，它就会不停地执行代码块。比如，音乐播放器在用户点击暂停或退出前，会一直播放歌曲；游戏在主窗口关闭前，会不断刷新画面——这些背后都有 while 循环的影子。\\n\\n在 Python 中，while 循环的基本结构是：在 while 后面写一个条件，冒号下方缩进的部分就是需要重复执行的代码。每次执行完一遍，程序会重新检查条件，如果条件仍然为 True，就再执行一遍。一定要注意：循环内部必须要有改变条件的语句，否则循环就会变成“永动机”，陷入死循环。\\n\\n为了让循环更听话，你可以借助几个工具：用一个变量当“标志”，随时可以把标志设为 False 来优雅地结束循环；遇到特殊情况想立刻跳出，可以用 break；想跳过本次循环的剩余代码，直接开始下一次判断，可以用 continue。这些技巧能让你的循环既灵活又安全。\\n\\n掌握了 while 循环，你就可以编写能反复响应用户、处理列表数据，甚至模拟游戏主循环的程序了。",
+  "code_example": "# 询问城市，直到用户输入 'quit' 才停止\nprompt = \"\\n请输入你去过的城市（输入 'quit' 结束）：\"\n\nwhile True:\n    city = input(prompt)\n    if city == 'quit':\n        break\n    else:\n        print(f\"我很想去 {city.title()} 看看！\")",
+  "sections": [
+    {
+      "title": "认识 while 循环",
+      "content": "while 循环就像一个永不疲倦的工人，只要条件为真，就一遍遍执行你的指令。最经典的例子是从 1 数到 5：先设 current_number = 1，条件为 current_number <= 5，每次循环都把 current_number 打印出来，并让它加 1。一旦 current_number 变成 6，条件不成立，循环就自动停止。",
+      "code_example": "current_number = 1\nwhile current_number <= 5:\n    print(current_number)\n    current_number += 1"
+    },
+    {
+      "title": "用标志灵活控制循环",
+      "content": "当程序需要同时应对好几个“停止”条件时，比如游戏可能因为生命值归零、时间耗尽或玩家主动退出而结束，我们可以在所有条件之外设置一个总开关——标志。把标志设为 True 表示程序可以继续，任何事件需要结束时把它改成 False，循环就会统一结束，代码也更好懂。",
+      "code_example": "active = True\nwhile active:\n    message = input(\"输入消息，或输入 'quit' 退出：\")\n    if message == 'quit':\n        active = False\n    else:\n        print(f\"你输入的是：{message}\")"
+    },
+    {
+      "title": "使用 break 立即退出循环",
+      "content": "有时候，我们希望在循环中途一遇到某个特定情况就马上离开，不管条件测试的结果如何。这时可以用 break 语句。比如，你让用户不停输入城市名，一旦输入 'quit' 就 break 跳出循环，程序不再执行循环里 break 后面的代码，直接结束循环。",
+      "code_example": "while True:\n    city = input(\"请输入城市名（输入 'quit' 结束）：\")\n    if city == 'quit':\n        break\n    print(f\"你添加了城市：{city.title()}\")"
+    },
+    {
+      "title": "使用 continue 跳过当前循环",
+      "content": "continue 不像 break 那样退出整个循环，它只是让程序跳回循环开头，重新检查条件，并开始下一轮执行。很适合用来过滤掉不感兴趣的数据。例如，打印 1 到 10 之间的奇数：如果数字是偶数，就 continue 跳过 print，直接处理下一个数字。",
+      "code_example": "current_number = 0\nwhile current_number < 10:\n    current_number += 1\n    if current_number % 2 == 0:\n        continue\n    print(current_number)"
+    },
+    {
+      "title": "避免写出无限循环",
+      "content": "如果循环的条件永远为 True，或者忘记修改条件中的变量，程序就会陷入死循环，比如一直打印 1。要防止这种情况，务必确保循环体内有办法让条件变为 False，或者有 break 语句。运行前可以先想想：这个循环什么情况下会停下？",
+      "code_example": null
+    }
+  ]
+}

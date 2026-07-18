@@ -1,0 +1,434 @@
+[
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 Python 中，变量可以被最恰当的理解为什么？",
+    "options": [
+      "贴在值上的标签",
+      "存储值的盒子",
+      "指向内存地址的指针",
+      "不可更改的名称"
+    ],
+    "answer": 0,
+    "explanation": "变量像贴在值上的标签，每次使用变量时 Python 会取出当前所指的值。把变量比喻为标签能更直观理解其可变性，而非固定盒子或不可更改的名称；Python 虽内部使用指针但并非直接暴露给初学者，所以比喻为指针不恰当。本题考察变量的基本概念。",
+    "hints": [
+      "想象一下你可以把同一个标签撕下来贴到不同的物体上。",
+      "变量让你能够更换指向的内容，就像更换标签所贴的物品。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码后，屏幕上会显示什么？\nmessage = \"Hello\"\nmessage = \"Hi\"\nprint(message)",
+    "options": [
+      "Hello",
+      "Hi",
+      "Hello Hi",
+      "程序报错"
+    ],
+    "answer": 1,
+    "explanation": "变量可以随时修改所指的值，Python 只记录最后一次赋值。代码先将 message 指向 \"Hello\"，然后改指向 \"Hi\"，因此打印的是 \"Hi\"。并不会累积或同时打印两个值，也不会报错。本题考察变量值的修改。",
+    "hints": [
+      "变量只能记住最新贴上的标签内容。",
+      "第二次赋值会覆盖之前的值，print 只输出当前的值。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "下列哪个变量名是符合 Python 命名规则的？",
+    "options": [
+      "2nd_place",
+      "user-name",
+      "_score",
+      "class"
+    ],
+    "answer": 2,
+    "explanation": "`_score` 以下划线开头，合法；`2nd_place` 以数字开头，非法；`user-name` 包含连字符，非法；`class` 是 Python 关键字，不能用作变量名。命名规则要求只能使用字母、数字和下划线，不能以数字打头，不能使用关键字。本题考察变量命名规则。",
+    "hints": [
+      "回忆一下，变量名里能出现哪些符号？哪些不能放在最前面？",
+      "连字符`-`和关键字都是不允许的，下划线被允许且可以放在开头。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "如果程序中使用了未定义的变量，Python 会抛出什么错误类型？",
+    "options": [
+      "SyntaxError",
+      "NameError",
+      "TypeError",
+      "ValueError"
+    ],
+    "answer": 1,
+    "explanation": "使用未定义的变量会引发 NameError，表示名字未定义。SyntaxError 是语法错误，TypeError 是类型错误，ValueError 是值错误，均不匹配。当拼写错变量名时常见的 traceback 就包含 NameError。本题考察常见错误类型识别。",
+    "hints": [
+      "想一想，打错变量名时，控制台显示的英文错误提示是什么？",
+      "错误信息中常出现类似“name 'xxx' is not defined”的字样，对应的错误类型就是 NameError。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "Python 给出的 traceback 信息的主要作用是？",
+    "options": [
+      "显示程序运行的总时间",
+      "帮助定位代码中出错的位置",
+      "自动修正拼写错误的变量名",
+      "优化代码执行性能"
+    ],
+    "answer": 1,
+    "explanation": "traceback 会回溯错误发生的位置，指出出错的行号和具体内容，帮助程序员快速定位问题。它不会修正错误、不会显示运行时间，也不涉及性能优化。掌握阅读 traceback 是调试的重要技能。本题考察 traceback 的功能。",
+    "hints": [
+      "当程序出错时，下方会显示一大段文字，里面包含了文件路径和行号。",
+      "这段信息是让你知道到底是在哪一行、因什么原因出的错。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "运行以下代码，会发生什么？\nuser_name = \"eric\"\nprint(f\"Hello {user_nme.title()}!\")",
+    "options": [
+      "正常输出 Hello Eric",
+      "抛出 NameError，提示 'user_nme' 未定义，可能建议 'user_name'",
+      "抛出 SyntaxError，因为 f-string 语法错误",
+      "正常输出 Hello eric"
+    ],
+    "answer": 1,
+    "explanation": "第 2 行使用了未定义的变量 user_nme（拼写错误），触发 NameError，traceback 会指出该名字未定义，甚至可能提示“你是不是想用 user_name?”。f-string 语法正确，不会报 SyntaxError。本题综合考查拼写错误、NameError 和 traceback 提示。",
+    "hints": [
+      "仔细检查代码里使用的变量名和定义过的变量名是否完全一致。",
+      "当变量名拼写错误时，Python 不会自动纠正，但可能会在错误信息中给出相似名称的建议。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "为什么推荐使用类似 student_name 这种描述性变量名，而不要用 sn？",
+    "options": [
+      "加快程序运行速度",
+      "节省内存空间",
+      "提高代码可读性",
+      "避免变量名冲突"
+    ],
+    "answer": 2,
+    "explanation": "描述性变量名能让阅读代码的人更容易理解变量的用途，从而提高可读性和可维护性。简短或含糊的名字虽然写起来快，但会降低代码清晰度，却不会明显影响运行速度或内存使用。本题考察良好命名习惯的重要性。",
+    "hints": [
+      "代码不仅是写给计算机的，更是写给人看的。",
+      "有意义的名称可以让人一目了然变量代表什么，不需要额外注释。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列变量名中，哪一个是不合法的？",
+    "options": [
+      "my_var",
+      "_hidden",
+      "3d_graph",
+      "first_name"
+    ],
+    "answer": 2,
+    "explanation": "`3d_graph` 以数字开头，违反 Python 变量命名规则。`my_var` 和 `first_name` 使用了字母和下划线，合法；`_hidden` 以下划线开头，也合法。变量名不能以数字打头，但可以包含数字。本题巩固命名规则。",
+    "hints": [
+      "变量名不能以什么字符开头？",
+      "允许出现字母、数字和下划线，但数字不能放在最前面。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 Python 中，变量通常被比喻成什么？",
+    "options": [
+      "A. 贴在值上的标签",
+      "B. 存储数据的盒子",
+      "C. 指向内存地址的指针",
+      "D. 固定不变的容器"
+    ],
+    "answer": 0,
+    "explanation": "Python 变量就像贴在值上的标签，每次通过变量名访问的是当前所贴的值。如果把变量理解为存储数据的盒子，就无法解释多个变量可以指向同一个对象的现象。指针类似但 Python 不显式暴露，而固定容器则不符合变量可随时重新赋值的特点。",
+    "hints": [
+      "想一想：同一个标签能否撕下来贴到别的盒子上？",
+      "Python 里的一个值可以被多个名字引用，这更像贴标签而不是装进盒子。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码后，变量 message 的值是什么？",
+    "options": [
+      "A. 'Hi'",
+      "B. 'Hello'",
+      "C. 'HelloHi'",
+      "D. 程序会报错"
+    ],
+    "answer": 0,
+    "explanation": "代码 message = 'Hello' 先将 message 指向 'Hello'，然后 message = 'Hi' 让 message 重新指向 'Hi'，最新的值会覆盖之前的关联。因此最终 message 的值是 'Hi'。选项 B 错误地认为变量会保留初始值，C 混淆了拼接操作，D 不理解重新赋值。本题考察变量的可修改性。",
+    "hints": [
+      "变量可以随时重新赋值，Python 只记录最后一次指向的值。",
+      "相当于把标签从写着'Hello'的盒子上撕下来，贴到写着'Hi'的盒子上。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下哪个变量名是合法的？",
+    "options": [
+      "A. user_name",
+      "B. 2name",
+      "C. user name",
+      "D. print"
+    ],
+    "answer": 0,
+    "explanation": "变量名只能由字母、数字和下划线组成，且不能以数字开头，不能包含空格，也不能使用 Python 内置关键字。A 符合所有规则。B 以数字开头，C 含空格，D 是关键字 print，均不合法。本题考查变量命名规则。",
+    "hints": [
+      "合法名字里可以有下划线，但数字不能放在最前面。",
+      "print 是别人已经占用过的名字，不能作为自己的变量名。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "为了代码可读性，以下哪个变量名最适合表示学生的年龄？",
+    "options": [
+      "A. student_age",
+      "B. sa",
+      "C. studentage",
+      "D. age"
+    ],
+    "answer": 0,
+    "explanation": "好的变量名应当简短且有描述性，student_age 清晰表达了“学生”和“年龄”的含义，使用下划线分隔单词更易读。sa 过于简短，含义不明；studentage 虽然合法但可读性稍差；age 没有体现“学生”这一上下文。本题考查描述性变量名的重要性。",
+    "hints": [
+      "变量名最好让人一眼看懂它存的是什么数据。",
+      "用下划线分隔多个单词可以让名字更清晰，例如 user_name。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "定义 greeting = 'Hello' 后，打印时误写为 greting，会出现什么错误？",
+    "options": [
+      "A. NameError",
+      "B. TypeError",
+      "C. ValueError",
+      "D. SyntaxError"
+    ],
+    "answer": 0,
+    "explanation": "使用未定义的变量名时，Python 会引发 NameError，提示该名字未定义。TypeError 通常出现在操作与类型不匹配时，ValueError 是类型正确但值不合适时，SyntaxError 则是语法本身写错。本题考察常见拼写错误导致的异常类型。",
+    "hints": [
+      "仔细想想，Python 找不到这个名字时会说名字什么？",
+      "traceback 里会显示 NameError: name 'greting' is not defined。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "阅读以下代码，Python 报告错误发生在哪一行？\n1: msg = 'Hi'\n2: print(msg)\n3: print(mesg)",
+    "options": [
+      "A. 第 3 行",
+      "B. 第 2 行",
+      "C. 第 1 行",
+      "D. 不会报错"
+    ],
+    "answer": 0,
+    "explanation": "第 1 行正确定义了 msg，第 2 行正常输出 'Hi'，第 3 行使用了未定义的 mesg，因此 NameError 出现在第 3 行。traceback 会精确指向出错的行号，帮助我们定位问题。本题考查阅读 traceback 的基本能力。",
+    "hints": [
+      "错误只会在 Python 发现未知名字的时候触发。",
+      "仔细对比第 2 行和第 3 行的变量名拼写有什么区别。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下关于 Python 变量的说法，哪一项是正确的？",
+    "options": [
+      "A. 变量可以随时指向不同的值",
+      "B. 变量一旦创建就不能再修改",
+      "C. 变量名字决定了所存数据的类型",
+      "D. 使用变量前必须声明它的类型"
+    ],
+    "answer": 0,
+    "explanation": "Python 是动态类型语言，变量可以随时被重新赋值为不同类型的值。B 错误，因为变量可以多次修改。C 错误，类型由值决定，与变量名无关。D 错误，Python 无需显式声明类型。本题考查变量的动态性和灵活性。",
+    "hints": [
+      "Python 允许你一会儿贴上数字，一会儿贴上文字，这说明变量很灵活。",
+      "你可以直接写 x = 5，不需要像别的语言那样写 int x = 5。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "执行以下代码后，print(y) 的输出是什么？\nx = 5\ny = x + 2\nx = 10\nprint(y)",
+    "options": [
+      "A. 7",
+      "B. 12",
+      "C. 10",
+      "D. 程序报错"
+    ],
+    "answer": 0,
+    "explanation": "在执行 y = x + 2 时，x 还是 5，所以 y 被赋值为 7。之后 x 被重新赋值为 10，但这不会影响已经计算的 y 值，因为 Python 的变量是名称绑定，赋值时只计算右侧表达式的值。因此 print(y) 输出 7。本题考查变量重新赋值不影响已绑定的旧值。",
+    "hints": [
+      "第二行 y = x + 2 是在 x 还是 5 的时候计算的，后来 x 变了会影响 y 吗？",
+      "Python 变量赋值时，右边的表达式会立刻求值，然后把结果标签贴给左边。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 Python 中，变量可以理解为什么？",
+    "options": [
+      "A. 贴在值上的标签",
+      "B. 存储值的固定容器",
+      "C. 指向内存地址的指针标识",
+      "D. 不可更改的常量名"
+    ],
+    "answer": 0,
+    "explanation": "Python 变量像贴在值上的标签，变量名与值关联，可随时更改指向，所以选 A。容器常固定不变，指针涉及底层实现，常量名不可修改，均不符合变量的可变特性。",
+    "hints": [
+      "变量的值可以在程序运行中随时更换。",
+      "你可以把标签从一个盒子撕下来贴到另一个盒子上。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码后，打印的结果是什么？\nx = 5\nx = 10\nprint(x)",
+    "options": [
+      "A. 10",
+      "B. 5",
+      "C. 15",
+      "D. None"
+    ],
+    "answer": 0,
+    "explanation": "变量可以被重新赋值，Python 只记住最新的值。x 先指向 5，然后指向 10，因此 print(x) 输出 10。5 被覆盖，不会累加，也不会输出 None。",
+    "hints": [
+      "修改变量的值后，原来的值会被替换。",
+      "Python 只记录最后一次赋予该变量的值。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "根据 Python 变量命名规则，以下哪个变量名是合法的？",
+    "options": [
+      "A. user-name",
+      "B. 2nd_name",
+      "C. user_name",
+      "D. user name"
+    ],
+    "answer": 2,
+    "explanation": "变量名只能包含字母、数字和下划线，不能以数字开头，不能有空格或连字符。C 符合规则；A 含连字符，B 以数字开头，D 含空格，均不合法。",
+    "hints": [
+      "合法的变量名只能由字母、下划线和数字组成。",
+      "注意开头字符不能是数字，分隔单词请使用下划线。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "定义 message = \"Hi\" 后，执行 print(mesage) 会发生什么？",
+    "options": [
+      "A. 输出 Hi",
+      "B. 输出 mesage",
+      "C. 引发 NameError",
+      "D. 引发 SyntaxError"
+    ],
+    "answer": 2,
+    "explanation": "mesage 与 message 不同，该变量未被定义，Python 会抛出 NameError，提示 name 'mesage' is not defined。语法没有错误，所以不会引发 SyntaxError。",
+    "hints": [
+      "变量名的大小写和拼写必须完全一致。",
+      "Python 找不到变量时的错误类型是 NameError。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "运行以下代码，输出结果是什么？\nuser_name = \"eric\"\nprint(f\"Hello {user_name.title()}!\")",
+    "options": [
+      "A. Hello eric!",
+      "B. Hello Eric!",
+      "C. Hello ERIC!",
+      "D. 报错"
+    ],
+    "answer": 1,
+    "explanation": "变量 user_name 指向字符串 \"eric\"，.title() 方法将每个单词首字母大写，因此 f-string 中 {user_name.title()} 被替换为 \"Eric\"，最终输出 \"Hello Eric!\"。",
+    "hints": [
+      "变量 user_name 的值是 \"eric\"。",
+      "字符串的 .title() 方法会将首字母变成大写。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "下列程序的输出是什么？\nmessage = \"Hello\"\nmesage = \"World\"\nprint(message)",
+    "options": [
+      "A. Hello",
+      "B. World",
+      "C. Hello World",
+      "D. 报错"
+    ],
+    "answer": 0,
+    "explanation": "mesage 与 message 是两个不同的变量。mesage = \"World\" 创建了新变量，没有修改 message 的值，所以 print(message) 仍输出 \"Hello\"。此处不会报错，但结果可能出乎意料。",
+    "hints": [
+      "注意两个变量名的拼写差异。",
+      "message 和 mesage 是完全独立的名字。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "根据变量命名建议，以下哪个名字最具有描述性且符合规范？",
+    "options": [
+      "A. un",
+      "B. username",
+      "C. user_name",
+      "D. uname"
+    ],
+    "answer": 2,
+    "explanation": "user_name 使用下划线分隔，清晰表达“用户名称”，简短且描述性强。un、uname 过于简略，username 虽然合法但全小写无分隔，可读性稍差，因此 C 是最佳选择。",
+    "hints": [
+      "好的变量名应当简短且能一眼看出用途。",
+      "需要多个单词时，Python 推荐使用下划线连接。"
+    ]
+  },
+  {
+    "kp": "变量",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "代码已经定义了 message = \"Hello\"，运行时出现错误：NameError: name 'mesage' is not defined. Did you mean: 'message'? 此时应如何修正才最符合作者本意？",
+    "options": [
+      "A. 将 print(mesage) 改为 print(message)",
+      "B. 在 print 前增加 mesage = \"...\"",
+      "C. 删除 print(mesage) 这一行",
+      "D. 将字符串改为 'mesage'"
+    ],
+    "answer": 0,
+    "explanation": "错误提示建议使用 'message'，说明开发者原本打算引用已定义的 message 变量，只是拼写错误。将 mesage 改为 message 最直接符合作者本意；新增 mesage 虽然能消除错误，但不符合原有意图。",
+    "hints": [
+      "错误消息中 Did you mean 给出了线索。",
+      "阅读错误提示时，应关注它建议的正确拼写。"
+    ]
+  }
+]

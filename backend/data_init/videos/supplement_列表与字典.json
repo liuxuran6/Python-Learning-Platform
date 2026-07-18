@@ -1,0 +1,29 @@
+[
+  {
+    "kp": "列表与字典",
+    "bv_id": "BV1rpWjevEip",
+    "title": "【语法基础】列表的定义与增删改查，列表的推导式与嵌套",
+    "duration": "40:00",
+    "author": "Python官方课程",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "列表与字典",
+    "bv_id": "BV1rpWjevEip",
+    "title": "【语法基础】元组、字典的定义与字典的增删改查",
+    "duration": "40:00",
+    "author": "Python官方课程",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "列表与字典",
+    "bv_id": "BV1rpWjevEip",
+    "title": "【语法基础】字典的常见操作二、集合的格式及使用",
+    "duration": "40:00",
+    "author": "Python官方课程",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  }
+]

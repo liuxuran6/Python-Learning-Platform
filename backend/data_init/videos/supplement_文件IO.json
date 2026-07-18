@@ -1,0 +1,29 @@
+[
+  {
+    "kp": "文件IO",
+    "bv_id": "BV19o4y1Q75E",
+    "title": "Python文件读写(File I/O)",
+    "duration": "11:00",
+    "author": "编程杨老师",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "文件IO",
+    "bv_id": "BV1NjQqYEEaM",
+    "title": "【Python基础】第九章 文件处理（上）- open和with",
+    "duration": "35:00",
+    "author": "平哥教你写bug",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "文件IO",
+    "bv_id": "BV1snQzYWEqa",
+    "title": "【Python基础】第九章 文件处理（下）- csv文件处理",
+    "duration": "18:00",
+    "author": "平哥教你写bug",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  }
+]

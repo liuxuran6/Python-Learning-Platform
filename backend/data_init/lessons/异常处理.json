@@ -1,0 +1,33 @@
+{
+  "kp": "异常处理",
+  "title": "用 try-except 让程序更稳健",
+  "content": "程序运行时可能会碰到各种意外：比如除以零、文件不存在、用户输入了字母而不是数字。Python 用“异常”（exception）对象来报告这些错误，并停止程序。但我们可以提前准备，用 try-except 代码块捕获异常，让程序继续运行，并显示友好的提示，而不是让用户看到难懂的 traceback。基本结构是：把可能出错的代码放在 try 里，如果出错，就执行 except 中的备用方案；如果 try 顺利执行，可以用 else 运行那些依赖于成功的后续代码。处理文件时，经常需要捕获 FileNotFoundError。有时候我们不想显示任何错误消息，就可以在 except 块中写一个 pass，让程序静默失败。学会这几招，你就能写出更稳定、对用户更友好的程序。存储数据时，也可以结合异常处理，确保读取文件时文件存在。总之，合理使用异常处理可以让你的程序从容应对各种意外。",
+  "code_example": "print(\"Give me two numbers, and I'll divide them.\")\nprint(\"Enter 'q' to quit.\")\n\nwhile True:\n    first = input(\"\\nFirst number: \")\n    if first == 'q':\n        break\n    second = input(\"Second number: \")\n    if second == 'q':\n        break\n\n    try:\n        result = int(first) / int(second)\n    except ZeroDivisionError:\n        print(\"You can't divide by 0!\")\n    except ValueError:\n        print(\"Please enter numbers only.\")\n    else:\n        print(f\"The result is {result}\")",
+  "sections": [
+    {
+      "title": "认识什么是异常",
+      "content": "异常就是程序运行时遇到的错误，比如除以零会产生 ZeroDivisionError，找不到文件会产生 FileNotFoundError。Python 会创建一个异常对象并停止程序，在屏幕上打印 traceback。了解异常类型能帮我们写出更有针对性的处理代码。",
+      "code_example": null
+    },
+    {
+      "title": "用 try-except 捕获除零错误",
+      "content": "把可能出错的代码放进 try 块，后面跟一个 except 指定要捕获的异常。当 try 中的代码引发 ZeroDivisionError 时，程序会跳到 except 块执行备用代码，而不会崩溃。这样用户看到的是友好的提示，而不是可怕的 traceback。",
+      "code_example": "try:\n    print(5/0)\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")"
+    },
+    {
+      "title": "使用 else 分离正常逻辑",
+      "content": "如果 try 块没有出错，Python 会跳过 except，但可能需要执行一些依赖于 try 成功的操作。这时可以把这些代码放进 else 块。例如除法成功后打印结果，这样成功路径和错误处理就分得很清楚。",
+      "code_example": "try:\n    result = a / b\nexcept ZeroDivisionError:\n    print(\"Can't divide by 0!\")\nelse:\n    print(f\"Result is {result}\")"
+    },
+    {
+      "title": "处理找不到文件的异常",
+      "content": "当我们读取文件时，如果文件不存在，会引发 FileNotFoundError。可以把 read_text() 等操作放进 try 块，并在 except FileNotFoundError 中打印一条提示，让程序有机会继续处理其他文件，而不是整个停止。",
+      "code_example": null
+    },
+    {
+      "title": "用 pass 实现静默失败",
+      "content": "有时我们希望程序在遇到错误时什么也不说，继续运行。可以在 except 块里使用 pass 语句，Python 会照常执行 except 块，但什么都不会发生。这样既处理了异常，又不会干扰用户。",
+      "code_example": "except FileNotFoundError:\n    pass"
+    }
+  ]
+}

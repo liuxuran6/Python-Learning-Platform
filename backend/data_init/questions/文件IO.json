@@ -1,0 +1,434 @@
+[
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用pathlib模块一次性读取文件全部内容，应调用Path对象的哪个方法？",
+    "options": [
+      "A. read_text()",
+      "B. read()",
+      "C. readline()",
+      "D. readlines()"
+    ],
+    "answer": 0,
+    "explanation": "pathlib 的 Path 对象提供 read_text() 方法以字符串形式返回文件全部内容。read()、readline()、readlines() 均是内置文件对象（open）的方法，不是 Path 的方法。",
+    "hints": [
+      "该方法是 Path 对象独有的，名称里带下划线。",
+      "想直接获取字符串内容，不用先 open。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行 path.write_text(123) 会发生什么？其中 path 是 Path 对象。",
+    "options": [
+      "A. 抛出 TypeError，因为参数必须是字符串",
+      "B. 文件内容变为数字 123",
+      "C. 自动将数字转换为字符串再写入",
+      "D. 数字会被当作二进制写入"
+    ],
+    "answer": 0,
+    "explanation": "Path.write_text() 只接受字符串参数，传入整数 123 会触发 TypeError。写入数字前必须用 str() 显式转换。",
+    "hints": [
+      "write_text() 的参数类型有严格要求。",
+      "与直接打印不同，写文件不会自动将数字转成字符串。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "若文件不存在，以下代码会如何？\nfrom pathlib import Path\npath = Path('secret.txt')\ncontents = path.read_text(encoding='utf-8')",
+    "options": [
+      "A. 引发 FileNotFoundError 导致程序崩溃",
+      "B. 自动创建 secret.txt 并返回空字符串",
+      "C. 返回 None 并继续执行",
+      "D. 输出默认错误信息后正常退出"
+    ],
+    "answer": 0,
+    "explanation": "在没有 try 的情况下，找不到文件会使 Python 抛出 FileNotFoundError 异常，程序会立即终止，不会自动创建文件或返回 None。",
+    "hints": [
+      "考虑未捕获异常时的默认行为。",
+      "Python 遇到未处理的异常会停止整个程序。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用 rstrip() 方法对 read_text() 得到的字符串进行处理，可以移除什么？",
+    "options": [
+      "A. 字符串末尾的空白字符（包括换行符）",
+      "B. 字符串开头的空白字符",
+      "C. 字符串中所有的空白字符",
+      "D. 文件路径末尾的斜杠"
+    ],
+    "answer": 0,
+    "explanation": "rstrip() 中的 'r' 代表右（末尾），它只会移除字符串末尾的空白字符（空格、换行符等），不影响开头或中间的空白。",
+    "hints": [
+      "方法名里的 'r' 代表哪一端？",
+      "读取文件时常用来去掉末尾多余的空行。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "要将 read_text() 获得的长字符串按行拆分成为列表，应该使用哪个字符串方法？",
+    "options": [
+      "A. splitlines()",
+      "B. split()",
+      "C. readlines()",
+      "D. strip()"
+    ],
+    "answer": 0,
+    "explanation": "splitlines() 按行边界（换行符）拆分成一个列表，保留行内容；split() 默认按空白分割，会把多个空格合并，不能保留空行。readlines() 是文件对象的方法，strip() 去除空白。",
+    "hints": [
+      "需要保留每一行的内容，包括空格。",
+      "这个方法名称直接暗示了按“线”拆分。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在 try-except-else 结构中，else 代码块何时被执行？",
+    "options": [
+      "A. 仅当 try 块中没有异常发生时",
+      "B. 无论是否发生异常都会执行",
+      "C. 在 except 捕获异常之后执行",
+      "D. 在 try 块执行之前执行"
+    ],
+    "answer": 0,
+    "explanation": "else 块只有当 try 块内代码成功执行（没有任何异常）时才会运行。如果某个 except 被触发，else 会被跳过。利用它可以把成功后的处理与异常处理分开。",
+    "hints": [
+      "else 必须跟在所有 except 后面。",
+      "它的作用类似于“如果没问题，就做这些”。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "下面代码中，哪一行会直接导致错误？\nfrom pathlib import Path\nnum = 3.14\npath = Path('pi.txt')\npath.write_text(num)",
+    "options": [
+      "A. path.write_text(num)",
+      "B. from pathlib import Path",
+      "C. num = 3.14",
+      "D. path = Path('pi.txt')"
+    ],
+    "answer": 0,
+    "explanation": "write_text() 只接受字符串，传入浮点数 3.14 会引发 TypeError。正确做法是 str(num) 后再写入。",
+    "hints": [
+      "错误可能是类型不匹配引起的。",
+      "write_text() 的参数必须为 str。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "若文件 story.txt 不存在，执行以下代码后 count 的值是多少？\nfrom pathlib import Path\npath = Path('story.txt')\ncount = 0\ntry:\n    contents = path.read_text(encoding='utf-8')\nexcept FileNotFoundError:\n    count = -1\nelse:\n    count = len(contents.split())\nprint(count)",
+    "options": [
+      "A. -1",
+      "B. 0",
+      "C. 抛出异常",
+      "D. None"
+    ],
+    "answer": 0,
+    "explanation": "文件不存在触发 FileNotFoundError，执行 except 块将 count 设为 -1，然后跳过 else。程序不会崩溃，最终打印 -1。",
+    "hints": [
+      "关注异常发生时的执行路径。",
+      "else 只在 try 无异常时才会运行。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用pathlib模块的Path对象，想要一次性读取文本文件的全部内容，应调用哪个方法？",
+    "options": [
+      "A. read_text()",
+      "B. readlines()",
+      "C. read_file()",
+      "D. open_text()"
+    ],
+    "answer": 0,
+    "explanation": "Path对象的read_text()方法用于一次性读取文件所有文本，并返回字符串。readlines()是文件对象的方法，返回列表；其他选项不是Path对象的方法。考察Path基本读取功能。",
+    "hints": [
+      "提示1：想一想，在Path对象上没有类似打开文件的操作，而是直接提供方法。",
+      "提示2：读取文本内容，方法名中带有“text”这个词，且是一步完成的。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用Path对象的write_text()写入内容时，若要写入多行文字，正确的做法是？",
+    "options": [
+      "A. 多次调用write_text()，每次写入一行",
+      "B. 在传入的字符串中使用换行符'\\n'分隔各行",
+      "C. 将各行放入一个列表，传给write_text()",
+      "D. 先调用write_text()，再用append_text()追加其余行"
+    ],
+    "answer": 1,
+    "explanation": "write_text()接受一个字符串参数，会整体写入文件。要写入多行，必须在字符串内部加入换行符'\\n'。它不支持传入列表，也没有append_text()方法。多次调用会覆盖而非追加。考察文件写入时换行的实现。",
+    "hints": [
+      "提示1：write_text()只有一个字符串参数，如何在这个参数里表示换行？",
+      "提示2：字符串中可以使用转义字符控制格式。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在Python中，当试图打开一个不存在的文件时，通常会抛出什么异常？",
+    "options": [
+      "A. FileNotFoundError",
+      "B. FileError",
+      "C. FileNotExist",
+      "D. PathError"
+    ],
+    "answer": 0,
+    "explanation": "Python中文件不存在时抛出的异常是FileNotFoundError，这是捕获此类错误的标准异常类型。其他选项并不是Python内置的文件相关异常。考察对标准异常类名的记忆。",
+    "hints": [
+      "提示1：异常名称通常能直接反映问题，‘NotFound’是常见命名方式。",
+      "提示2：标准库中文件未找到的异常类名就是 FileNotFoundError。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码：\nfrom pathlib import Path\np = Path('test.txt')\nprint(type(p.read_text(encoding='utf-8')))\n输出结果是什么？",
+    "options": [
+      "A. <class 'str'>",
+      "B. <class 'list'>",
+      "C. <class 'bytes'>",
+      "D. <class 'Path'>"
+    ],
+    "answer": 0,
+    "explanation": "read_text()方法返回的是文件的全部内容，类型为字符串（str）。如果不指定encoding，也会返回str。因此type()输出为<class 'str'>。考察read_text()返回值的类型。",
+    "hints": [
+      "提示1：这个方法的名字里有“text”，暗示返回的是文本数据。",
+      "提示2：字符串在Python中的类型是str，而read_text()直接返回文本字符串。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "阅读以下代码：\nfrom pathlib import Path\npath = Path('data.txt')\ntry:\n    contents = path.read_text()\nexcept FileNotFoundError:\n    print(\"文件找不到\")\nelse:\n    lines = contents.splitlines()\n    print(f\"行数：{len(lines)}\")\n当data.txt不存在时，程序会输出什么？",
+    "options": [
+      "A. 文件找不到",
+      "B. 行数：0",
+      "C. 抛出异常并崩溃",
+      "D. 没有任何输出"
+    ],
+    "answer": 0,
+    "explanation": "文件不存在时触发FileNotFoundError，执行except块打印“文件找不到”，然后跳过else部分，不会打印行数。程序正常捕获异常，不会崩溃。考察try-except-else控制流。",
+    "hints": [
+      "提示1：文件不存在会进入except分支，else分支什么时候执行？",
+      "提示2：except块执行后，else中的代码不会再运行。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "现有文件numbers.txt内容为三行数字123, 456, 789。执行代码：\nfrom pathlib import Path\npath = Path('numbers.txt')\nall_text = path.read_text()\nfor line in all_text.splitlines():\n    print(line, end=' ')\n运行后输出结果是什么？",
+    "options": [
+      "A. 123 456 789 ",
+      "B. 123456789",
+      "C. 123\n456\n789",
+      "D. ['123', '456', '789']"
+    ],
+    "answer": 0,
+    "explanation": "splitlines()根据换行符将字符串拆分为列表，每条一行。循环每次输出一行，并用end=' '在末尾加空格，因此会依次打印'123'、'456'、'789'，行间以空格分隔。考察splitlines()与print(end参数)的理解。",
+    "hints": [
+      "提示1：read_text()返回的是一个带换行符的字符串，splitlines()如何处理它？",
+      "提示2：循环输出时，end=' '让每次打印后以空格结尾而不是换行。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下是一段除法计算器代码：\ntry:\n    num1 = int(input('输入被除数: '))\n    num2 = int(input('输入除数: '))\n    result = num1 / num2\nexcept ValueError:\n    print('请输入数字')\nexcept ZeroDivisionError:\n    print('除数不能为零')\nelse:\n    print(f'结果：{result}')\n当用户输入被除数10、除数0时，输出是什么？",
+    "options": [
+      "A. 除数不能为零",
+      "B. 结果：0",
+      "C. 请输入数字",
+      "D. 程序没有任何输出"
+    ],
+    "answer": 0,
+    "explanation": "输入10和0，num1/num2会引发ZeroDivisionError，被对应的except捕获，打印“除数不能为零”，然后跳过else。因为异常匹配顺序，不会误入ValueError分支。考察多个except的匹配顺序。",
+    "hints": [
+      "提示1：被除数为10，除数为0时会发生什么错误？",
+      "提示2：ZeroDivisionError专门处理除零情况，会进入对应的except块。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "分析以下代码：\nfrom pathlib import Path\npath = Path('greeting.txt')\ntry:\n    content = path.read_text()\nexcept FileNotFoundError:\n    path.write_text('Hello')\n    content = path.read_text()\nprint(content.upper())\n假设greeting.txt文件初始不存在，程序运行后会输出什么？",
+    "options": [
+      "A. HELLO",
+      "B. Hello",
+      "C. 空字符串",
+      "D. 程序异常终止"
+    ],
+    "answer": 0,
+    "explanation": "初始文件不存在，read_text()抛出FileNotFoundError，进入except块。在其中先写入'Hello'到文件，再读取得到'Hello'赋值给content。最后执行upper()转换，输出'HELLO'。程序正常结束。考察文件不存在时利用异常处理进行默认创建与后续操作的组合逻辑。",
+    "hints": [
+      "提示1：文件不存在时会执行except里的代码，这些代码做了什么事情？",
+      "提示2：在except块里先创建并写入文件，然后又读取该文件，最终变量content的内容是什么？"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 pathlib 模块中，Path 对象的哪个方法可以一次性读取整个文件的内容并返回字符串？",
+    "options": [
+      "A. 使用 read_text() 方法",
+      "B. 使用 read() 方法",
+      "C. 使用 readlines() 方法",
+      "D. 使用 read_file() 方法"
+    ],
+    "answer": 0,
+    "explanation": "Path 对象提供的 read_text() 方法可以一次性读取文件全部文本并以字符串形式返回。read() 是内置文件对象的方法，readlines() 返回的是行列表，read_file() 在 pathlib 中不存在。",
+    "hints": [
+      "想一想 pathlib 模块中专门为文本读取设计的方法名称。",
+      "查找关键字‘text’，就可以锁定与字符串直接相关的方法。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "调用 read_text() 读取文件后，有时会发现字符串末尾多出一个空行，原因通常是文件末尾带有一个换行符。如果想去除末尾的空白（包括换行），应该使用字符串的哪个方法？",
+    "options": [
+      "A. 使用 strip() 去除两端空白",
+      "B. 使用 rstrip() 仅去除末尾空白",
+      "C. 使用 lstrip() 仅去除开头空白",
+      "D. 使用 split() 按空白分割"
+    ],
+    "answer": 1,
+    "explanation": "rstrip() 专门去除字符串末尾的空白字符，包括换行符 \\n，保留开头和中间的空白。strip() 会同时去除两端空白，通常也不是错误，但针对性略差；lstrip() 只去除开头；split() 则用于分割。题目强调去除末尾的空白行，因此 rstrip() 最合适。",
+    "hints": [
+      "方法名里的‘r’表示从右侧（末尾）处理。",
+      "只有带‘strip’的方法才能去除空白字符，而加‘r’表示只处理右边。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用 Path 对象的 write_text() 方法写入文件时，如果指定的文件已经存在，默认会发生什么？",
+    "options": [
+      "A. 在文件末尾追加新内容",
+      "B. 覆盖文件原有的全部内容",
+      "C. 程序报错，提示文件已存在",
+      "D. 自动在文件开头插入新内容"
+    ],
+    "answer": 1,
+    "explanation": "write_text() 方法会用传入的字符串替换文件中的所有内容，即覆盖写。如果需要追加内容，应使用 open() 等模式为 'a' 的方式进行。教材明确指出该方法会新建或覆盖文件。",
+    "hints": [
+      "想一想，如果程序需要保存最新的计算结果，是希望保留旧数据还是直接替换？",
+      "write_text() 的行为等价于‘新建或完全替换’，而不是追加。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "调用字符串的 splitlines() 方法处理从文件中读取到的大段文字，会得到什么类型的结果？",
+    "options": [
+      "A. 一个包含所有文字的字符串",
+      "B. 一个由每一行文字组成的列表",
+      "C. 一个由每一行文字组成的字典",
+      "D. 一个可直接迭代的文件对象"
+    ],
+    "answer": 1,
+    "explanation": "splitlines() 方法按换行符将字符串拆分成一个列表，每个元素是文件中的一行，且不保留换行符本身。这样可以用 for 循环逐行处理，常用于日志分析等场景。",
+    "hints": [
+      "方法名暗示它会‘分割线’，分割的结果通常是多个独立的元素。",
+      "Python 中分割字符串的方法（如 split）通常返回列表。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "阅读以下代码片段，如果文件 do_not_exist.txt 确实不存在，会发生什么？\nfrom pathlib import Path\np = Path('do_not_exist.txt')\ncontent = p.read_text()",
+    "options": [
+      "A. 程序跳过该行，content 变为空字符串",
+      "B. 程序抛出 FileNotFoundError 异常并崩溃",
+      "C. 程序自动创建一个空文件并继续运行",
+      "D. 程序输出一条警告但继续执行后续代码"
+    ],
+    "answer": 1,
+    "explanation": "在没有 try-except 保护的情况下，当 Path.read_text() 找不到文件时会立刻引发 FileNotFoundError，导致程序终止。因此需要先捕获异常，才能让程序优雅应对。",
+    "hints": [
+      "Python 遇到文件不存在时不会默默创建或忽略，而是会产生一个错误信号。",
+      "FileNotFoundError 是一种异常，如果不处理，程序就会中断执行。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "如果希望用 write_text() 一次性写入多行文本，例如第一行是“姓名”，第二行是“年龄”，应在字符串中使用什么来表示换行？",
+    "options": [
+      "A. 使用 /n 作为换行符号",
+      "B. 使用 \\n 作为换行符号",
+      "C. 使用 \\\\n 表示换行",
+      "D. 使用 <br> 作为换行符号"
+    ],
+    "answer": 1,
+    "explanation": "在 Python 字符串中，\\n 是转义序列，代表一个换行符。write_text() 遇到 \\n 就会在文件中产生新行。 \\\\n 会被解释为反斜杠加字母 n，而 /n 和 <br> 都不是 Python 的换行表示法。",
+    "hints": [
+      "在许多编程语言中，换行由一个反斜杠加字母‘n’表示。",
+      "注意转义字符只需要一个反斜杠，而不能是两个。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "已知变量 age = 25，现要将其原样写入文件 output.txt。write_text() 只接受字符串参数，正确的做法是？",
+    "options": [
+      "A. 直接传入：p.write_text(age)",
+      "B. 转换为字符串：p.write_text(str(age))",
+      "C. 使用 repr 包装：p.write_text(repr(age))",
+      "D. 格式化为整数：p.write_text(format(age, 'd'))"
+    ],
+    "answer": 1,
+    "explanation": "write_text() 要求参数必须是字符串，因此需要将数字转换为字符串，最直接的方式是使用 str()。repr() 虽然也能得到字符串，但教材中明确强调使用 str() 进行转换。format() 返回的也是字符串，但不如 str() 简单直接。",
+    "hints": [
+      "需要把数字变成用引号括起来的形式，即从整数变为字符串。",
+      "Python 内置的类型转换函数以‘str’开头，可以直接完成这一操作。"
+    ]
+  },
+  {
+    "kp": "文件IO",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "以下代码尝试读取 alice.txt 并统计单词数。假设该文件不存在，运行程序后会看到什么输出？\nfrom pathlib import Path\n\npath = Path('alice.txt')\ntry:\n    contents = path.read_text(encoding='utf-8')\nexcept FileNotFoundError:\n    print(\"文件未找到\")\nelse:\n    words = contents.split()\n    print(f\"单词数: {len(words)}\")",
+    "options": [
+      "A. 打印“单词数: 0”",
+      "B. 打印“文件未找到”",
+      "C. 程序崩溃并抛出 FileNotFoundError",
+      "D. 先打印“单词数: 0”，再打印“文件未找到”"
+    ],
+    "answer": 1,
+    "explanation": "当 alice.txt 不存在时，read_text() 抛出 FileNotFoundError，控制流立即进入 except 块，打印“文件未找到”。由于异常被捕获，else 部分不会执行，程序也不会崩溃。因此只有一句输出。",
+    "hints": [
+      "仔细看 try-except-else 的流程：异常会跳转到 except，同时跳过 else。",
+      "只有 try 块内的代码全部成功时，才会执行 else 块。"
+    ]
+  }
+]

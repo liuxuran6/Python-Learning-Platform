@@ -1,0 +1,33 @@
+{
+  "kp": "模块与包",
+  "title": "把函数装进工具箱：模块",
+  "content": "当程序越写越长，把所有函数堆在一个文件里很容易混乱。Python的模块就像一个工具箱，你可以把相关的函数放进一个单独的.py文件（即模块），然后在主程序中用import命令“取出”需要的工具。这样不仅能让你在不同程序中重复使用代码，还能让程序结构更清晰。导入整个模块时，需要用“模块名.函数名()”的方式调用，这样能一眼看出函数来自哪里。如果只需要模块中的一两个函数，可以用 from...import... 直接导入，调用时不用加模块名前缀。当函数名或模块名太长时，可以用 as 关键字起个简短好记的别名。要特别注意：尽量别用 from 模块 import * 这种偷懒的写法，因为它会把模块里所有东西都塞进当前文件，容易造成命名冲突，让代码变得难以理解。良好实践是：要么导入整个模块使用点号，要么明确导入需要的函数。这样你的代码既安全又清晰。",
+  "code_example": "# 假设有一个 greetings.py 文件，内容如下：\n# def say_hello(name):\n#     print(f'Hello, {name}!')\n# def say_bye(name):\n#     print(f'Goodbye, {name}!')\n\n# 在主程序中演示多种导入方式\nimport greetings\nfrom greetings import say_bye\nfrom greetings import say_hello as hello\nimport greetings as g\n\ngreetings.say_hello('Alice')    # 使用模块.函数\nsay_bye('Bob')                  # 直接使用导入的函数\nhello('Charlie')                # 使用函数别名\ng.say_bye('David')              # 使用模块别名",
+  "sections": [
+    {
+      "title": "创建你的第一个模块",
+      "content": "模块就是一个保存了函数或类的.py文件。比如，新建一个greetings.py文件，在里面定义两个函数。这个文件就是一个模块，可以被其他程序导入。把常用功能做成模块，就像准备一个工具箱，以后想用就能直接拿来用。",
+      "code_example": null
+    },
+    {
+      "title": "导入整个模块",
+      "content": "使用 import 模块名 导入整个模块，然后用 模块名.函数名() 调用。这样调用的好处是，函数名前带模块名，可以明确知道它来自哪里，避免与其他函数重名。这种方式适合模块中有多个函数都需要使用的情况。",
+      "code_example": "import greetings\ngreetings.say_hello('Alice')"
+    },
+    {
+      "title": "只导入需要的函数",
+      "content": "如果只需要用到模块中少数的函数，可以用 from 模块名 import 函数名 的方式直接导入。调用时不用加模块名前缀，代码更简洁。你还可以用逗号分隔，一次导入多个函数。",
+      "code_example": "from greetings import say_bye\nsay_bye('Bob')"
+    },
+    {
+      "title": "给模块或函数起别名",
+      "content": "当模块名或函数名较长时，用 as 关键字起一个简短别名。比如 import greetings as g，之后用 g.say_hello() 调用。也可以给函数起别名：from greetings import say_hello as hello。这样既保持清晰又省事。",
+      "code_example": "import greetings as g\nfrom greetings import say_hello as hello\ng.say_bye('David')\nhello('Charlie')"
+    },
+    {
+      "title": "避开星号导入的陷阱",
+      "content": "使用 from 模块 import * 会把模块中所有名称导入当前空间，容易导致命名冲突和难以调试的问题。除非临时测试，否则应避免使用，优先选择前面介绍的明确导入方式。",
+      "code_example": null
+    }
+  ]
+}

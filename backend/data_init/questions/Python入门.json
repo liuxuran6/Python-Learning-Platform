@@ -1,0 +1,426 @@
+[
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "要检查电脑上是否已安装 Python 3.9 或更高版本，应在终端中输入哪条命令？",
+    "options": [
+      "A. python --version 或 python3 --version",
+      "B. python install check",
+      "C. check python",
+      "D. python --check-version"
+    ],
+    "answer": 0,
+    "explanation": "检查 Python 版本的标准命令是 python --version 或 python3 --version。选项 B 是臆造的安装命令，选项 C 和 D 都不是有效的终端指令。考察知识点：验证 Python 安装状态。",
+    "hints": [
+      "想想在终端里如何查看软件的版本号，通常会有 --version 参数。",
+      "在命令行中，python 后面跟的应是控制台参数，而不是完整短语。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "运行教材中的 hello_world.py 程序后，控制台显示的预期结果是？",
+    "options": [
+      "A. 输出 Hello Python world!",
+      "B. 输出 hello_world.py",
+      "C. 输出 print(\"Hello Python world!\")",
+      "D. 没有任何输出"
+    ],
+    "answer": 0,
+    "explanation": "代码 print(\"Hello Python world!\") 会输出双引号内的字符串，因此控制台显示 Hello Python world!。选项 B 只会输出文件名，选项 C 会原样输出代码文本，选项 D 错误，因为程序正确执行会有输出。考察 print() 函数的基本用法。",
+    "hints": [
+      "print() 函数会将其括号内的内容输出到屏幕。",
+      "注意括号内是字符串字面量，而不是文件名或代码文本。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 VS Code 中新建一个 Python 程序文件时，文件名应该用什么后缀？",
+    "options": [
+      "A. .py",
+      "B. .python",
+      "C. .txt",
+      "D. .vs"
+    ],
+    "answer": 0,
+    "explanation": "Python 程序文件的标准扩展名是 .py。使用其他后缀如 .python 或 .txt 会导致编辑器无法正确识别 Python 语法并运行程序。考察对 Python 文件命名规范的理解。",
+    "hints": [
+      "这个后缀是 Python 单词的缩写。",
+      "回顾教材中 hello_world.py 的文件名，后缀是两个小写字母。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "如果 Python 安装正常但 print(\"Hello Python world!\") 输出错误，最常见的原因是什么？",
+    "options": [
+      "A. 拼写错误或括号、引号不匹配",
+      "B. 电脑没有连接网络",
+      "C. VS Code 未安装中文语言包",
+      "D. 文件名不是英文"
+    ],
+    "answer": 0,
+    "explanation": "根据教材“面对安装故障”一节，代码无法执行的常见原因是拼写错误（如把 print 写成 printe）或括号、引号未配对。网络、中文包和文件名语言通常不会导致该错误。考察基本的代码错误诊断知识。",
+    "hints": [
+      "Python 对代码的书写格式非常敏感，少一个标点符号都不行。",
+      "仔细检查你的代码和教材中的示例是否完全一致，尤其是单词拼写和符号。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在 Windows 上安装 Python 时，为什么必须勾选“Add Python to PATH”选项？",
+    "options": [
+      "A. 为了能在终端任意目录下直接运行 python 命令",
+      "B. 为了将 Python 设置为默认浏览器",
+      "C. 为了给 Python 添加图形界面",
+      "D. 为了安装 VS Code 编辑器"
+    ],
+    "answer": 0,
+    "explanation": "勾选“Add Python to PATH”可将 Python 解释器的路径添加到系统环境变量中，这样在命令提示符的任何位置都能直接使用 python 命令。不勾选则只能进入安装目录运行，其他选项描述的功能与 PATH 无关。考察对安装过程中重要选项的理解。",
+    "hints": [
+      "PATH 是操作系统用来查找可执行程序的路径列表。",
+      "如果不在 PATH 中，每次运行 Python 都需要输入完整的安装路径。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "VS Code 安装 Python 扩展后，主要提供了哪些编程便利？",
+    "options": [
+      "A. 代码高亮、错误提示和调试功能",
+      "B. 自动购买 Python 书籍",
+      "C. 将 Python 代码翻译成中文",
+      "D. 每天更换编辑器的主题皮肤"
+    ],
+    "answer": 0,
+    "explanation": "Python 扩展主要提供语法高亮、自动补全、错误波浪线提示、调试工具等，相当于让编辑器“听懂”Python。其他选项是虚构的功能。考察对代码编辑工具扩展作用的理解。",
+    "hints": [
+      "扩展主要是帮助人更高效地编写和调试代码，而不是改变代码本身。",
+      "想象一下：代码中的关键字会变成不同颜色，出错的地方会有红色波浪线。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "运行以下代码片段会输出什么？\nprint(\"Hello\"\nprint(\"world\")",
+    "options": [
+      "A. 报错，因为第一行缺少右括号",
+      "B. Helloworld",
+      "C. Hello\nworld",
+      "D. print(\"Hello\")"
+    ],
+    "answer": 0,
+    "explanation": "第一行 print(\"Hello\" 缺少闭合的右括号，属于语法错误（SyntaxError），代码无法执行，因此会显示错误提示，不会输出任何内容。选项 B 和 C 是假设代码修正后的结果，选项 D 是代码文本本身，均不正确。考察对 Python 语法严格性的理解。",
+    "hints": [
+      "Python 要求括号必须成对出现，缺失任何一个都会导致错误。",
+      "错误报告会比输出内容更早出现，程序会停止在语法错误的行。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "关于从终端直接运行 Python 程序，以下哪种说法是正确的？",
+    "options": [
+      "A. 在程序所在目录下，执行 python hello_world.py 即可运行",
+      "B. 必须先打开 VS Code 才能运行 .py 文件",
+      "C. 只能用鼠标双击 .py 文件来运行",
+      "D. 终端运行 Python 程序需要用特殊的运行命令 run"
+    ],
+    "answer": 0,
+    "explanation": "在终端中切换到程序所在目录，使用 python 文件名.py 的命令即可运行 Python 程序。VS Code 不是必选项，双击 .py 文件可能一闪而过或不显示结果，而 run 不是 Python 标准运行命令。考察在命令行环境下执行 Python 脚本的方法。",
+    "hints": [
+      "Python 解释器可以直接执行 .py 文件，不需要依赖编辑器。",
+      "在终端中，python 命令后跟脚本文件名是标准运行方式。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question": "要检查电脑上是否已安装Python，应在终端输入什么命令？",
+    "options": [
+      "python --version",
+      "python -v",
+      "python version",
+      "python --ver"
+    ],
+    "answer": 0,
+    "explanation": "正确命令是 python --version（或 python3 --version），用于显示当前Python版本。选项B中 -v 通常为verbose模式；选项C缺少连字符，不是合法命令；选项D中 --ver 只是部分缩写，实际命令需完整拼写。考察Python环境检查方法。",
+    "hints": [
+      "回想教材提到打开终端后输入的单词。",
+      "命令由 'python' 加上两个连字符和一个完整的英文单词组成。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question": "在Windows系统安装Python时，哪个选项是必须勾选的？",
+    "options": [
+      "Add Python to PATH",
+      "Install for all users",
+      "Create shortcuts",
+      "Set environment variables"
+    ],
+    "answer": 0,
+    "explanation": "必须勾选 'Add Python to PATH'，才能让系统识别 python 命令，在任意路径下运行Python。选项B为多用户安装，非必须；选项C创建快捷方式可选；选项D设置环境变量是概括描述，实际正是通过勾选第一个选项实现。考察Python安装关键步骤。",
+    "hints": [
+      "思考安装过程中怎样才能在命令行直接使用 python 命令。",
+      "教材中特别强调了Windows用户务必勾选的选项，名称中有 'PATH'。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question": "为VS Code安装Python扩展后，编辑器主要获得了什么能力？",
+    "options": [
+      "语法高亮、自动补全和调试支持",
+      "内置Python解释器",
+      "自动生成完整项目",
+      "连接Python官网查阅文档"
+    ],
+    "answer": 0,
+    "explanation": "Python扩展能让VS Code支持Python语法高亮、代码补全、调试等功能，就像给编辑器加上了翻译助手。选项B错误，扩展不包含解释器；选项C夸大，不会自动生成项目；选项D不直接提供。考察开发环境配置。",
+    "hints": [
+      "想想扩展安装后，代码颜色和提示发生了什么变化。",
+      "教材说扩展使编辑器可以高亮代码、帮助调试，这些功能正是选项里描述的。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question": "Python程序文件的常用扩展名是什么？",
+    "options": [
+      ".py",
+      ".python",
+      ".txt",
+      ".code"
+    ],
+    "answer": 0,
+    "explanation": "Python源文件扩展名是 .py，如 hello_world.py。选项B .python 非标准；选项C .txt 为文本文件，Python也能读取但不会直接运行；选项D .code 无此约定。考察Python文件识别。",
+    "hints": [
+      "教材中创建的文件叫什么？注意点后面的几个字母。",
+      "Python文件后缀是两个字母，是 'Python' 单词的缩写。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question": "运行代码 print(\"Hello Python world!\") 后，终端输出的内容是？",
+    "options": [
+      "Hello Python world!",
+      "\"Hello Python world!\"",
+      "Hello Python world!（含引号）",
+      "打印错误"
+    ],
+    "answer": 0,
+    "explanation": "print函数输出括号内字符串的内容，不包含外层双引号。选项B会显示引号是因为引号嵌套或直接输出字符串表示；选项C错误；选项D不会发生，因为代码正确。考察print函数基本行为。",
+    "hints": [
+      "注意print打印的是引号内的文字，还是连同引号一起显示？",
+      "实际运行后只会看到没有引号的问候语。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question": "当Python程序运行失败时，解释器提供的错误报告被称为什么？",
+    "options": [
+      "traceback",
+      "error log",
+      "debug info",
+      "fault report"
+    ],
+    "answer": 0,
+    "explanation": "Python的错误报告称为 traceback，它会显示错误类型和发生位置。选项B 'error log' 是通用日志概念；选项C 'debug info' 调试信息；选项D 'fault report' 故障报告，均非Python术语。考察Python错误反馈机制。",
+    "hints": [
+      "教材中提到，如果程序没跑起来，Python会给你一份什么？",
+      "这份报告像导航地图，名字以 'trace' 开头，让人可以追溯错误。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "进阶",
+    "question": "下列四个Python语句中，哪一行会导致SyntaxError（语法错误）？",
+    "options": [
+      "print(\"Hello\")",
+      "print(Hello)",
+      "print(\"Hello\"",
+      "print(\"Hello world!\")"
+    ],
+    "answer": 2,
+    "explanation": "选项C缺少右括号，是语法不完整，会引发SyntaxError。选项A和D语法正确；选项B虽然Hello未定义，但不是语法错误，运行时才会抛出NameError。考察对语法错误与运行时错误的区分。",
+    "hints": [
+      "仔细检查每个语句的括号和引号是否匹配。",
+      "语法错误通常是因为括号、引号没有成对出现。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question": "假设已编写了hello_world.py文件，要从终端运行该程序，应输入什么命令？",
+    "options": [
+      "python hello_world.py",
+      "python hello_world",
+      "run hello_world.py",
+      "execute hello_world.py"
+    ],
+    "answer": 0,
+    "explanation": "命令是 python hello_world.py，表示用Python解释器执行该文件。选项B缺少 .py 后缀，解释器找不到文件；选项C和D不是有效的命令行命令。考察从终端运行Python脚本的方法。",
+    "hints": [
+      "回想运行Python程序时，需要哪个单词加上文件名？",
+      "教材中提到在终端使用 'python' 命令加上文件名后缀 .py。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在Windows系统上安装Python时，为了能在命令行中直接使用python命令，必须勾选哪个选项？",
+    "options": [
+      "A. Add Python to PATH",
+      "B. Install for all users",
+      "C. Customize installation",
+      "D. Include testing tools"
+    ],
+    "answer": 0,
+    "explanation": "安装向导中的“Add Python to PATH”选项会将Python路径写入系统环境变量，使得终端可以在任意目录识别python命令。选项B、C、D均不会完成此配置，因此可能造成‘python’无法识别的错误。这个知识点考察了Python安装的关键步骤，确保环境准备就绪。",
+    "hints": [
+      "想想安装完成后，为什么有时在终端输入python会提示'不是内部或外部命令'？",
+      "在安装界面的底部有一个复选框，文字包含'PATH'字样。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在VS Code中，想要让编辑器识别Python代码并支持高亮、错误提示，需要安装什么？",
+    "options": [
+      "A. Python扩展",
+      "B. Java扩展",
+      "C. C++扩展",
+      "D. HTML扩展"
+    ],
+    "answer": 0,
+    "explanation": "VS Code的Python扩展由微软官方提供，它能激活语法高亮、智能补全、调试以及一键运行Python程序等功能。其他扩展分别针对对应语言，无法让VS Code理解Python代码，因此不能提供所需的支持。这考察了编程环境搭建中编辑器的配置要点。",
+    "hints": [
+      "它会在扩展市场中被标记为微软出品，搜索'Python'就能看到。",
+      "安装后，VS Code才会识别.py文件并进行代码高亮和错误检查。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "根据教程，第一个Python程序文件的建议名称是什么？",
+    "options": [
+      "A. hello_world.py",
+      "B. hello_world.txt",
+      "C. first_program.py",
+      "D. my_script.py"
+    ],
+    "answer": 0,
+    "explanation": "教程中明确将文件命名为hello_world.py，是为了与代码内打印的内容‘Hello Python world!’相呼应，并保持传统习惯。选项B是文本文件，不能当作Python脚本运行；C、D虽为合法名称，但不是教程建议的标准命名。",
+    "hints": [
+      "想一想，教程中在哪个文件中写下了print('Hello Python world!')？",
+      "文件名包含'hello'和'world'，并且扩展名为.py。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "运行教程中的第一个程序hello_world.py，屏幕上会输出什么内容？",
+    "options": [
+      "A. Hello Python world!",
+      "B. Hello World!",
+      "C. print(\"Hello Python world!\")",
+      "D. 没有输出"
+    ],
+    "answer": 0,
+    "explanation": "代码中print函数的参数是双引号内的字符串，因此执行时会原样输出该字符串，而不是打印代码本身。选项B改变了内容，选项C是源代码文本，选项D与实际运行结果不符。这考察对print函数基本作用的理解。",
+    "hints": [
+      "程序执行的是print()里面的内容，不会把print本身打印出来。",
+      "仔细看双引号中包含了哪些单词，这就是要输出的内容。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "如果将print函数误写为prnt，程序运行时会发生什么？",
+    "options": [
+      "A. Python抛出NameError，提示prnt未定义",
+      "B. 自动将prnt纠正为print并执行",
+      "C. 程序无任何反应地结束",
+      "D. 屏幕上输出prnt"
+    ],
+    "answer": 0,
+    "explanation": "Python是大小写敏感、严格检查名称的语言，未定义的名称会触发NameError，并在错误报告中指出prnt is not defined。Python不会自动纠正拼写错误，因此B错误；C和D都不符合实际行为。这考察常见拼写错误的认知及错误报告机制。",
+    "hints": [
+      "回忆一下，如果拼错一个单词，Python会给出什么颜色的文本提示？",
+      "错误类型是NameError，它提示某个名字没有被定义。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "Python程序出现错误时，提供的详细错误信息通常被称为什么？",
+    "options": [
+      "A. traceback",
+      "B. error log",
+      "C. debug info",
+      "D. crash report"
+    ],
+    "answer": 0,
+    "explanation": "Python的错误报告被称为traceback，它显示错误发生的调用栈，帮助程序员定位问题。选项B、C、D是其他语境下可能用到的术语，但在Python官方文档和教程中均使用traceback指代这一信息。这考察对Python错误提示术语的理解。",
+    "hints": [
+      "当程序出错时，终端会出现多行文字，最上面一般以Traceback开头。",
+      "这种信息展示了错误发生的位置和调用顺序。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在VS Code中编写完Python代码后，按下哪个快捷键可以不调试直接运行程序？",
+    "options": [
+      "A. Ctrl+F5",
+      "B. F5",
+      "C. Ctrl+Shift+F10",
+      "D. Alt+R"
+    ],
+    "answer": 0,
+    "explanation": "VS Code中Ctrl+F5会以“运行而不调试”的模式执行当前Python文件，在终端快速显示结果；F5则启动调试模式，会进入调试视图。选项C和D并非VS Code的默认Python运行快捷键。这考察VS Code常用操作，属于开发效率的基础知识。",
+    "hints": [
+      "这个快捷键和F5有关，但不会打开调试面板。",
+      "按住Ctrl键再按F5，就是直接运行。"
+    ]
+  },
+  {
+    "kp": "Python入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "假设终端当前目录下有一个hello.py文件，要直接用终端运行它，应该输入什么命令？",
+    "options": [
+      "A. python hello.py",
+      "B. run hello.py",
+      "C. python run hello.py",
+      "D. exec hello.py"
+    ],
+    "answer": 0,
+    "explanation": "在命令行环境中，使用python（或python3）加上脚本文件名即可运行Python程序。选项B不是有效的命令，C会尝试运行run模块，D也不是Python程序的启动方式。这考察从终端执行Python脚本的基本语法，属于进阶操作。",
+    "hints": [
+      "命令以解释器名称开头，后面跟要执行的文件名。",
+      "类似于在VS Code中一键运行，但这里需要手动输入python和文件名。"
+    ]
+  }
+]

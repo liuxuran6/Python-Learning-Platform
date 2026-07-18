@@ -1,0 +1,434 @@
+[
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在Python中，表达式 'a' == 'A' 的结果是什么？",
+    "options": [
+      "A. True",
+      "B. False",
+      "C. None",
+      "D. Error"
+    ],
+    "answer": 1,
+    "explanation": "Python的'=='比较区分大小写，'a'和'A'是不同的字符，因此结果为False。选项A适合不区分大小写的情况，C和D在比较操作中不会出现。本题考察条件测试的大小写特性。",
+    "hints": [
+      "想想字符串比较时，字母的大小写是否会被当作不同字符？",
+      "Python中'a'和'A'的ASCII码不同，所以它们不相等。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下哪个表达式可以正确判断变量x的值不等于10？",
+    "options": [
+      "A. x =! 10",
+      "B. x != 10",
+      "C. x <> 10",
+      "D. x not 10"
+    ],
+    "answer": 1,
+    "explanation": "Python中不等于的正确写法是'!='。选项A语法错误，选项C是某些旧语言写法，Python不支持，选项D缺少比较运算符。本题考察不等号的使用。",
+    "hints": [
+      "Python里有专门表示“不等于”的运算符，不是多个符号随意组合。",
+      "像'!='就可以，不要和赋值或其它语言混淆。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码后输出什么？\nx = 5\nif x > 10:\n    print('Greater')\nelse:\n    print('Smaller')",
+    "options": [
+      "A. Greater",
+      "B. Smaller",
+      "C. 无输出",
+      "D. 报错"
+    ],
+    "answer": 1,
+    "explanation": "x=5不大于10，条件为假，因此执行else分支打印'Smaller'。选项A为条件成立时输出，C忽略else，D无语法错误。本题考察if-else的基本执行逻辑。",
+    "hints": [
+      "先判断if后条件是否成立，不成立时会走哪条路？",
+      "条件假时程序会跳到else下面的代码块。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "当score=75时，下列代码的输出是什么？\nscore = 75\nif score >= 90:\n    grade = 'A'\nelif score >= 80:\n    grade = 'B'\nelif score >= 70:\n    grade = 'C'\nelse:\n    grade = 'D'\nprint(grade)",
+    "options": [
+      "A. A",
+      "B. B",
+      "C. C",
+      "D. D"
+    ],
+    "answer": 2,
+    "explanation": "代码从上到下检查条件，75>=90为假，75>=80为假，75>=70为真，因此执行第三个分支，grade被赋值为'C'。之后跳过剩余elif和else。本题考察elif的顺序判断机制。",
+    "hints": [
+      "Python的elif会依次判断，遇到第一个成立的就不再往下看了。",
+      "75满足哪个条件？注意顺序，70这条分支会在它之前的两条都失败后生效。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下代码的输出是什么？\nfruits = ['apple', 'banana', 'cherry']\nif 'banana' in fruits:\n    print('Yes')\nelse:\n    print('No')",
+    "options": [
+      "A. Yes",
+      "B. No",
+      "C. 报错",
+      "D. 无输出"
+    ],
+    "answer": 0,
+    "explanation": "in关键字可以检查元素是否属于列表，'banana'确实在fruits中，条件为True，打印'Yes'。选项B误判，C和D则忽略了正确查找。本题考察in与列表的结合使用。",
+    "hints": [
+      "想想'banana'是不是这个列表的成员？用什么关键词可以检查？",
+      "in就是专门检查是否存在的操作符，结果为True或False。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下哪个选项能在列表my_list为空时，打印'空'？",
+    "options": [
+      "A. if not my_list: print('空')",
+      "B. if my_list: print('空')",
+      "C. if len(my_list) != 0: print('空')",
+      "D. if my_list and True: print('空')"
+    ],
+    "answer": 0,
+    "explanation": "空列表在条件测试中视为False，'not my_list'为True，所以A会打印。B只在非空时打印，C判断非空才打印，D同样要求非空。本题考察空列表在if中的真值判断。",
+    "hints": [
+      "Python会把空列表当作假值，非空列表当作真值。",
+      "要想在空时执行，必须让条件在空时为真，试试not。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "执行以下代码，x=15,y=5时输出什么？\nif x > 10 and y > 10:\n    print('Both')\nelif x > 10 or y > 10:\n    print('One')\nelse:\n    print('None')",
+    "options": [
+      "A. Both",
+      "B. One",
+      "C. None",
+      "D. 报错"
+    ],
+    "answer": 1,
+    "explanation": "第一个条件x>10 and y>10中，y>10为假，整个and为假；接着elif x>10 or y>10中，x>10为真，or条件立即为真，于是打印'One'。本题综合考察and/or在if-elif中的短路逻辑。",
+    "hints": [
+      "先判断and：只有两边都为真才为真。y>10成立吗？",
+      "如果and不成立，再检查or，只要有一边为真就为真。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下代码的输出是什么？\ntoppings = ['mushrooms', 'extra cheese']\nif 'pineapple' not in toppings:\n    print('Missing')\nelse:\n    print('Delicious')",
+    "options": [
+      "A. Missing",
+      "B. Delicious",
+      "C. 无输出",
+      "D. 报错"
+    ],
+    "answer": 0,
+    "explanation": "not in检查'pineapple'是否不在列表中，确实不在，条件为True，打印'Missing'。选项B是存在时输出，C和D忽略了条件。本题考察not in与列表结合。",
+    "hints": [
+      "先看要检查的元素是否在列表里，'pineapple'在吗？",
+      "not in就是“不在……里面”的意思，条件成立时会走if分支。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在Python中，表达式 'apple' == 'Apple' 的结果是什么？",
+    "options": [
+      "A. True",
+      "B. False",
+      "C. 报错",
+      "D. None"
+    ],
+    "answer": 1,
+    "explanation": "Python在比较字符串时严格区分大小写，'apple'与'Apple'首字母不同，因此结果为False。选项A忽略了大小写差异；C、D不会出现。此题考察条件测试中==对字符串的比较规则。",
+    "hints": [
+      "==用于判断两个值是否完全一致，包括每个字符的大小写。",
+      "尝试在Python中运行会直接得到布尔值，不会引发错误。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下代码的输出是什么？age = 16\nif age >= 18:\n    print('可投票')\nelse:\n    print('不可投票')",
+    "options": [
+      "A. 可投票",
+      "B. 不可投票",
+      "C. 报错",
+      "D. 无输出"
+    ],
+    "answer": 1,
+    "explanation": "age为16不满足条件age>=18，所以执行else分支，打印“不可投票”。代码缩进正确，不会报错。本题考察if-else实现二选一逻辑。",
+    "hints": [
+      "先判断条件表达式是否为True，16不小于18。",
+      "else总会随if的False分支执行。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "用户输入姓名保存在变量name中，现要判断是否为'Alice'且不区分大小写，以下哪个条件表达式正确？",
+    "options": [
+      "A. name == 'Alice'",
+      "B. name.lower() == 'alice'",
+      "C. name.upper() == 'Alice'",
+      "D. name == 'alice'"
+    ],
+    "answer": 1,
+    "explanation": "要忽略大小写，应先将字符串统一转换为小写（或大写）再比较。B将name转为小写后与全小写'alice'比较，正确。A和D仍区分大小写；C中大、小写混杂，无法正确匹配所有输入形式。",
+    "hints": [
+      "统一大小写可以消除输入格式差异。",
+      "lower()返回原字符串的小写版本，确保与全小写目标比较。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "toppings = ['mushrooms', 'onions', 'pineapple']，判断'pineapple'是否在列表中的正确表达式是？",
+    "options": [
+      "A. 'pineapple' == toppings",
+      "B. 'pineapple' in toppings",
+      "C. toppings.contains('pineapple')",
+      "D. 'pineapple'.isin(toppings)"
+    ],
+    "answer": 1,
+    "explanation": "用in关键字可以检查元素是否存在于列表中。A比较字符串与整个列表，永远为False；C和D不是Python列表方法。本题考察if与列表结合时使用in进行成员检查。",
+    "hints": [
+      "Python中检查元素在列表中的关键字是in。",
+      "直接写为 '元素' in 列表名 即可。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "有如下代码：\nage = 10\nif age < 4:\n    price = 0\nelif age < 18:\n    price = 25\nelif age < 65:\n    price = 40\nelse:\n    price = 20\n请问变量price的值是多少？",
+    "options": [
+      "A. 0",
+      "B. 25",
+      "C. 40",
+      "D. 20"
+    ],
+    "answer": 1,
+    "explanation": "age为10，顺序检查条件：age<4为False，进入第一个elif age<18为True，执行price=25，随后跳过所有后续分支。因此price为25。此题考察elif多分支的短路特性。",
+    "hints": [
+      "程序从上到下检查每个条件，遇到第一个True即停止。",
+      "10小于18，所以第二个分支会被执行。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "要判断数字x是否大于0且小于100，正确的Python条件表达式是？",
+    "options": [
+      "A. x > 0 or x < 100",
+      "B. x > 0 and x < 100",
+      "C. x > 0 & x < 100",
+      "D. x > 0 && x < 100"
+    ],
+    "answer": 1,
+    "explanation": "用and连接两个比较可以同时满足条件。A用or，只要x>0就成立，无法限制上限；C中&是位运算符且优先级异常，可能导致逻辑错误；D不是Python的语法。考察复合条件and的用法。",
+    "hints": [
+      "同时满足两个条件应使用逻辑与操作符。",
+      "Python的逻辑与关键字是and，而非&&或&。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "orders = []\nif orders:\n    for order in orders:\n        print(f'制作 {order}')\nelse:\n    print('没有订单！')\n请预测程序输出。",
+    "options": [
+      "A. 输出'没有订单！'",
+      "B. 遍历空列表，不输出任何内容",
+      "C. 报错，不能对空列表执行for循环",
+      "D. 先输出'制作'再报错"
+    ],
+    "answer": 0,
+    "explanation": "空列表在if条件中视为False，因此直接执行else分支打印“没有订单！”。Python允许安全地遍历空列表，不会报错。本题考察列表真值判断与if-else的配合。",
+    "hints": [
+      "在Python中，空列表、空字符串等对象的布尔值均为False。",
+      "if orders: 会先检查列表是否有元素。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "toppings = ['mushrooms', 'extra cheese', 'green peppers']\nrequested_topping = 'mushrooms'\n\nif requested_topping in toppings:\n    print(f'添加 {requested_topping}')\nelse:\n    print(f'抱歉，没有 {requested_topping}')\n请预测输出。",
+    "options": [
+      "A. 添加 mushrooms",
+      "B. 抱歉，没有 mushrooms",
+      "C. 无输出",
+      "D. 报错"
+    ],
+    "answer": 0,
+    "explanation": "requested_topping的值'mushrooms'存在于toppings列表中，因此条件成立，执行if分支，打印“添加 mushrooms”。此题结合列表成员检查与if输出，考察if与in的联合使用。",
+    "hints": [
+      "判断'mushrooms'是否在列表中，使用in关键字。",
+      "在列表中则执行if块的print语句。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在Python中，表达式 'apple' == 'Apple' 的结果是什么？",
+    "options": [
+      "A. True",
+      "B. False",
+      "C. 报错",
+      "D. 无输出"
+    ],
+    "answer": 1,
+    "explanation": "字符串比较区分大小写，'apple' 和 'Apple' 首字母大小写不同，因此相等判断为 False。Python 不会因大小写报错，也不会没有输出，表达式求值得到布尔值。",
+    "hints": [
+      "Python在比较两个字符串时会逐字符检查，包括大小写差异。",
+      "首字母'a'和'A'是不同的字符，所以它们不相等。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码后，变量 status 的值是什么？\nif 5 > 10:\n    status = '大'\nelse:\n    status = '小'",
+    "options": [
+      "A. '大'",
+      "B. '小'",
+      "C. None",
+      "D. 报错"
+    ],
+    "answer": 1,
+    "explanation": "条件 5 > 10 为 False，所以执行 else 分支，status 被赋值为 '小'。没有语法错误，status 不会保留未定义状态。",
+    "hints": [
+      "先计算 5 > 10 的真假结果，决定进入哪个分支。",
+      "5 不大于 10，所以会跳过 if 内的代码，执行 else 部分。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列代码的输出是什么？\ntoppings = ['蘑菇', '青椒']\nif '蘑菇' in toppings:\n    print('有蘑菇')\nelse:\n    print('没蘑菇')",
+    "options": [
+      "A. 有蘑菇",
+      "B. 没蘑菇",
+      "C. 报错",
+      "D. 无输出"
+    ],
+    "answer": 0,
+    "explanation": "'蘑菇' 在 toppings 列表中，所以 in 判断为 True，执行 if 分支输出 '有蘑菇'。else 分支被跳过。",
+    "hints": [
+      "in 关键字用来检查一个元素是否存在于列表中。",
+      "列表里包含 '蘑菇' 这个元素，所以条件成立。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "表达式 3 != 3 的计算结果是什么？",
+    "options": [
+      "A. True",
+      "B. False",
+      "C. 3",
+      "D. None"
+    ],
+    "answer": 1,
+    "explanation": "!= 表示“不等于”，3 等于 3，所以“不等于”条件为假，结果为 False。",
+    "hints": [
+      "!= 判断左右两边是否不相等。",
+      "两边都是 3，数值完全相同，所以不是“不相等”的情况。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "根据以下代码，若 age = 70，输出的 price 是多少？\nif age < 4:\n    price = 0\nelif age < 18:\n    price = 5\nelif age < 65:\n    price = 10\nelse:\n    price = 15",
+    "options": [
+      "A. 0",
+      "B. 5",
+      "C. 10",
+      "D. 15"
+    ],
+    "answer": 3,
+    "explanation": "age=70 不满足所有 elif 条件（<4,<18,<65），最终进入最后的 else 分支，price 被设置为 15。elif 按顺序检查，遇到第一个 True 就停止。",
+    "hints": [
+      "自顶向下依次判断每个条件，70 不满足前三个小于条件。",
+      "所有 elif 条件都不成立时，才会执行最后的 else。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "代码片段：\nx = 20\nif x > 10:\n    result = 'A'\nelif x > 15:\n    result = 'B'\nelif x > 5:\n    result = 'C'\nelse:\n    result = 'D'\n\n执行后 result 的值是？",
+    "options": [
+      "A. 'A'",
+      "B. 'B'",
+      "C. 'C'",
+      "D. 'D'"
+    ],
+    "answer": 0,
+    "explanation": "if-elif 结构从上往下检查，x>10 为 True，所以 result 被赋值为 'A'，后续的 elif 和 else 都会被跳过，即使 x>15 也是 True 也不再检查。",
+    "hints": [
+      "elif 的检查顺序是从上到下的，一旦某个条件成立，后面的条件就不会再看。",
+      "虽然 20>15 也为真，但程序在第一个 if 分支就已经执行了。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "设 a=5, b=10，下列哪个表达式返回 True？",
+    "options": [
+      "A. a > 3 and b < 15",
+      "B. a < 3 and b < 15",
+      "C. a > 3 and b > 15",
+      "D. a == 5 and b == 5"
+    ],
+    "answer": 0,
+    "explanation": "选项 A：a>3 为 True，b<15 为 True，and 运算符要求两边都为 True，所以结果为 True。B 中 a<3 为 False，C 中 b>15 为 False，D 中 b==5 为 False，因此都返回 False。",
+    "hints": [
+      "and 要求左右两个条件都为真时，整个表达式才为真。",
+      "将 a 和 b 的值代入每个条件，检查是否为真。"
+    ]
+  },
+  {
+    "kp": "条件语句",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "下面代码执行后，输出结果是什么？\npizzas = ['玛格丽塔', '夏威夷', '意式腊肠']\nfor pizza in pizzas:\n    if pizza == '夏威夷':\n        print('菠萝披萨')\n    else:\n        print(f'{pizza}披萨')",
+    "options": [
+      "A. 依次输出：玛格丽塔披萨、菠萝披萨、意式腊肠披萨",
+      "B. 依次输出：菠萝披萨、菠萝披萨、菠萝披萨",
+      "C. 依次输出：玛格丽塔披萨、意式腊肠披萨",
+      "D. 程序抛出异常"
+    ],
+    "answer": 0,
+    "explanation": "for 循环依次取出每个披萨名称，if 检查是否为'夏威夷'，是则打印'菠萝披萨'，否则打印原名称+'披萨'。因此输出三行：玛格丽塔披萨、菠萝披萨、意式腊肠披萨。无异常。",
+    "hints": [
+      "循环会依次处理列表中的每一个元素，针对不同元素可能执行不同的 print。",
+      "只有在 pizza 等于 '夏威夷' 时才会替换为 '菠萝披萨'，其他情况保持原名称加'披萨'。"
+    ]
+  }
+]

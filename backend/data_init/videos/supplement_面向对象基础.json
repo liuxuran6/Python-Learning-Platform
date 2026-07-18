@@ -1,0 +1,9 @@
+[
+  {"kp": "面向对象基础", "bv_id": "BV1sHU9BmEne", "title": "面向对象基础-概述", "duration": "11:00", "author": "黑马程序员", "difficulty": "基础", "video_type": "讲解"},
+  {"kp": "面向对象基础", "bv_id": "BV1sHU9BmEne", "title": "面向对象基础-类与对象", "duration": "29:00", "author": "黑马程序员", "difficulty": "基础", "video_type": "讲解"},
+  {"kp": "面向对象基础", "bv_id": "BV1sHU9BmEne", "title": "面向对象基础-实例方法", "duration": "13:00", "author": "黑马程序员", "difficulty": "基础", "video_type": "讲解"},
+  {"kp": "面向对象基础", "bv_id": "BV1sHU9BmEne", "title": "面向对象基础-案例(教务系统-准备)", "duration": "17:00", "author": "黑马程序员", "difficulty": "基础", "video_type": "实战"},
+  {"kp": "面向对象基础", "bv_id": "BV1sHU9BmEne", "title": "面向对象基础-案例(教务系统-添加学生信息)", "duration": "14:00", "author": "黑马程序员", "difficulty": "基础", "video_type": "实战"},
+  {"kp": "面向对象基础", "bv_id": "BV1sHU9BmEne", "title": "面向对象基础-案例(教务系统-修改删除查询)", "duration": "11:00", "author": "黑马程序员", "difficulty": "基础", "video_type": "实战"},
+  {"kp": "面向对象基础", "bv_id": "BV1sHU9BmEne", "title": "面向对象基础-案例(教务系统-运行测试)", "duration": "16:00", "author": "黑马程序员", "difficulty": "基础", "video_type": "实战"}
+]

@@ -1,0 +1,28 @@
+{
+  "kp": "变量",
+  "title": "变量：可变的标签",
+  "content": "变量是 Python 中最基本的概念之一，可以理解为贴在值上的标签。例如，message = \"Hello Python world!\" 就把一段文字和 message 这个名称关联起来。之后无论在程序的哪个地方使用 message，Python 都会取出它当前所指的值。你可以随时修改变量的值，就像把标签从一个盒子撕下来贴到另一个盒子上，Python 永远记录最新的值。命名变量时，要遵守规则：只能使用字母、数字和下划线，不能以数字开头，不能有空格，避免使用 Python 关键字。好的变量名简短且有描述性，比如用 user_name 而不是 un。拼写时要格外小心，如果变量名前后不一致，会引发 NameError，Python 会给出 traceback 帮助你定位错误。学会阅读错误信息是编程的重要技能。通过反复练习，你很快就能得心应手地使用变量。",
+  "code_example": "# 变量演示：赋值、修改与简单命名\nmessage = \"Hello Python world!\"\nprint(message)\n\n# 修改变量的值\nmessage = \"Hello Python Crash Course world!\"\nprint(message)\n\n# 使用描述性变量名\nuser_name = \"eric\"\nprint(f\"Hello {user_name.title()}!\")",
+  "sections": [
+    {
+      "title": "理解变量就是标签",
+      "content": "变量就像贴在值上的标签。比如 message = \"Hello Python world!\"，就是给那段文字贴上了 message 的标签。以后每次使用 message，Python 就会取出它当前所指的值。变量让程序变得更灵活，可以随时更换指向的内容。",
+      "code_example": "message = \"Hello Python world!\"\nprint(message)"
+    },
+    {
+      "title": "动手修改变量的值",
+      "content": "变量可以随时更换所指的值。比如先让 message 指向 \"Hello\"，打印后，再让它指向 \"Hi\"，再打印。Python 会记住最新的值，就像标签从一个盒子上撕下来贴到另一个盒子上。",
+      "code_example": "message = \"Hello\"\nprint(message)\nmessage = \"Hi\"\nprint(message)"
+    },
+    {
+      "title": "遵循变量命名规则",
+      "content": "给变量起名字要遵守规则：只能包含字母、数字和下划线，不能以数字打头；不能有空格，可以用下划线分隔单词；不要用 print 这类关键字；名字要简短有描述性，比如 student_name 比 sn 好。养成全小写的习惯，让代码更清晰。",
+      "code_example": null
+    },
+    {
+      "title": "排查常见的拼写错误",
+      "content": "如果打错变量名，Python 会报 NameError。比如你定义了 message，但打印时写成了 mesage，解释器会提示 'mesage' 未定义，甚至可能询问你是不是想用 'message'。仔细阅读 traceback，找出哪一行出错，然后检查拼写。",
+      "code_example": "message = \"Hello\"\nprint(message)  # 正确写法\n\n# 下面的写法会引发错误（已注释掉）\n# print(mesage)  # NameError: name 'mesage' is not defined"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "kp": "列表与字典",
+    "bv_id": "BV1sHU9BmEne",
+    "title": "列表list-案例1",
+    "duration": "12:00",
+    "author": "黑马程序员",
+    "difficulty": "基础",
+    "video_type": "实战"
+  },
+  {
+    "kp": "列表与字典",
+    "bv_id": "BV1sHU9BmEne",
+    "title": "字典dict-案例实现",
+    "duration": "30:00",
+    "author": "黑马程序员",
+    "difficulty": "基础",
+    "video_type": "实战"
+  }
+]

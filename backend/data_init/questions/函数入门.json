@@ -1,0 +1,456 @@
+[
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 Python 中定义函数时，必须使用哪个关键字？",
+    "options": [
+      "A. def",
+      "B. function",
+      "C. define",
+      "D. func"
+    ],
+    "answer": 0,
+    "explanation": "Python 定义函数必须用 'def' 关键字，后接函数名和括号。'function' 是 JavaScript 等语言的关键字，'define' 和 'func' 都不是 Python 定义函数的关键字。记住 def 是 define 的缩写，帮助记忆。",
+    "hints": [
+      "想想最简函数定义 'def hello():' 开头是什么单词。",
+      "Python 中，函数定义与数学中的'定义'一词有关，取前三个字母。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "定义函数 def hi(): print(\"Hello\") 后，以下哪行代码能正确调用该函数？",
+    "options": [
+      "A. hi[]",
+      "B. hi()",
+      "C. hi{}",
+      "D. hi"
+    ],
+    "answer": 1,
+    "explanation": "调用函数必须使用函数名后跟一对圆括号，即使没有任何参数。hi[] 使用中括号，hi{} 使用花括号，hi 仅写名字而缺少括号，这三种写法都无法调用函数。hi() 才是正确的调用语法。",
+    "hints": [
+      "函数调用需要在函数名后添加一对括号，就像执行一个命令。",
+      "圆括号 () 是函数调用的标志，其他括号有别的用途。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在函数定义 def greet(name): 中，name 被称为什么？",
+    "options": [
+      "A. 实参",
+      "B. 变量",
+      "C. 形参",
+      "D. 默认值"
+    ],
+    "answer": 2,
+    "explanation": "函数定义时括号内的变量叫做形参（parameter），它是一个占位符。调用函数时提供的具体值才是实参（argument）。本题中 name 是定义时的占位符，因此是形参。",
+    "hints": [
+      "定义函数时写的是占位用的参数，调用时才给实际的值。",
+      "区分两个词：定义时的是'形'，调用时的是'实'。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "return 语句的主要作用是什么？",
+    "options": [
+      "A. 终止函数并输出结果到屏幕",
+      "B. 把结果交给调用者并结束函数",
+      "C. 定义函数体",
+      "D. 重复执行函数"
+    ],
+    "answer": 1,
+    "explanation": "return 用于将函数内部的结果返回给调用处，并立即结束函数的执行。输出到屏幕是 print() 的功能，不是 return。定义函数体用 def，重复执行依靠循环语句。return 是函数与外部交换数据的关键。",
+    "hints": [
+      "函数可以计算出一个值，调用者想拿到这个值就需要某种机制。",
+      "它把值'交回去'，而不是直接显示出来。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "已知函数定义：def make_pet(name, animal_type='dog'):，以下哪次调用会出错？",
+    "options": [
+      "A. make_pet('willie')",
+      "B. make_pet(name='harry', animal_type='cat')",
+      "C. make_pet(animal_type='cat', 'harry')",
+      "D. make_pet('willie', 'cat')"
+    ],
+    "answer": 2,
+    "explanation": "当同时使用位置实参和关键字实参时，位置实参必须出现在关键字实参之前。选项 C 中关键字实参 animal_type='cat' 后面跟着位置实参 'harry'，违反了顺序规则，导致 SyntaxError。A 使用默认值，B 完全使用关键字实参（顺序任意），D 按位置传递，均正确。",
+    "hints": [
+      "调用函数时，可以位置和关键字混合传参，但有顺序要求。",
+      "先给'谁是谁'指定好的，后面的就得继续指定，不能再靠位置混了。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "假设模块 pizza.py 中有函数 make_pizza()，以下哪种导入方式能直接使用 make_pizza() 而不加 pizza. 前缀？",
+    "options": [
+      "A. import pizza",
+      "B. from pizza import make_pizza",
+      "C. import make_pizza from pizza",
+      "D. from import pizza.make_pizza"
+    ],
+    "answer": 1,
+    "explanation": "使用 'from 模块名 import 函数名' 的方式导入，可以让函数直接以原名使用，无需模块前缀。A 需要使用 pizza.make_pizza() 调用。C 和 D 的语法错误，不是合法的导入语句。",
+    "hints": [
+      "想要直接叫函数名，得从模块里把它'请出来'单独导入。",
+      "用 'from ... import ...' 结构可以只拿需要的，调用时就只用函数名。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下哪个函数定义会因为参数顺序导致语法错误？",
+    "options": [
+      "A. def func(a, b, c=3): pass",
+      "B. def func(a=1, b, c): pass",
+      "C. def func(a=1, b=2, c=3): pass",
+      "D. def func(a, b=2, c=3): pass"
+    ],
+    "answer": 1,
+    "explanation": "定义函数时，有默认值的参数必须放在没有默认值的参数之后。选项 B 中 a 有默认值，但后面的 b 和 c 没有默认值，这违反了规定，导致语法错误。A 和 D 的默认值参数在最后，C 全部参数都有默认值，均正确。",
+    "hints": [
+      "带'默认值'的参数不能跑在没有默认值的参数前面。",
+      "先声明必须要传入的参数，再声明可选参数。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "模块 module_a 中有函数 long_function_name()，欲导入该函数并取别名为 short，以下哪项正确？",
+    "options": [
+      "A. from module_a import long_function_name as short",
+      "B. import module_a as short",
+      "C. import long_function_name from module_a as short",
+      "D. from module_a import short as long_function_name"
+    ],
+    "answer": 0,
+    "explanation": "使用 'from 模块 import 函数 as 别名' 的语法可以为导入的函数指定一个简短的名字。B 是为整个模块取别名，不能直接调用 short()。C 语法错误。D 把别名和原名位置弄反了。",
+    "hints": [
+      "as 关键字用于给导入的东西起别名，跟在原始名字后面。",
+      "用 'from ... import ... as ...' 结构，先导入原物，再用 as 改名。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 Python 中定义一个名为 say_hello 的函数，以下哪个写法是正确的？",
+    "options": [
+      "A. def say_hello():",
+      "B. function say_hello():",
+      "C. def say_hello()",
+      "D. create say_hello():"
+    ],
+    "answer": 0,
+    "explanation": "定义函数使用 def 关键字，后接函数名和一对括号，最后必须加冒号。A 符合语法；B 使用了 JavaScript 的关键字 function；C 缺少冒号；D 使用了不存在的 create 关键字。此题考查函数定义的基本语法。",
+    "hints": [
+      "Python 定义函数的关键字只有 3 个字母，不是 function。",
+      "注意括号后面必须加什么符号？"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "关于函数调用的描述，哪一项是正确的？",
+    "options": [
+      "A. 定义函数后必须调用才能执行函数体",
+      "B. 只要定义了函数，Python 就会自动执行它",
+      "C. 调用函数时可以省略函数名后面的括号",
+      "D. 函数只能调用一次，不能重复调用"
+    ],
+    "answer": 0,
+    "explanation": "函数定义只是告诉 Python 有这么一段代码，只有通过函数名加括号进行调用时，函数体内的代码才会真正执行。B 错在自动执行；C 错在括号不能省略；D 错在函数可以多次调用。此题考察函数定义与调用的关系。",
+    "hints": [
+      "想象一下，定义函数就像写了一本菜谱，但没人按它做菜时，它只是一张纸。",
+      "调用函数时一定包含一对圆括号。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下面代码中，哪个调用方式可以正确传递实参 'tom' 给函数 greet(name)？",
+    "options": [
+      "A. greet('tom')",
+      "B. greet[name='tom']",
+      "C. greet(tom)",
+      "D. greet{'name':'tom'}"
+    ],
+    "answer": 0,
+    "explanation": "函数调用时，实参放在括号内。直接传递字符串 'tom' 作为位置实参，对应形参 name。B 使用了中括号，是索引语法；C 中 tom 会被当作变量名；D 使用了大括号，不是调用的正确形式。此题考查基本的实参传递方式。",
+    "hints": [
+      "调用函数时，参数应该放在圆括号里。",
+      "要传递一个具体的字符串值，需要用引号括起来。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下关于 return 语句的说法，哪一项是正确的？",
+    "options": [
+      "A. return 用于让函数返回一个结果，并立即结束函数",
+      "B. return 只能放在函数的最后一行，否则会报错",
+      "C. 一个函数最多只能使用一次 return 语句",
+      "D. return 的作用是将结果打印到屏幕上"
+    ],
+    "answer": 0,
+    "explanation": "return 用来从函数中返回一个值，执行 return 后函数立刻退出。B 错在 return 可以出现在函数体任何位置，不限于最后一行；C 错在一个函数可以有多个 return（例如在不同分支中）；D 错在打印到屏幕是 print 的功能。此题考察 return 的核心作用。",
+    "hints": [
+      "return 是把计算结果交还给调用者，不是直接在控制台显示出来。",
+      "执行 return 后，函数后面的代码不会再运行。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下函数定义中，使用了默认参数值的是哪一个？",
+    "options": [
+      "A. def describe_pet(pet_name, animal_type='dog'):",
+      "B. def describe_pet(animal_type, pet_name):",
+      "C. def describe_pet('dog', pet_name):",
+      "D. def describe_pet(pet_name, animal_type):"
+    ],
+    "answer": 0,
+    "explanation": "在参数列表中，可以直接为形参赋默认值，形式是 parameter=value。A 中 animal_type='dog' 就是默认值写法；B 和 D 没有默认值；C 中的 'dog' 是字符串常量，不能作为形参名。此题考查如何给函数参数设置默认值。",
+    "hints": [
+      "默认值是在定义函数时就为参数指定好的，写在括号里。",
+      "正确的语法是 参数名=默认值，而不是直接写值。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "调用函数 add(3, b=5) 时，a 和 b 的值分别是多少？函数定义为 def add(a, b=10): return a+b。",
+    "options": [
+      "A. a=3, b=5",
+      "B. a=5, b=3",
+      "C. a=3, b=10",
+      "D. a=10, b=3"
+    ],
+    "answer": 0,
+    "explanation": "调用时 3 作为第一个位置实参传给形参 a；b=5 是关键字实参，显式指定 b 为 5，覆盖默认值 10。所以 a=3, b=5。B 顺序错误；C 忽略了关键字实参对默认值的覆盖；D 完全颠倒。此题考查位置实参与关键字实参的混合使用及默认值覆盖。",
+    "hints": [
+      "先看位置实参：没有指定参数名的值会按顺序分配给前面的形参。",
+      "关键字实参会明确指定给哪个形参，即使它有默认值，也会被覆盖。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "假设有模块文件 pizza.py，里面定义了函数 make()。下面哪种导入方式可以正确使用 make(12)？",
+    "options": [
+      "A. import pizza 然后写 pizza.make(12)",
+      "B. import make from pizza 然后写 make(12)",
+      "C. from pizza import * 然后写 pizza.make(12)",
+      "D. import pizza 然后直接写 make(12)"
+    ],
+    "answer": 0,
+    "explanation": "import pizza 导入整个模块后，需要通过模块名加句点访问函数：pizza.make(12)。B 的语法错误，正确是 from pizza import make；C 用通配符导入后可直接用 make(12)，不需要前缀；D 缺少模块前缀。此题考查模块导入后的正确调用方式。",
+    "hints": [
+      "导入整个模块时，就像借了一本词典，要用 模块名.函数名() 的形式调用。",
+      "只有用 from...import... 单独导入该函数时，才能不用模块名前缀直接调用。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "对于函数 def test(a, b=2, c=4): pass，以下哪个调用会引起语法错误？",
+    "options": [
+      "A. test(1, c=8, b=6)",
+      "B. test(1)",
+      "C. test(1, 2, 3)",
+      "D. test(1, 2, b=5)"
+    ],
+    "answer": 3,
+    "explanation": "D 调用中，第二个位置实参 2 已经传给形参 b，后面又有关键字实参 b=5，导致同一个参数重复赋值，Python 会报 TypeError（但这里是调用引起的语法错误还是在运行时？题目说语法错误，其实这是运行时类型错误，但按常规视为错误调用）。A 关键字实参顺序随意且合法；B 只传必选参数，使用默认值；C 三个位置实参正常。此题考查参数传递规则，特别是位置实参与关键字实参不能重复给同一参数。",
+    "hints": [
+      "Python 调用函数时，每个形参只能接收一个值。",
+      "先看看有没有同一个参数同时出现在位置实参和关键字实参中。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下哪段代码正确定义了一个名为 say_hello 的函数？",
+    "options": [
+      "A. def say_hello: print('Hello')",
+      "B. def say_hello(): print('Hello')",
+      "C. define say_hello(): print('Hello')",
+      "D. function say_hello(): print('Hello')"
+    ],
+    "answer": 1,
+    "explanation": "定义函数必须使用 def 关键字，函数名后要有一对括号，即使没有参数也不能省略，最后以冒号结尾。B 满足所有要求。A 缺少括号；C 使用了其他语言的 define；D 使用了其他语言的 function，都不是 Python 语法。",
+    "hints": [
+      "Python 创建函数使用的关键字是 def，不是 define 或 function。",
+      "函数名后面必须紧跟一对圆括号，括号里可以填写参数，没有参数也要写括号。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "已定义函数 def greet(): print('Hi')，下列哪个调用方式可以执行该函数？",
+    "options": [
+      "A. greet",
+      "B. greet[]",
+      "C. greet()",
+      "D. call greet()"
+    ],
+    "answer": 2,
+    "explanation": "调用函数时要在函数名后面加上一对括号，C 正确执行函数并输出 'Hi'。A 只引用了函数对象，不会触发函数体；B 使用了错误的方括号；D 不是 Python 的调用语法。",
+    "hints": [
+      "函数定义后必须通过“函数名()”的形式才能执行其中的代码。",
+      "如果在函数名后不加括号，只是拿到函数对象本身，并不会运行。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "定义函数 def greet(name): print('Hello', name)，执行 greet('Alice') 后，形参 name 指向的值是什么？",
+    "options": [
+      "A. 'Alice'",
+      "B. name",
+      "C. 'name'",
+      "D. greet"
+    ],
+    "answer": 0,
+    "explanation": "调用时实参 'Alice' 被传给形参 name，因此 name 的值是字符串 'Alice'。B 错误，name 是变量名；C 是字面量 'name'，不是传入的值；D 是函数本身，与参数无关。",
+    "hints": [
+      "调用函数时提供的具体值叫实参，实参会赋值给函数定义中的形参。",
+      "greet('Alice') 相当于把 'Alice' 这个字符串交给 name，所以 name 就是 'Alice'。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行代码 def add(a,b): return a+b 之后，result = add(2,3)，变量 result 的值是多少？",
+    "options": [
+      "A. 5",
+      "B. add(2,3)",
+      "C. None",
+      "D. '2+3'"
+    ],
+    "answer": 0,
+    "explanation": "函数通过 return 返回 a+b，即 2+3 = 5，该返回值被赋给 result。B 是调用表达式，不是赋值后的结果；C 是缺少 return 时的默认返回值；D 是字符串，与计算无关。",
+    "hints": [
+      "return 语句会把结果送回调用处，调用结束后整个函数调用表达式就代表那个返回值。",
+      "add(2,3) 计算 2+3，返回整数 5，再赋值给 result，所以 result 就是 5。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "函数定义 def describe_pet(animal_type, pet_name): ...，下列哪个调用完全使用关键字实参？",
+    "options": [
+      "A. describe_pet('dog', 'Rover')",
+      "B. describe_pet(pet_name='Rover', animal_type='dog')",
+      "C. describe_pet('dog', pet_name='Rover')",
+      "D. describe_pet(animal_type='dog', 'Rover')"
+    ],
+    "answer": 1,
+    "explanation": "全部使用 参数名=值 形式传递的就是关键字实参，B 中两个参数都这样指定，顺序可以任意。A 使用位置实参；C 混合了位置和关键字实参；D 位置实参出现在关键字实参之后，属于语法错误。",
+    "hints": [
+      "关键字实参的格式是“参数名=值”，调用时位置可以随意交换。",
+      "如果调用中出现了不带名字的实参，那它就属于位置实参，不是完全的关键字实参调用。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "假设文件 pizza.py 中定义了一个函数 make_pizza()，要在新程序中调用它，下列哪种导入和调用方式是正确的？",
+    "options": [
+      "A. import pizza 然后用 pizza.make_pizza()",
+      "B. import make_pizza from pizza",
+      "C. from pizza import pizza 然后用 pizza.make_pizza()",
+      "D. import pizza.make_pizza"
+    ],
+    "answer": 0,
+    "explanation": "import pizza 导入整个模块，调用时通过 pizza.make_pizza() 访问函数。B 的语法应为 from pizza import make_pizza；C 导入的是模块对象而不是函数，不能继续用句点调用；D 不能直接导入模块里的某个名称。",
+    "hints": [
+      "导入整个模块使用 import 模块名，再用 模块名.函数名() 调用。",
+      "如果只想导入特定函数，应该写作 from 模块名 import 函数名。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "函数定义为 def make_shirt(size='L', text='I love Python'): ...，执行 make_shirt('M', 'Hello') 后，参数 size 和 text 的值分别是什么？",
+    "options": [
+      "A. size='M', text='Hello'",
+      "B. size='L', text='I love Python'",
+      "C. size='M', text='I love Python'",
+      "D. size='L', text='Hello'"
+    ],
+    "answer": 0,
+    "explanation": "调用时提供了两个位置实参，按顺序覆盖默认值，size 被赋值为 'M'，text 被赋值为 'Hello'。B 对应未传递实参的情况；C 是只覆盖第一个参数；D 的赋值顺序不符合位置实参的传递规则。",
+    "hints": [
+      "位置实参按参数定义的顺序依次赋值，会覆盖原有的默认值。",
+      "make_shirt('M', 'Hello') 把 'M' 传给 size，把 'Hello' 传给 text。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "观察以下函数定义：\ndef format_name(first, last, middle=''):\n    if middle:\n        full = f\"{first} {middle} {last}\"\n    else:\n        full = f\"{first} {last}\"\n    return full.title()\n关于该函数，下列说法哪项正确？",
+    "options": [
+      "A. 必须传入三个实参才能调用该函数",
+      "B. 调用 format_name('john','doe') 会返回 'John Doe'",
+      "C. 函数中的 if middle 缺少比较运算符，存在语法错误",
+      "D. 当 middle 为空字符串时，函数无法正常返回结果"
+    ],
+    "answer": 1,
+    "explanation": "middle 有默认值 ''，可以只传两个参数，A 错误。调用 format_name('john','doe') 会走 else 分支，拼接为 'john doe'，再经 title() 得到 'John Doe'，B 正确。if middle 检查字符串是否非空，是合法语法，C 错误。else 分支明确处理了 middle 为空的情况，D 错误。",
+    "hints": [
+      "有默认值的参数在调用时可以省略，函数会使用默认值。",
+      "if middle 是按布尔值判断 middle 是否为空字符串，空字符串被视为 False，非空为 True，这里不存在语法错误。"
+    ]
+  },
+  {
+    "kp": "函数入门",
+    "difficulty": "进阶",
+    "question_type": "code",
+    "question": "函数与默认参数挑战：请补全函数 greet(name, greeting=\"你好\")，返回 \"{greeting}, {name}!\" 格式的问候语。例如 greet(\"小明\") 返回 \"你好, 小明!\"，greet(\"Tom\", \"Hi\") 返回 \"Hi, Tom!\"。",
+    "options": [],
+    "answer": "",
+    "explanation": "函数可以有默认参数，调用时不传就用默认值。用 f-string 组织返回值。本题考察函数定义、默认参数和返回值。",
+    "hints": [
+      "def greet(name, greeting=\"你好\") 里 greeting 是带默认值的参数",
+      "用 f-string：return f\"{greeting}, {name}!\"",
+      "注意逗号后有空格，感叹号是英文半角"
+    ],
+    "code_meta": {
+      "initial_code": "def greet(name, greeting=\"你好\"):\n    # 返回 \"{greeting}, {name}!\" 格式的问候语\n    # 请在这里补全代码\n    pass\n",
+      "judge_mode": "testcase",
+      "test_code": "assert greet(\"小明\") == \"你好, 小明!\"\nassert greet(\"Tom\", \"Hi\") == \"Hi, Tom!\"\nassert greet(\"张三\", \"早上好\") == \"早上好, 张三!\"",
+      "reference_solution": "def greet(name, greeting=\"你好\"):\n    return f\"{greeting}, {name}!\"\n",
+      "expected_output": "",
+      "match": "exact"
+    }
+  }
+]

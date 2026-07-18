@@ -1,0 +1,456 @@
+[
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码后，输出结果是什么？\ncurrent_number = 1\nwhile current_number <= 3:\n    print(current_number)\n    current_number += 1",
+    "options": [
+      "A. 1 2 3",
+      "B. 1 2 3 4",
+      "C. 1 2",
+      "D. 2 3"
+    ],
+    "answer": 0,
+    "explanation": "该循环从current_number=1开始，每次检查条件<=3，满足则执行循环体：打印当前值并加1。循环3次后current_number变为4，条件不成立，循环结束，因此输出1 2 3。选项B多打印了4，C缺少3，D从2开始均不符合执行过程。考察while循环的基本执行流程和条件判断。",
+    "hints": [
+      "注意循环变量在每个循环周期中是如何变化的。",
+      "当current_number变成4时，条件current_number<=3是否为真？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "想让下面的while循环能正常结束，最合适的修改是什么？\nn = 5\nwhile n > 0:\n    print(\"运行中\")",
+    "options": [
+      "A. 在循环体内添加 n = n - 1",
+      "B. 将条件改为 n < 0",
+      "C. 直接删除 print 行",
+      "D. 在循环前把 n 改为 0"
+    ],
+    "answer": 0,
+    "explanation": "原循环中n始终为5，条件n>0永远为True，且循环体内没有改变n的语句，会造成死循环。添加n=n-1后，n逐步减小，最终n变为0时条件不再成立，循环正常结束。B选项改为n<0后条件一开始就为False，循环不会执行；C选项删除print不影响条件；D选项提前改n为0只能让循环不执行，并非正常结束。考察在while循环体内修改条件变量以避免死循环。",
+    "hints": [
+      "循环能够结束的关键是什么？",
+      "如果没有任何代码改变n的值，n > 0这个条件会一直成立吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列关于循环“标志”的说法，正确的是哪一项？",
+    "options": [
+      "A. 使用变量作为标志，只要将其设为False，下一次条件检查时循环就会结束",
+      "B. 标志只能用于退出游戏，不能用于其他程序",
+      "C. 标志必须命名为 active，否则Python无法识别",
+      "D. 在while循环中使用标志时，不能再使用break语句"
+    ],
+    "answer": 0,
+    "explanation": "标志通常是一个布尔变量（如True/False），在程序运行中根据条件将其设为False，下一次循环开始前检查条件时就会发现条件不再满足，从而结束循环。B项错误，标志可用于任何需要多条件统一控制的场景；C项错误，变量名可以自由命名；D项错误，标志与break并不冲突，可以结合使用。考察用标志控制while循环的概念。",
+    "hints": [
+      "游戏里经常用一个全局开关来决定是否继续运行，当生命值用尽或玩家退出时，把这个开关“关闭”。",
+      "这个开关其实就是一个变量，比如running=True，什么时候把它改成False？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "运行下面代码，屏幕上的输出是什么？\nn = 0\nwhile n < 10:\n    n += 1\n    if n % 2 == 0:\n        continue\n    print(n, end=' ')",
+    "options": [
+      "A. 1 3 5 7 9",
+      "B. 2 4 6 8 10",
+      "C. 1 2 3 4 5 6 7 8 9 10",
+      "D. 程序陷入死循环，不停输出"
+    ],
+    "answer": 0,
+    "explanation": "n初始为0，每次循环先加1，再判断是否为偶数。若为偶数则执行continue，跳过本次循环剩余的print语句，直接开始下一次判断；若是奇数则正常打印。因此依次打印出1 3 5 7 9。选项B是偶数集合，与逻辑相反；选项C遗漏了continue的跳过效果；选项D不会发生，因为n会逐渐增大直到条件不成立。考察continue在while循环中的作用。",
+    "hints": [
+      "continue会跳过循环体中剩下的代码，直接回到条件判断。",
+      "画出n的变化轨迹：n=1时不是偶数，打印；n=2时是偶数，会执行哪条语句？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在Python的while循环中，break语句的作用是什么？",
+    "options": [
+      "A. 立即退出整个循环，执行循环后面的语句",
+      "B. 跳过本次循环的剩余代码，并继续下一次循环判断",
+      "C. 重新开始当前这次循环",
+      "D. 终止程序的运行"
+    ],
+    "answer": 0,
+    "explanation": "break用于立即跳出当前循环，不再执行循环体内break之后的代码，且不会继续进行条件判断，程序接着执行该循环之后的语句。B项描述的是continue的功能；C项和D项均不是break的行为。考察break的基本功能。",
+    "hints": [
+      "想象音乐播放器在用户点击“停止”时，是跳过当前歌曲还是直接跳出播放列表？",
+      "break的英文原意是“打破”，它打破的是整个循环结构。"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "执行下面程序，如果用户输入并回车 'quit'，会发生什么？\nwhile True:\n    city = input(\"请输入你去过的城市：\")\n    if city == 'quit':\n        break\n    else:\n        print(f\"我很想去 {city.title()} 看看！\")",
+    "options": [
+      "A. 跳出循环，不再打印任何内容",
+      "B. 打印“我很想去 Quit 看看！”",
+      "C. 程序报错并退出",
+      "D. 继续要求输入下一个城市"
+    ],
+    "answer": 0,
+    "explanation": "输入'quit'后，条件city == 'quit'成立，执行break语句，循环立即终止，else分支不会被执行。注意字符串大小写，若输入'Quit'则不会触发break，但题目中明确输入的是'quit'。选项B是未正确判断的情况，C不会发生，D是未执行break时的情形。考察break在条件判断下的执行时机。",
+    "hints": [
+      "仔细看if语句的判断条件是city == 'quit'，输入的'quit'是否完全匹配？",
+      "break会跳过循环体内剩下的部分，所以else分支的print会执行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "下列哪个while循环最终会导致死循环（程序无法自动停下）？",
+    "options": [
+      "A. x = 10\nwhile x > 0:\n    print(x)\n    x -= 2",
+      "B. y = 1\nwhile y < 100:\n    print(y)\n    y += 10",
+      "C. z = 5\nwhile z > 0:\n    print(\"运行\")\n    z = z",
+      "D. flag = True\nwhile flag:\n    print(flag)\n    flag = False"
+    ],
+    "answer": 2,
+    "explanation": "C选项中z = z不断赋值自身，z的值永远不会减小，条件z > 0始终成立，造成死循环。A选项每次减去2，x会逐渐减小为0以下；B选项y每次加10，最终会超过100；D选项进入循环后立即将flag设为False，下一次条件检查时循环终止。考察识别会导致死循环的常见错误。",
+    "hints": [
+      "死循环往往是条件永远无法变成False造成的，检查哪个循环中条件变量没有向终止方向变化。",
+      "C选项里z = z是不是意味着z的值从未改变？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "请阅读以下代码，执行后输出是什么？\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 2:\n        continue\n    if i == 4:\n        break\n    print(i)",
+    "options": [
+      "A. 1 3",
+      "B. 1 2 3",
+      "C. 1 2 3 4",
+      "D. 1 3 4"
+    ],
+    "answer": 0,
+    "explanation": "i初始化为0，每次循环i加1后依次为1、2、3、4。当i==2时执行continue，跳过后续的print和if i==4判断，直接进入下一次循环；当i==4时break跳出循环，所以print仅在i为1和3时被执行，输出1和3。选项B忽略了continue跳过了打印2；C和D要么多打印2，要么多打印4。综合考察continue与break在循环中的执行逻辑。",
+    "hints": [
+      "画一个表格，记录每次循环i的值，以及是否遇到continue或break。",
+      "当i等于2时，continue之后的两行代码（if i==4 和 print）都会被执行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码后，程序会输出什么？\n\nn = 1\nwhile n < 4:\n    print(n, end=' ')\n    n = n + 1",
+    "options": [
+      "A. 1 2 3",
+      "B. 1 2 3 4",
+      "C. 1 2",
+      "D. 1 2 3 4 5"
+    ],
+    "answer": 0,
+    "explanation": "n从1开始，条件n<4成立时就执行循环体。n为1,2,3时分别打印并加1，当n变为4时条件不成立退出循环，因此输出1 2 3。选项B误以为会打印4，C漏掉3，D多出4和5。考察while循环的条件判断与变量更新。",
+    "hints": [
+      "在纸上画出每次循环后n的值和输出的内容。",
+      "当n等于4时，循环条件n<4是否还成立？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列哪段代码能正确打印数字1到5，且不会造成无限循环？",
+    "options": [
+      "A.\ni = 1\nwhile i <= 5:\n    print(i)\n    i += 1",
+      "B.\ni = 1\nwhile i < 5:\n    print(i)\n    i -= 1",
+      "C.\ni = 1\nwhile i <= 5:\n    print(i)",
+      "D.\ni = 1\nwhile i >= 1:\n    print(i)\n    i += 1"
+    ],
+    "answer": 0,
+    "explanation": "A中i每次循环加1，当i变为6时条件i<=5为False，退出循环，正确打印1到5。B中i递减，永远不会达到条件i<5为False的状态，且打印数字会变成负数；C没有更新变量，死循环；D条件i>=1始终为真且i递增，无限循环。考察避免死循环需要正确更新循环变量。",
+    "hints": [
+      "检查每段代码是否包含能让循环条件最终变为False的语句。",
+      "选项A中的i每次加1，什么时候会让条件不成立？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "关于break语句在循环中的作用，以下描述正确的是：",
+    "options": [
+      "A. 立即终止整个循环，执行循环后面的代码",
+      "B. 跳过当前迭代中剩余代码，进入下一次循环",
+      "C. 重新检查循环条件，如果为真则继续执行",
+      "D. 暂停循环，等待外部指令后继续执行"
+    ],
+    "answer": 0,
+    "explanation": "break用于立即跳出包含它的循环，不再检查循环条件，转而执行循环体后面的语句。选项B描述的是continue，选项C是循环自然执行的方式，选项D属于无中生有。本题考察break的核心功能。",
+    "hints": [
+      "break这个单词的本意是“打破”，它打破的是什么？",
+      "执行break后，循环体中剩余的代码还会运行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "continue语句在循环中的功能是：",
+    "options": [
+      "A. 结束本次迭代，直接开始下一次条件检查和迭代",
+      "B. 退出整个循环，不再执行任何循环代码",
+      "C. 重新开始当前迭代，从第一行代码再执行一次",
+      "D. 停止程序运行，等待用户修复错误"
+    ],
+    "answer": 0,
+    "explanation": "continue会跳过循环体中位于其后的剩余代码，立即回到循环开头重新检查条件，如果条件为真则进入下一轮迭代。选项B描述的是break，选项C容易误解为重复当前迭代，选项D错误。考察continue与break的区别。",
+    "hints": [
+      "continue意为“继续”，想象一下它继续的是循环的哪个部分？",
+      "执行continue后，它下面的print语句还会执行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在while循环中使用“标志”（flag）变量（如active = True）的主要好处是：",
+    "options": [
+      "A. 可以用一个布尔变量统一控制多个退出条件，使代码更清晰",
+      "B. 可以省略循环条件，使代码更简洁",
+      "C. 能够自动检测程序异常，防止死循环",
+      "D. 替代break和continue，提高执行效率"
+    ],
+    "answer": 0,
+    "explanation": "使用标志变量可以让程序在多个不同条件下都能统一地将标志设为False来结束循环，避免在多处使用break，使逻辑更集中、代码更易懂。选项B错误，因为while active本身就是循环条件；选项C错误，标志不会自动检测异常；选项D错误，标志是一种编程技巧，不替代break/continue。",
+    "hints": [
+      "想象一个游戏需要同时满足生命值>0且玩家未退出，如何用一个变量表示“游戏进行中”？",
+      "当多个条件都可能导致循环结束时，如何避免在代码中到处写break？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "假设用户依次输入：上海、北京、quit，执行下列代码的输出是什么？\n\nwhile True:\n    city = input()\n    if city == 'quit':\n        break\n    elif city == '北京':\n        continue\n    print(\"想去\" + city)",
+    "options": [
+      "A. 想去上海",
+      "B. 想去上海\n想去北京",
+      "C. 想去上海\n想去quit",
+      "D. 想去上海\n想去北京\n想去quit"
+    ],
+    "answer": 0,
+    "explanation": "输入上海时，两个if都不成立，执行打印“想去上海”；输入北京时，满足elif条件，执行continue跳过print，直接开始下一轮循环；输入quit时，执行break退出循环。因此最终只输出一行“想去上海”。选项B误以为会打印北京，C误以为quit也会打印，D都错。",
+    "hints": [
+      "当city等于'北京'时，continue会让程序跳过哪些代码？",
+      "quit的匹配结果是什么？print语句会被执行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "下面这段代码执行后会发生什么？\n\na = 0\nwhile a < 5:\n    print(a)\n    if a == 3:\n        continue\n    a += 1",
+    "options": [
+      "A. 依次打印0 1 2 3 4 后程序结束",
+      "B. 打印0 1 2 3 后，不断重复打印3，陷入无限循环",
+      "C. 打印0 1 2 3 后程序出错",
+      "D. 打印0 1 2 3 4 5 后结束"
+    ],
+    "answer": 1,
+    "explanation": "当a到3时，打印3，然后因为a==3满足if条件，执行continue，跳过了后面的a += 1，导致a永远保持为3。下一次循环a<5仍然成立，又打印3并再次continue，形成死循环。选项A、D忽略了continue的影响，C错误。考察continue可能引发死循环的常见陷阱。",
+    "hints": [
+      "留意continue语句会跳过它后面的代码。",
+      "当a等于3时，a += 1会被执行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "以下程序模拟一个简单的游戏循环，当玩家生命值hp小于等于0或输入命令'quit'时，游戏结束。请判断：如果hp=10，用户输入'quit'，循环将如何退出？\n\nactive = True\nwhile active:\n    hp = int(input('生命: '))\n    cmd = input('命令: ')\n    if hp <= 0:\n        active = False\n    if cmd == 'quit':\n        break\n    print('继续游戏')",
+    "options": [
+      "A. 先打印'继续游戏'，然后退出循环",
+      "B. 执行break立即退出循环，不打印'继续游戏'",
+      "C. 将active设为False，然后退出循环",
+      "D. 程序报错，因为hp<=0设置active为False与break冲突"
+    ],
+    "answer": 1,
+    "explanation": "此时hp=10，第一个if不成立；第二个if发现cmd为'quit'，执行break，立即跳出整个while循环，后面的print('继续游戏')不会被执行。active未被修改，break直接终止循环。选项A误以为会打印；C误以为修改了active；D错误，不存在冲突。考察break在循环中的立即退出效果。",
+    "hints": [
+      "当cmd=='quit'条件成立时，程序会执行哪个语句？",
+      "break执行后，循环体中剩余的代码还会运行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "关于 while 循环，以下哪项描述是正确的？",
+    "options": [
+      "A. 只要条件为 True，while 循环会一直执行循环体",
+      "B. while 循环至少会执行一次，因为条件在循环体之后判断",
+      "C. while 循环的条件必须是一个数字，否则会报错",
+      "D. while 循环不能使用 break 语句，只能靠条件变为 False 来结束"
+    ],
+    "answer": 0,
+    "explanation": "while 循环在条件为 True 时重复执行代码块，一旦条件变为 False 就停止。B 错误，while 先判断条件，若初始为 False 则一次都不执行；C 错误，条件可以是任意布尔表达式；D 错误，while 循环可以使用 break 提前退出。本题考查 while 循环的执行逻辑。",
+    "hints": [
+      "回忆 while 循环的语法：while 条件: 循环体。条件在什么时候被检查？",
+      "如果条件一开始就是 False，循环体还会执行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列哪段代码能正确打印数字 1 到 5？",
+    "options": [
+      "A. num = 1\nwhile num <= 5:\n    print(num)\n    num += 1",
+      "B. num = 1\nwhile num < 5:\n    print(num)\n    num = num + 1",
+      "C. num = 0\nwhile num <= 5:\n    num = num + 1\n    print(num)",
+      "D. num = 1\nwhile num > 0:\n    print(num)\n    num = num - 1"
+    ],
+    "answer": 0,
+    "explanation": "A 从 1 开始，条件 num <= 5，每次加 1，依次打印 1 到 5。B 条件为 num < 5，只打印到 4。C 从 0 开始，加 1 后打印，会输出 1 到 6。D 开始 num=1>0，每次减 1，会打印 1,0,-1... 造成死循环。本题考查条件边界的设定与变量更新。",
+    "hints": [
+      "检查循环条件是否包含 5？",
+      "注意 print 语句在数字改变之前还是之后执行？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "阅读以下代码，下面说法正确的是：\nactive = True\nwhile active:\n    msg = input(\"> \")\n    if msg == 'quit':\n        active = False\n    else:\n        print(msg)",
+    "options": [
+      "A. 当用户输入 'quit' 后，循环将在下次条件判断时结束",
+      "B. 当用户输入 'quit' 时，程序会打印 'quit' 然后继续循环",
+      "C. 这段代码会无限循环，因为 active 一直为 True",
+      "D. 这段代码缺少 break，不能正常结束"
+    ],
+    "answer": 0,
+    "explanation": "当输入 'quit' 时，active 被设为 False，本次循环结束后回到 while 条件检查，因条件为 False 退出循环。B 错误，print 在 else 块，不会打印 'quit'；C 错误，active 可被改为 False；D 错误，使用标志可以优雅地结束循环，不一定需要 break。本题考查标志控制循环。",
+    "hints": [
+      "标志变量 active 的值在什么时候被改变？",
+      "改变 active 后，是立即退出循环，还是等待本次循环结束？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "运行如下代码，当输入 'stop' 后，程序会做什么？\nwhile True:\n    cmd = input(\"命令: \")\n    if cmd == 'stop':\n        break\n    print(\"执行\", cmd)\nprint(\"程序结束\")",
+    "options": [
+      "A. 跳出循环，打印“程序结束”",
+      "B. 打印“执行 stop”后跳出循环",
+      "C. 再次提示输入命令",
+      "D. 进入死循环"
+    ],
+    "answer": 0,
+    "explanation": "当输入 'stop' 时，遇到 break 语句，立即跳出 while 循环，然后执行循环外的 print(\"程序结束\")。B 错误，break 在 print 之前，所以不会打印“执行 stop”；C 错误，break 直接结束循环；D 错误，因为有 break，不会死循环。本题考查 break 立即退出循环的特性。",
+    "hints": [
+      "break 语句的作用是什么？",
+      "输入 'stop' 时，程序会执行到 if 块内的 break，那它后面的代码还会运行吗？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下代码试图打印 1 到 10 之间的奇数，但造成了死循环，问题出在哪里？\nnum = 1\nwhile num < 10:\n    if num % 2 != 0:\n        continue\n    print(num)\n    num += 1",
+    "options": [
+      "A. 第 3 行：continue 应改为 break",
+      "B. 第 4 行：num += 1 应放在 if 判断之前",
+      "C. 条件 num < 10 应改为 num <= 10",
+      "D. 第 2 行：if 条件应检查偶数"
+    ],
+    "answer": 1,
+    "explanation": "当 num 为奇数（如 1）时，continue 跳过后面的 print 和 num += 1，导致 num 永远停留在 1，形成死循环。正确做法是将 num += 1 放在 if 判断之前或保证每次循环都执行。A 错误，break 会退出循环，不能输出奇数；C 不影响死循环；D 改为检查偶数会跳过奇数，不能正确打印。本题考查 continue 导致死循环。",
+    "hints": [
+      "当 num 为奇数时，程序执行了哪些代码？",
+      "num += 1 在那次循环中被执行了吗？这会导致什么后果？"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在编写一个问答程序时，你希望用户输入正确答案或说“跳过”都能结束提问，而输入其他答案会提示重试并继续提问。下列哪种结构最适合？",
+    "options": [
+      "A. while True: if answer == '正确' or answer == '跳过': continue else: print('再试一次')",
+      "B. active = True; while active: if answer == '正确' or answer == '跳过': active = False else: print('再试一次')",
+      "C. while answer != '正确' and answer != '跳过': print('再试一次')",
+      "D. for i in range(100): 获取输入; if answer == '正确': break"
+    ],
+    "answer": 1,
+    "explanation": "B 使用标志 active 控制循环，当满足任一退出条件时设置标志为 False 结束循环，否则提示重试，符合需求。A 使用 continue 不能结束循环；C 在条件中判断 answer，但循环体内没有重新获取 answer，会死循环；D 使用 for 限制了次数，不符合“无限提问直到满足条件”的要求。本题考查标志控制多个退出条件。",
+    "hints": [
+      "当需要多个条件都能结束循环时，除了 break 还有什么方法？",
+      "用一个总开关（标志变量）统一管理退出条件，会让结构更清晰。"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "执行以下代码后，打印的结果是？\nnumbers = [2, -3, 0, 4, -1]\ni = 0\nwhile i < len(numbers):\n    n = numbers[i]\n    i += 1\n    if n < 0:\n        continue\n    if n == 0:\n        break\n    print(n, end=' ')",
+    "options": [
+      "A. 2",
+      "B. 2 4",
+      "C. 2 0",
+      "D. 2 -3 0"
+    ],
+    "answer": 0,
+    "explanation": "遍历列表：n=2 时打印；n=-3 时 continue，跳过打印；n=0 时触发 break，立即退出循环，后面的 4 和 -1 不再处理。因此只输出 2。注意 i += 1 在条件判断之前执行，确保索引正常前进。本题考查 continue 和 break 在 while 循环中的组合使用及其执行顺序。",
+    "hints": [
+      "continue 会跳过本次循环的剩余代码，break 会立即跳出整个循环。",
+      "当遇到负数时，print 被跳过；当遇到 0 时，整个循环终止，后面的元素不再被访问。"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "下列哪个 while 循环不会造成死循环？",
+    "options": [
+      "A. while True:\n    print(\"无限\")",
+      "B. x = 5\nwhile x > 0:\n    print(x)",
+      "C. x = 5\nwhile x > 0:\n    print(x)\n    x -= 1",
+      "D. x = 0\nwhile x < 5:\n    print(x)\n    x -= 1"
+    ],
+    "answer": 2,
+    "explanation": "A 条件永远为 True，死循环。B 缺少改变 x 的语句，x 一直大于 0，死循环。C 有 x -= 1，随着循环执行 x 最终变为 0，条件为 False 退出。D 初始 x=0，每次 x -= 1，条件永远满足且越来越小，死循环。本题考查确保循环能够终止的关键因素。",
+    "hints": [
+      "检查循环体内是否有语句能让条件最终变为 False。",
+      "注意变量的变化方向是否朝条件变为 False 的方向发展。"
+    ]
+  },
+  {
+    "kp": "循环基础",
+    "difficulty": "进阶",
+    "question_type": "code",
+    "question": "循环守卫的试炼：请补全函数 sum_odd(n)，用循环计算 1 到 n（含 n）之间所有奇数的和，并返回结果。例如 sum_odd(5) 应返回 9（即 1+3+5）。",
+    "options": [],
+    "answer": "",
+    "explanation": "用 for 循环遍历 range，配合步长或条件判断挑出奇数累加。掌握了 range 的起点/终点/步长，就能优雅解决这类求和问题。",
+    "hints": [
+      "range(1, n+1) 能生成 1 到 n 的整数，注意终点要 +1 才包含 n",
+      "判断奇数可以用 i % 2 == 1，或直接用 range(1, n+1, 2) 按步长 2 跳过偶数",
+      "用一个变量 total 累加，循环结束后 return total"
+    ],
+    "code_meta": {
+      "initial_code": "def sum_odd(n):\n    # 计算 1 到 n 之间所有奇数的和\n    total = 0\n    # 在下面补全你的代码\n\n    return total\n",
+      "judge_mode": "testcase",
+      "test_code": "assert sum_odd(5) == 9\nassert sum_odd(1) == 1\nassert sum_odd(10) == 25\nassert sum_odd(2) == 1\nassert sum_odd(0) == 0",
+      "reference_solution": "def sum_odd(n):\n    total = 0\n    for i in range(1, n + 1, 2):\n        total += i\n    return total\n",
+      "expected_output": "",
+      "match": "exact"
+    }
+  }
+]

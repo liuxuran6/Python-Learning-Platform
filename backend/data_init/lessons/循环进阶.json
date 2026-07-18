@@ -1,0 +1,28 @@
+{
+  "kp": "循环进阶",
+  "title": "掌握while循环：从交互到数据管理",
+  "content": "在Python中，while循环能够根据条件重复执行代码块，特别适合处理不确定次数的用户交互。结合input()函数，你可以构建交互式程序，让用户不断输入信息，直到满足退出条件。你可以使用标志（flag）来控制循环的活跃状态，使多条件退出更清晰；也可以使用break立即终止循环，continue跳过本次循环剩余代码。务必警惕无限循环：确保循环中有修改条件的语句，让循环能正常结束。while循环还能方便地操作列表和字典，如在遍历时修改列表——移动元素或删除所有特定值；或者用循环提示用户输入数据，填充字典，完成调查等任务。学好这些技巧，你就能编写出灵活、友好的交互程序。",
+  "code_example": "# 梦想度假调查程序\nresponses = {}\npolling_active = True\n\nwhile polling_active:\n    name = input(\"What is your name? \")\n    place = input(\"If you could visit one place in the world, where would you go? \")\n    responses[name] = place\n    repeat = input(\"Would you like to let another person respond? (yes/no) \")\n    if repeat == 'no':\n        polling_active = False\n\nprint(\"\\n--- Dream Vacation Poll ---\")\nfor name, place in responses.items():\n    print(f\"{name} would like to visit {place}.\")",
+  "sections": [
+    {
+      "title": "获取用户输入并转换类型",
+      "content": "使用input()函数可以让程序暂停并等待用户输入文本。提示语要清晰，最好在末尾加空格。input()总是返回字符串，若需要数值，必须用int()转换。例如，获取年龄并判断是否成年，先用int()转成整数再比较。还有一个实用的求模运算符%，判断余数，常用来检测奇偶数。",
+      "code_example": "age = input(\"How old are you? \")\nage = int(age)\nif age >= 18:\n    print(\"You can vote!\")\nelse:\n    print(\"Sorry, you are too young to vote.\")"
+    },
+    {
+      "title": "使用标志与break控制循环",
+      "content": "while循环常搭配标志变量（如active=True）来控制是否继续运行，这样可以在多处修改标志，结构更清晰。若想立即退出循环，可用break。相反，continue可以跳过当前循环剩余部分，回到开头继续检查条件。这些工具让循环逻辑更灵活。比如，当用户输入'quit'时，break立即终止循环。",
+      "code_example": "prompt = \"Enter a city (or 'quit' to stop): \"\nwhile True:\n    city = input(prompt)\n    if city == 'quit':\n        break\n    print(f\"I'd love to go to {city.title()}!\")"
+    },
+    {
+      "title": "用while操作列表与字典",
+      "content": "当需要在遍历列表时修改它，不能用for循环，而要用while。例如，用pop()方法逐个将未验证用户移到已验证列表，直到原列表为空。或者用while循环移除列表中所有等于特定值的元素。另外，while结合input()可以不断收集用户信息，填入字典，非常适合做调查问卷或记录表。",
+      "code_example": "pets = ['dog', 'cat', 'dog', 'cat']\nprint(pets)\nwhile 'cat' in pets:\n    pets.remove('cat')\nprint(pets)"
+    },
+    {
+      "title": "避免无限循环",
+      "content": "每个while循环都必须有停止的途径，否则会陷入无限循环。要检查循环条件是否会改变，以及是否有break等退出机制。如果忘记递增计数器或修改条件变量，程序就会没完没了地运行。在测试时，如果出现无限循环，可以按Ctrl+C强制中断。养成每次写完while后立即确认退出条件的习惯。",
+      "code_example": null
+    }
+  ]
+}

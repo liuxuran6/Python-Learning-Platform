@@ -1,0 +1,33 @@
+{
+  "kp": "列表与字典",
+  "title": "学会列表和字典，轻松管理成组数据",
+  "content": "在 Python 中，列表和字典是处理数据的两个得力助手。列表就像一条排队的长龙，可以把多个元素按顺序组织在一起，方便我们增删改查。字典则像一本通讯录，通过“名字”快速找到对应的“电话号码”，也就是键值对。学会使用它们，你就能轻松管理游戏中的角色、网站的用户信息等。本节会先带你创建列表，用索引访问元素，再用 append() 添加元素、del 或 pop() 删除元素。接着学习用 for 循环遍历整个列表，对每个元素做相同处理。然后认识字典，用花括号定义键值对，用键访问值，还能遍历字典的键和值。最后了解嵌套，把字典存入列表或把列表存入字典，让结构更灵活。",
+  "code_example": "# 创建一个外星人字典的列表\naliens = []\n\n# 生成 3 个外星人\nfor i in range(3):\n    alien = {'color': 'green', 'points': 5, 'speed': 'slow'}\n    aliens.append(alien)\n\n# 遍历并打印每个外星人的信息\nfor alien in aliens:\n    print(f\"Color: {alien['color']}, Points: {alien['points']}\")",
+  "sections": [
+    {
+      "title": "创建列表并访问元素",
+      "content": "列表用方括号创建，元素用逗号分隔，比如 bicycles = ['trek', 'cannondale']。索引从 0 开始，bicycles[0] 取出第一项。索引还可以用负数，-1 代表最后一个元素。你可以像用变量一样使用列表里的值，比如把它放进句子中。",
+      "code_example": "bicycles = ['trek', 'cannondale', 'redline']\nprint(bicycles[0].title())  # 首字母大写的 Trek\nprint(f\"My first bike was a {bicycles[-1].title()}.\")"
+    },
+    {
+      "title": "添加、修改和删除列表元素",
+      "content": "列表是动态的，可以随时修改。用 motorcycles[0] = 'ducati' 修改元素；用 append() 在末尾添加，用 insert(索引, 值) 在指定位置插入。删除元素可用 del 语句（如果不再使用），或用 pop() 弹出末尾元素（还能继续使用），也可用 remove(值) 根据值删除。",
+      "code_example": "motorcycles = ['honda', 'yamaha']\nmotorcycles.append('suzuki')  # 末尾添加\nmotorcycles.insert(0, 'ducati')  # 开头插入\ndel motorcycles[1]  # 删除第二个元素\npopped = motorcycles.pop()  # 弹出末尾\nprint(popped)  # 还能用到被弹出的值"
+    },
+    {
+      "title": "遍历列表，批量处理数据",
+      "content": "用 for 循环可以依次处理列表的每个元素。比如 for magician in magicians: 会依次把名字赋给变量 magician，然后执行缩进里的代码。循环结束时可以在不缩进的位置写总结性代码。如果想只处理部分元素，可以使用切片，如 players[0:3] 取前三名。",
+      "code_example": "magicians = ['alice', 'david', 'carolina']\nfor magician in magicians:\n    print(f\"{magician.title()}, great trick!\")\nprint(\"Thank you, everyone!\")"
+    },
+    {
+      "title": "使用字典存取一一对应信息",
+      "content": "字典用花括号定义，形如 alien = {'color': 'green', 'points': 5}。通过键访问值，如 alien['color']。可以随时添加新键值对 alien['x'] = 0。修改值直接赋值，删除用 del。如果键可能不存在，用 get() 方法安全取值，可以设定找不到时的默认值。",
+      "code_example": "alien = {'color': 'green', 'points': 5}\nprint(alien['color'])  # 访问颜色\nalien['speed'] = 'slow'  # 添加新键值对\nalien['points'] = 10  # 修改\nprint(alien.get('shield', 'No shield'))  # 如果键不存在，返回默认值"
+    },
+    {
+      "title": "遍历字典和灵活嵌套",
+      "content": "遍历字典可用 for k, v in dict.items() 同时取出键和值，也可用 .keys() 或 .values() 单独遍历。字典的值可以是列表，比如每人喜欢的多种语言；也可以把字典存入列表，比如一群外星人。这种嵌套让数据结构更贴近真实场景。",
+      "code_example": "users = {\n    'aeinstein': {'first': 'albert', 'last': 'einstein'},\n    'mcurie': {'first': 'marie', 'last': 'curie'}\n}\nfor username, info in users.items():\n    print(f\"{username}: {info['first'].title()} {info['last'].title()}\")"
+    }
+  ]
+}

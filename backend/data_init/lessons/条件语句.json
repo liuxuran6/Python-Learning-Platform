@@ -1,0 +1,28 @@
+{
+  "kp": "条件语句",
+  "title": "掌控判断：if语句实战入门",
+  "content": "编程就像为电脑编写一份决策指南。if语句正是这份指南的核心——让程序根据不同的条件执行不同的动作。比如，“如果下雨，就带伞；否则，就不带”。Python的if语句通过条件测试（结果为True或False）来判断该走哪条路。最简单的if语句只在一个条件成立时执行一段代码；加上else可以处理“不满足条件”的情况；遇到多种可能时，用elif顺次检查，直到找到第一个成立的条件。你还能用and/or同时检查多个条件，或把if和列表结合起来，比如判断配料是否缺货、检查列表是否为空。掌握这些结构，你就能写出灵活应对各种场景的程序。接下来，我们从条件测试开始，一步步搭建你的判断逻辑。",
+  "code_example": "# 根据年龄给出不同票价\nage = 12\n\nif age < 4:\n    price = 0\nelif age < 18:\n    price = 25\nelif age < 65:\n    price = 40\nelse:\n    price = 20\n\nprint(f\"您的票价是 ${price}。\")",
+  "sections": [
+    {
+      "title": "理解条件测试的真假判断",
+      "content": "条件测试是if语句的大脑，它总是返回True或False。用双等号==检查两个值是否相等，但要注意Python区分大小写；如果不想区分大小写，可以先把字符串转成小写再比较。不等号!=用来判断“不一样”。数值比较更直观：<, <=, >, >=都能直接使用。每一个条件测试本质上就是一个问句，Python用True/False来回答。",
+      "code_example": "# 几个条件测试\ncar = 'Audi'\nprint(car == 'audi')          # False\nprint(car.lower() == 'audi')  # True\nage = 20\nprint(age >= 18)              # True\nprint(age != 21)              # True"
+    },
+    {
+      "title": "用if-else实现二选一",
+      "content": "最简单的if语句只在条件成立时执行一段代码。如果还需要处理条件不成立的情况，加一个else就好。比如，检查年龄是否达到投票年龄：到了就提醒去投票，没到就告知还要等一等。这样，程序就总能覆盖两种可能，避免遗漏。",
+      "code_example": "age = 17\nif age >= 18:\n    print(\"您可以投票！请记得注册。\")\nelse:\n    print(\"抱歉，您还不够投票年龄，等满18岁再来哦。\")"
+    },
+    {
+      "title": "用elif处理多分支逻辑",
+      "content": "现实里往往不止两种情况。比如游乐场按年龄分段收费：4岁以下免费，4-18岁25元，18-65岁40元，65岁以上20元。这种场景正好用if-elif-else：Python从上到下检查每个条件，遇到第一个True就执行其代码，然后跳过剩余部分。用elif代替else能让意图更明确，避免误判。",
+      "code_example": "age = 12\nif age < 4:\n    price = 0\nelif age < 18:\n    price = 25\nelif age < 65:\n    price = 40\nelse:\n    price = 20\nprint(f\"您的票价是 ${price}。\")"
+    },
+    {
+      "title": "让if与列表协同工作",
+      "content": "if和列表是绝佳搭档。你可以用in检查某个元素是否在列表中，比如顾客点的配料店里有没有；用not in判断不在列表中。还可以在循环里配合if，对特殊元素做不同处理（如某种配料缺货）。甚至可以先判断列表是否为空，再决定是否执行循环，避免出错。",
+      "code_example": "available = ['蘑菇', '橄榄', '意式腊肠']\nrequested = ['蘑菇', '薯条']\nfor topping in requested:\n    if topping in available:\n        print(f\"添加 {topping}。\")\n    else:\n        print(f\"抱歉，我们没有 {topping}。\")"
+    }
+  ]
+}

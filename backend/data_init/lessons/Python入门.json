@@ -1,0 +1,33 @@
+{
+  "kp": "Python入门",
+  "title": "从零开始，搭建Python编程环境",
+  "content": "在这一章中，我们将一起迈出Python学习的第一步——搭建编程环境并运行第一个程序。就像厨师需要厨房和工具，程序员也需要安装Python解释器和代码编辑器。Python是一种简单、优雅的语言，可以在Windows、macOS和Linux上运行。我们首先检查电脑上是否已经安装了Python 3.9或更高版本，如果没有，就访问Python官网下载安装。安装时，Windows用户务必勾选“Add Python to PATH”选项。接着，安装一款免费且强大的编辑器VS Code，并给它装上Python扩展，让它能高亮代码、帮助调试。然后，我们创建第一个程序hello_world.py，用print()函数向世界打招呼。如果遇到问题，别担心，Python的错误提示会帮你找到问题所在，或者可以寻求社区帮助。最后，我们还会学习如何从终端直接运行Python程序，感受命令行的高效。完成这些准备，你就能愉快地开始编程之旅了！",
+  "code_example": "# hello_world.py\n# 这是我的第一个Python程序，请保存并运行它\nprint(\"Hello Python world!\")",
+  "sections": [
+    {
+      "title": "检查你的Python版本",
+      "content": "在开始前，先看看你的电脑里是否已经住着Python。打开终端（Windows叫命令提示符，macOS和Linux叫终端），输入命令 python --version 或 python3 --version。如果显示出类似“Python 3.11.0”的信息，说明Python已就绪；如果提示“不是内部或外部命令”，就按教材指引去官网下载安装。这一步就像检查厨房里有没有炉灶，是烹饪前的必要准备。",
+      "code_example": null
+    },
+    {
+      "title": "安装一个编程好帮手——VS Code",
+      "content": "VS Code是一款免费、功能强大的代码编辑器，就像给你准备了一个整理好的操作台。访问官网下载对应系统的安装包，一路点击“下一步”即可。Windows用户注意勾选“添加到PATH”的选项，macOS用户把应用拖进“应用程序”文件夹。安装完成后，启动它，你会看到一个清爽的界面，准备迎接代码。",
+      "code_example": null
+    },
+    {
+      "title": "激活VS Code的Python超能力",
+      "content": "要让VS Code听得懂Python，需要安装“Python扩展”。点击左下角的齿轮图标，选择“扩展”，搜索“Python”，选微软出品的那款，点击安装。就像给手机装了一个翻译App，从此编辑器可以高亮代码、提示错误，还能一键运行程序。安装期间如果提示需要额外工具，放心点击“确定”就好。",
+      "code_example": null
+    },
+    {
+      "title": "写出你的第一个Python程序",
+      "content": "新建一个文件，保存在桌面的 python_work 文件夹里，命名为 hello_world.py。输入这行魔法代码：print(\"Hello Python world!\")。按下Ctrl+F5（或菜单里的“运行”），终端窗口会跳出那句问候。如果看到这句话，恭喜你，你的编程环境完全正常！就像第一次按下电灯开关，灯亮了，那种兴奋难以言表。",
+      "code_example": "# 第一个程序：向世界问好\nprint(\"Hello Python world!\")"
+    },
+    {
+      "title": "面对安装故障，别慌！",
+      "content": "如果程序没跑起来，Python会给你一份错误报告（traceback），它就像导航地图，指出哪里出了问题。常见错误有：print拼写错误、括号或引号不匹配。试着休息五分钟，重新检查每一处细节。甚至可以把文件删掉重来，或者把代码复制给懂行的朋友看看。每个程序员都经历过这样的阶段，你不是一个人在战斗！",
+      "code_example": "# 故意写错：少一个引号，运行后会看到错误提示\nprint(\"Hello Python world!)  # 注意：这行代码会引发 SyntaxError，帮助你理解错误信息"
+    }
+  ]
+}

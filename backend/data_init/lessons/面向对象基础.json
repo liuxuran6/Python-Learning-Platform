@@ -1,0 +1,33 @@
+{
+  "kp": "面向对象基础",
+  "title": "用类模拟现实世界中的事物",
+  "content": "面向对象编程（OOP）是一种将现实世界的事物映射为代码对象的编程思想。类就像一张蓝图，定义了一类事物共同的特征（属性）和行为（方法）。例如，狗有名字和年龄（属性），会坐下和打滚（方法）。通过类，我们可以创建任意多个具体的实例，每个实例拥有自己独立的属性值。__init__() 是 Python 中特殊的初始化方法，每当根据类创建新实例时都会自动运行。self 参数指向当前实例本身，通过它可以访问实例的属性和方法。继承让一个类可以继承另一个类的全部功能，子类可以在父类基础上添加新属性和方法、或重写父类的方法。当类变多时，可以把它们存入模块，用 import 导入，使代码逻辑清晰、易于维护。面向对象的三大特征：封装（隐藏内部实现细节）、继承（复用已有代码）、多态（不同对象对同一消息做出不同响应）。",
+  "code_example": "# 定义宠物狗类\nclass Dog:\n    \"\"\"模拟一只宠物狗\"\"\"\n    def __init__(self, name, age):\n        \"\"\"初始化属性\"\"\"\n        self.name = name\n        self.age = age\n    \n    def sit(self):\n        \"\"\"让狗坐下\"\"\"\n        print(f\"{self.name} 坐下了！\")\n    \n    def roll_over(self):\n        \"\"\"让狗打滚\"\"\"\n        print(f\"{self.name} 打了个滚！\")\n\n# 创建两个实例\nmy_dog = Dog(\"旺财\", 6)\nyour_dog = Dog(\"小白\", 3)\n\n# 调用方法\nmy_dog.sit()\nyour_dog.roll_over()\nprint(f\"我的狗叫 {my_dog.name}，{my_dog.age} 岁\")",
+  "sections": [
+    {
+      "title": "理解类与对象的关系",
+      "content": "类是创建对象的模板。定义 class Dog 相当于画了一张图纸，告诉 Python 狗这个物种有哪些特征和动作。实例是用图纸造出的具体小狗——你家的旺财和我家的小白属性完全不同，但都遵从同样的结构。",
+      "code_example": "class Dog:\n    pass  # 先定义一个空类\n\nmy_dog = Dog()  # 创建实例"
+    },
+    {
+      "title": "掌握 __init__ 初始化方法",
+      "content": "__init__ 是类的构造函数，每次从类创建实例时自动执行。self 参数必不可少，它指向当前创建的具体实例。在 __init__ 中为 self 添加的属性，每个实例都能独立拥有。",
+      "code_example": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\nw = Dog(\"旺财\")\nprint(w.name)"
+    },
+    {
+      "title": "给类定义方法",
+      "content": "方法是类里定义的函数，用来描述事物的行为。方法的第一个参数始终是 self，这样 Python 才知道是对哪个实例执行操作。调用方法时用 实例.方法名() 的语法。",
+      "code_example": "class Cat:\n    def meow(self):\n        print(\"喵~\")"
+    },
+    {
+      "title": "使用继承复用代码",
+      "content": "继承让子类自动获得父类的全部属性和方法。定义子类时，把父类名放在括号里即可。子类可以添加新属性和方法，也可以重写（override）父类的方法来定制行为。",
+      "code_example": "class Animal:\n    def speak(self):\n        print(\"动物叫\")\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"喵~\")"
+    },
+    {
+      "title": "将类组织到模块中",
+      "content": "当项目变大，把相关类放到单独的文件（模块）中是良好的编程习惯。使用 from 模块名 import 类名 的方式导入，让主程序文件保持简洁，逻辑更清晰。",
+      "code_example": "from car_module import Car\n\nmy_car = Car(\"toyota\", \"camry\", 2023)\nmy_car.describe()"
+    }
+  ]
+}

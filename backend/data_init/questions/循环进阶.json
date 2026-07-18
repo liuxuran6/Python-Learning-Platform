@@ -1,0 +1,456 @@
+[
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "小明想编写程序，输入年龄，如果年龄≥18就在屏幕上打印“成年”，否则不输出任何内容。以下哪段代码正确？",
+    "options": [
+      "A. age = int(input(\"年龄: \"))\n   if age >= 18:\n       print(\"成年\")",
+      "B. age = input(\"年龄: \")\n   if age >= 18:\n       print(\"成年\")",
+      "C. age = int(input(\"年龄: \"))\n   if age >= 18:\n       print(\"成年\")\n   else:\n       print(\"未成年\")",
+      "D. age = int(input(\"年龄: \"))\n   if age > 18:\n       print(\"成年\")"
+    ],
+    "answer": 0,
+    "explanation": "A正确，使用int()将输入转换为整数，然后用>=判断成年，符合题目要求仅输出成年信息。B未转换，字符串与整数比较会引发TypeError或意外结果。C多输出了“未成年”，不符合不输出其他内容的要求。D条件使用>18，会漏掉刚好18岁的情况。",
+    "hints": [
+      "提示1：input()返回的是字符串，直接与整数比较会有问题。",
+      "提示2：题目要求只在成年时输出，不能有多余的输出或遗漏18岁的情况。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "要判断一个整数num是否为偶数，下列哪个条件表达式正确？",
+    "options": [
+      "A. if num % 2 == 0:",
+      "B. if num / 2 == 0:",
+      "C. if num % 2 == 1:",
+      "D. if num // 2 == 0:"
+    ],
+    "answer": 0,
+    "explanation": "使用取模运算符%，num % 2得到的余数为0时即为偶数，A正确。B使用除法/，结果为浮点数，除非num=0否则无法准确判断。C是判断奇数。D使用整除//，仅当num为0或1时结果为0，不能通用。",
+    "hints": [
+      "提示1：判断奇偶常用求余数运算，思考哪个运算符能得到除2的余数。",
+      "提示2：偶数除以2的余数一定是0。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列哪个while循环不会导致无限循环？",
+    "options": [
+      "A. count = 0\n   while count < 5:\n       print(count)\n       count += 1",
+      "B. count = 0\n   while count < 5:\n       print(count)",
+      "C. count = 0\n   while count >= 0:\n       print(count)\n       count += 1",
+      "D. count = 0\n   while True:\n       print(count)\n       count += 1"
+    ],
+    "answer": 0,
+    "explanation": "A循环中每次执行count += 1，最终count达到5时条件count < 5为假，循环结束。B缺少递增语句，count永远为0，无限循环。C的条件count >= 0始终为真，即使递增也会一直运行。D使用while True且无break，无限循环。",
+    "hints": [
+      "提示1：检查每个循环内部是否有改变循环条件的语句。",
+      "提示2：无限循环的条件永远为真，或者循环变量未被修改。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "用户在控制台输入内容，当输入'quit'时立即终止循环，下列哪段代码正确实现？",
+    "options": [
+      "A. while True:\n       msg = input(\"> \")\n       if msg == 'quit':\n           break\n       print(msg)",
+      "B. while True:\n       msg = input(\"> \")\n       if msg == 'quit':\n           continue\n       print(msg)",
+      "C. while msg != 'quit':\n       msg = input(\"> \")\n       print(msg)",
+      "D. while True:\n       msg = input(\"> \")\n       break\n       print(msg)"
+    ],
+    "answer": 0,
+    "explanation": "A每次获取输入后判断，若为'quit'则break立即退出，否则打印，正确。B使用continue，遇到'quit'只跳过本次剩余代码，循环不会终止。C在条件中使用了未定义的变量msg，会引发NameError。D在获取输入后直接break，无论输入什么都会退出，且print在break后无法执行。",
+    "hints": [
+      "提示1：break用于立即跳出当前循环，continue只是跳过本次迭代。",
+      "提示2：注意变量是否在使用前被定义，以及代码的执行顺序。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "使用标志变量active控制while循环，只有用户输入'no'时才停止。下列哪段代码逻辑正确？",
+    "options": [
+      "A. active = True\n   while active:\n       name = input(\"姓名: \")\n       repeat = input(\"继续？(yes/no) \")\n       if repeat == 'no':\n           active = False",
+      "B. active = False\n   while active:\n       name = input(\"姓名: \")\n       repeat = input(\"继续？(yes/no) \")\n       if repeat == 'yes':\n           active = True",
+      "C. active = True\n   while active:\n       name = input(\"姓名: \")\n       if input(\"继续？\") == 'no':\n           break\n       active = False",
+      "D. active = True\n   while active == 'True':\n       name = input(\"姓名: \")\n       if input(\"继续？\") == 'no':\n           active = False"
+    ],
+    "answer": 0,
+    "explanation": "A用active初始为True，循环内询问是否继续，若输入'no'则将active置为False，下次条件检查时退出，逻辑正确。B初始False，永远不会进入循环。C将active = False放在break之后，导致即使未输入'no'，下一次循环也会因active为False而退出。D中active是布尔值，与字符串'True'比较永远为False，不会进入循环。",
+    "hints": [
+      "提示1：标志变量通常初始为True，并在满足退出条件时设为False。",
+      "提示2：注意比较时类型是否正确，以及代码执行顺序对被修改标志的影响。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "已知列表pets = ['dog', 'cat', 'cat', 'fish']，想要用while循环移除所有值为'cat'的元素，下列哪段代码可以安全地完成？",
+    "options": [
+      "A. while 'cat' in pets:\n       pets.remove('cat')",
+      "B. while pets:\n       if pets[0] == 'cat':\n           pets.remove('cat')",
+      "C. for i in range(len(pets)):\n       if pets[i] == 'cat':\n           pets.remove('cat')",
+      "D. while 'cat' in pets:\n       pets.pop()"
+    ],
+    "answer": 0,
+    "explanation": "A使用while 'cat' in pets检查列表，只要存在'cat'就调用remove方法移除第一个匹配项，安全且正确。B使用while pets，循环条件基于列表是否为空，当列表中不再有'cat'但还有其他元素时，会陷入无限循环检查第一个元素。C在for循环中边遍历边删除，会导致索引错乱和跳过元素。D使用pop()移除最后一个元素，并不是按值移除'cat'，可能删错或漏删。",
+    "hints": [
+      "提示1：要用while循环删除所有特定值，可用in运算符判断该值是否仍在列表中。",
+      "提示2：避免在遍历列表的同时修改列表，或者在条件中使用大于列表长度的逻辑。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "要求使用continue实现：打印数字1到10，但跳过数字5。以下哪段代码正确？",
+    "options": [
+      "A. i = 1\n   while i <= 10:\n       if i == 5:\n           continue\n       print(i)\n       i += 1",
+      "B. i = 1\n   while i <= 10:\n       if i != 5:\n           print(i)\n       i += 1",
+      "C. i = 0\n   while i < 10:\n       i += 1\n       if i == 5:\n           continue\n       print(i)",
+      "D. i = 1\n   while i <= 10:\n       if i == 5:\n           i += 1\n           continue\n       print(i)\n       i += 1"
+    ],
+    "answer": 2,
+    "explanation": "C中i初始为0，循环内先递增再判断，当i为5时执行continue跳过print，然后进入下一次循环，正确打印1,2,3,4,6,7,8,9,10。A中continue跳过了i += 1，导致i=5时进入死循环。B虽然打印正确但未使用continue，不符合题目强制要求。D在i==5时内部递增并continue，逻辑上也正确，但C更简洁且明确符合要求。",
+    "hints": [
+      "提示1：continue会跳过本轮循环中剩余的代码，但要注意循环变量的递增不能也被跳过。",
+      "提示2：将递增语句放在continue之前可以避免因跳过递增而导致的无限循环。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "设计一个调查程序，不断询问用户姓名和梦想旅行地，填入字典responses。当用户输入空姓名或输入'quit'时退出。下列哪段代码正确实现？",
+    "options": [
+      "A. responses = {}\n   while True:\n       name = input(\"姓名: \")\n       if name == '' or name == 'quit':\n           break\n       place = input(\"地点: \")\n       responses[name] = place",
+      "B. responses = {}\n   active = True\n   while active:\n       name = input(\"姓名: \")\n       if name == '':\n           active = False\n       place = input(\"地点: \")\n       if place == 'quit':\n           break\n       responses[name] = place",
+      "C. responses = {}\n   while True:\n       name = input(\"姓名: \")\n       if name == '' or name == 'quit':\n           continue\n       place = input(\"地点: \")\n       responses[name] = place",
+      "D. responses = {}\n   while True:\n       name = input(\"姓名: \")\n       place = input(\"地点: \")\n       if name == '' or name == 'quit':\n           break\n       responses[name] = place"
+    ],
+    "answer": 0,
+    "explanation": "A在获取姓名后立即检查退出条件，若为空或'quit'则break退出，否则获取地点并存入字典，逻辑正确。B当姓名为空时设置active=False，但之后仍然会获取地点并可能将空姓名存入字典，且退出逻辑不统一。C使用continue，遇到退出条件时会重新开始循环，无法真正退出，造成无限循环。D先获取地点再判断姓名，即使用户输入了空或'quit'，也会多询问一次地点，不符合要求。",
+    "hints": [
+      "提示1：必须在获取所有必要输入之前先判断退出条件。",
+      "提示2：特别注意continue和break的区别，以及退出判断后是否还有多余输入语句。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用input()函数获取用户输入后，返回的数据类型是什么？",
+    "options": [
+      "A. 字符串",
+      "B. 整数",
+      "C. 浮点数",
+      "D. 布尔值"
+    ],
+    "answer": 0,
+    "explanation": "input()函数总是将用户输入作为字符串返回，即使输入的是数字，也需要通过int()或float()转换后才能进行数值运算。其他选项错误，因为input()不会自动识别并转换数据类型。",
+    "hints": [
+      "input()函数总是返回文本形式的数据",
+      "即使用户输入了数字，也需要类型转换后才能进行算术运算"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行以下代码会发生什么？count = 0; while count < 5: print(count)",
+    "options": [
+      "A. 无限循环，不停打印0",
+      "B. 打印0到4",
+      "C. 打印0到5",
+      "D. 程序报错"
+    ],
+    "answer": 0,
+    "explanation": "循环体内没有修改count的语句，条件count<5永远为真，因此循环无限执行，会不断打印0。缺少改变循环条件的代码是造成无限循环的常见原因。",
+    "hints": [
+      "循环体内的代码没有改变条件变量count的值",
+      "缺少类似count = count + 1这样的语句"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "关于while循环中使用标志（flag）变量，以下描述哪个正确？",
+    "options": [
+      "A. 标志通常为布尔值，可在循环内多个位置修改",
+      "B. 标志变量必须是整数类型",
+      "C. 标志变量一旦设定就不能在循环中修改",
+      "D. 只有for循环才能使用标志"
+    ],
+    "answer": 0,
+    "explanation": "标志变量通常为True或False，用于表示循环是否继续，可在循环体中多处根据条件修改，使退出逻辑更清晰。其他选项错误，标志不限于整数，可以修改，且常用于while循环。",
+    "hints": [
+      "标志通常表示程序是否继续运行的状态",
+      "可以在多个if条件中把标志设为False来终止循环"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "若要在while True循环中，当用户输入'quit'时立即退出循环，应使用哪个关键字？",
+    "options": [
+      "A. break",
+      "B. continue",
+      "C. exit()",
+      "D. return"
+    ],
+    "answer": 0,
+    "explanation": "break语句立即终止当前循环，继续执行循环后的代码。exit()会终止整个程序，不适用；continue跳过本次循环剩余语句；return用于从函数返回。考察break的恰当用途。",
+    "hints": [
+      "这个关键字能立刻跳出当前循环",
+      "与跳过本次循环不同，是彻底退出整个循环结构"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "列表pets = ['dog', 'cat', 'dog', 'fish']，要彻底删除所有值为'dog'的元素，以下哪段代码正确？",
+    "options": [
+      "A. while 'dog' in pets: pets.remove('dog')",
+      "B. for pet in pets: if pet == 'dog': pets.remove(pet)",
+      "C. pets.remove('dog')",
+      "D. while pets: if pets[0] == 'dog': pets.pop(0)"
+    ],
+    "answer": 0,
+    "explanation": "remove()每次只删除找到的第一个匹配元素，用while循环重复判断并删除，可以彻底移除所有'dog'。B在遍历时修改列表可能导致漏删；C只删除一个；D若第一个元素不是'dog'则死循环，不推荐。",
+    "hints": [
+      "remove()每次只删除找到的第一个值",
+      "需要在循环中反复检查是否仍存在该值，直到再也找不到"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "执行以下代码后，输出结果是什么？\nnum = 0\nwhile num < 5:\n    num += 1\n    if num % 2 == 0:\n        continue\n    print(num)",
+    "options": [
+      "A. 1 3 5",
+      "B. 2 4",
+      "C. 1 2 3 4 5",
+      "D. 1 3"
+    ],
+    "answer": 0,
+    "explanation": "循环中num从0递增至5，当num为偶数（2和4）时执行continue，跳过print语句，因此只打印奇数1、3和5。注意最终num等于5时也满足打印条件。",
+    "hints": [
+      "continue会跳过循环体中该语句之后的所有代码",
+      "偶数的判断条件为num % 2 == 0，满足时不会执行print"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "以下程序收集年龄并判断是否成年，当输入'q'时退出。哪一行会导致运行时错误？\n1 while True:\n2    age = input('Age (or q to quit): ')\n3    if age == 'q':\n4        break\n5    if age >= 18:\n6        print('Adult')\n7    else:\n8        print('Minor')",
+    "options": [
+      "A. 第4行",
+      "B. 第5行",
+      "C. 第3行",
+      "D. 第6行"
+    ],
+    "answer": 1,
+    "explanation": "第5行试图用字符串age与整数18比较，Python不支持，会引发TypeError。应先将age转换为整数，如int(age) >= 18。但需先判断'q'，因为'q'不能转换为整数。考察输入类型转换的必要性。",
+    "hints": [
+      "input()返回的是字符串，不能直接与整数比较",
+      "需要在确保输入不是'q'之后，进行类型转换再比较"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "要将列表unconfirmed_users中的所有元素逐个移到confirmed_users列表，以下哪个实现正确？",
+    "options": [
+      "A. while unconfirmed_users: confirmed_users.append(unconfirmed_users.pop())",
+      "B. for user in unconfirmed_users: confirmed_users.append(unconfirmed_users.pop())",
+      "C. while unconfirmed_users: confirmed_users.append(unconfirmed_users[0])",
+      "D. confirmed_users = unconfirmed_users[:]"
+    ],
+    "answer": 0,
+    "explanation": "A利用while循环，只要原列表非空，就弹出元素并追加到目标列表，实现逐个转移。B在遍历时修改列表会导致错误和漏移；C仅重复添加第一个元素而不删除，未实现转移；D只是复制了新列表，没有清空原列表。",
+    "hints": [
+      "pop()可以从列表中取出并返回一个元素",
+      "使用while循环反复取出直到原列表为空，即可将所有元素移至新列表"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用 `input()` 获取用户输入并判断奇偶，以下代码空白处应填写什么？\n```python\nnum = input('请输入一个整数：')\nif num % 2 == 0:\n    print('偶数')\nelse:\n    print('奇数')\n```",
+    "options": [
+      "A. 代码有错误，`num` 需要先用 `int()` 转换",
+      "B. `num = int(num)` 写在 `if` 之前",
+      "C. `input()` 会自动识别为整数，无需转换",
+      "D. 将 `num % 2` 改为 `num / 2` 即可"
+    ],
+    "answer": 0,
+    "explanation": "`input()` 始终返回字符串，不能直接进行取模运算，因此必须先用 `int()` 转换。选项 A 指出错误所在；选项 B 给出了正确的修改方式之一，但提问的是‘空白处应填写什么’，原代码没有留空白，此处重点在于诊断问题，所以 A 更切合。选项 C 错误，`input()` 不会自动识别整数；选项 D 中除法运算不能判断奇偶。",
+    "hints": [
+      "`input()` 返回的值是什么数据类型？能直接参与数学运算吗？",
+      "需要将输入转换为整数后才能用 `%` 判断奇偶。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在以下调查程序中，关于标志变量 `polling_active` 的作用，描述最准确的是？\n```python\nresponses = {}\npolling_active = True\nwhile polling_active:\n    name = input('你的名字是？')\n    place = input('你最想去的地方是？')\n    responses[name] = place\n    repeat = input('还有人要参与吗？(yes/no)')\n    if repeat == 'no':\n        polling_active = False\n```",
+    "options": [
+      "A. 控制循环是否继续，当用户输入 'no' 时变为 False 终止循环",
+      "B. 记录当前是否有人在参与调查",
+      "C. 用来判断输入的名字是否已经存在",
+      "D. 决定了 `input()` 是否显示提示信息"
+    ],
+    "answer": 0,
+    "explanation": "标志 `polling_active` 初始为 True，作为 `while` 循环条件，当用户输入 'no' 时被置为 False，从而结束循环。选项 A 准确描述了其作用。选项 B 是表面理解，不准确；选项 C、D 与本程序逻辑无关。本题考察标志变量在多条件退出中的作用。",
+    "hints": [
+      "标志变量通常用在 `while` 循环的条件中，它的变化如何影响循环？",
+      "当用户决定不再继续时，程序如何结束？注意 `if repeat == 'no'` 后的语句。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "希望用户不断输入数字并求和，直到输入 'q' 退出，以下哪段代码正确实现了该功能？",
+    "options": [
+      "A. ```\ntotal = 0\nwhile True:\n    num = input('输入数字：')\n    if num == 'q':\n        break\n    total += int(num)\nprint(total)\n```",
+      "B. ```\ntotal = 0\nwhile num != 'q':\n    num = input('输入数字：')\n    total += int(num)\nprint(total)\n```",
+      "C. ```\ntotal = 0\nwhile True:\n    num = input('输入数字：')\n    total += int(num)\n    if num == 'q':\n        break\nprint(total)\n```",
+      "D. ```\ntotal = 0\nactive = True\nwhile active:\n    num = input('输入数字：')\n    if num == 'q':\n        continue\n    total += int(num)\n    active = False\nprint(total)\n```"
+    ],
+    "answer": 0,
+    "explanation": "选项 A 正确：无限循环中获取输入，遇到 'q' 先用 `break` 跳出，否则转为整数累加。选项 B 的 `num` 可能未定义，且即使定义，最后输入 'q' 时仍会尝试 `int('q')` 而报错。选项 C 先累加再判断，会在输入 'q' 时尝试转换出错。选项 D 用了 `continue` 且立即将 `active` 置 False，逻辑错误。本题考察 `break` 放置位置的重要性。",
+    "hints": [
+      "输入 'q' 后必须立即停止累加，并跳出循环，否则会尝试将 'q' 转换为整数。",
+      "`break` 应出现在转换整数之前，避免在对 'q' 执行 `int()` 时出错。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用 `while` 循环将列表 `unconfirmed` 中的用户逐个移动到 `confirmed` 列表的正确做法是？",
+    "options": [
+      "A. 用 `pop()` 每次取出最后一个元素，追加到 `confirmed` 末尾，直到 `unconfirmed` 为空",
+      "B. 用 `for` 循环遍历 `unconfirmed`，每次执行 `pop()` 并 `append()`",
+      "C. 直接执行 `confirmed = unconfirmed` 完成移动",
+      "D. 用 `while unconfirmed` 循环并 `remove()` 任意元素"
+    ],
+    "answer": 0,
+    "explanation": "在 `while` 循环中，常用 `pop()` 方法从原列表末尾弹出元素并追加到新列表，直到原列表为空。选项 A 描述正确。选项 B 在 `for` 循环中修改列表长度会导致意外行为。选项 C 是引用赋值，并非移动，修改一个列表会影响另一个。选项 D 中 `remove()` 需要指定元素值，无法随意取出元素，且效率低。考察 `while` 与列表 `pop()` 的配合。",
+    "hints": [
+      "为什么不能在 `for` 循环中直接修改正在遍历的列表？",
+      "`while` 循环搭配 `pop()` 利用了列表的可变性，并能安全地清空原列表。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下代码的输出是什么？\n```python\nnum = 0\nwhile num < 5:\n    num += 1\n    if num == 3:\n        continue\n    print(num, end=' ')\n```",
+    "options": [
+      "A. 1 2 4 5",
+      "B. 1 2 3 4 5",
+      "C. 1 2 4",
+      "D. 1 2 3 4"
+    ],
+    "answer": 0,
+    "explanation": "循环从 `num` 为 0 开始，每次迭代先加 1。当 `num` 为 3 时，执行 `continue`，跳过本次循环中 `print` 语句，因此 3 不会被打印。循环继续直到 `num` 等于 5 时仍满足 `<5`？注意 `num` 递增到 5 时，`while num < 5` 条件为 False，循环结束，所以最后一次打印的是 4，5 不会被打印。实际输出为 1 2 4 5？再检验：num=0→加1为1，打印1；num=1→加1为2，打印2；num=2→加1为3，遇continue跳过打印；num=3→加1为4，打印4；num=4→加1为5，此时num<5? 5<5为False，循环结束，即并没有打印5。所以打印为1 2 4。等等，仔细推演：\n初始 num=0\n第一次: num+=1 → num=1, 1 !=3, print(1) → 输出1\n第二次: num=1, num+=1→2, 打印2\n第三次: num=2, num+=1→3, if 3==3: continue → 跳过打印\n第四次: num=3, num+=1→4, 打印4\n第五次: num=4, num+=1→5, while 5<5 False → 退出循环。\n因此只打印 1 2 4，选项 C 正确。之前推算错误。选项 C：1 2 4。",
+    "hints": [
+      "注意 `continue` 会跳过当前循环的剩余部分，但循环条件仍然会在下一次迭代前判断。",
+      "当 `num` 等于 4 时，加 1 变为 5，此时 `num < 5` 为 False，循环终止。所以 5 不会打印。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "要从列表 `pets = ['dog','cat','dog','fish','dog']` 中删除所有值为 'dog' 的元素，以下哪段代码最合适？",
+    "options": [
+      "A. \n```\nwhile 'dog' in pets:\n    pets.remove('dog')\n```",
+      "B. \n```\nfor pet in pets:\n    if pet == 'dog':\n        pets.remove(pet)\n```",
+      "C. \n```\npets.pop('dog')\n```",
+      "D. \n```\nwhile True:\n    pets.remove('dog')\n```"
+    ],
+    "answer": 0,
+    "explanation": "选项 A 正确：只要列表中还存在 'dog'，就移除它，确保全部删除。选项 B 在 `for` 循环中修改列表会导致跳过元素，删除不完全。选项 C 的 `pop()` 不支持直接传元素值。选项 D 会无限循环或当不在列表时报错。考察 `while` 结合 `in` 操作符安全删除所有匹配项。",
+    "hints": [
+      "直接使用 `for` 循环时，删除元素会改变列表索引，可能导致漏删。",
+      "`while 'dog' in pets` 在每次循环前重新检查，能确保所有匹配项都被处理。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下程序用于收集用户姓名与年龄，填入字典，直到输入姓名为空时停止。空白处应填入？\n```python\nperson = {}\nwhile True:\n    name = input('姓名：')\n    if name == '':\n        break\n    age = input('年龄：')\n    ________\n```",
+    "options": [
+      "A. `person[name] = age`",
+      "B. `person.append(name, age)`",
+      "C. `person[name] = int(age)`",
+      "D. `person.add(name : age)`"
+    ],
+    "answer": 0,
+    "explanation": "字典添加键值对使用 `person[name] = age`，此处不需要必须转换整数（题目没有明确要求数值运算），所以直接存储字符串也可以。选项 A 正确。选项 B 错误，字典没有 `append` 方法。选项 C 虽然也能运行，但题干没有强调必须为整数，且考虑到通用性，A 更符合题目原意。选项 D 不是字典添加方式。本题考察 `while` 循环填充字典的语法。",
+    "hints": [
+      "如何在字典中添加一个键值对？",
+      "字典的赋值语法是 `dict[key] = value`。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "以下代码执行后，`responses` 字典中可能包含几组数据？\n```python\nresponses = {}\nflag = True\nwhile flag:\n    name = input('Name: ')\n    if name == 'quit':\n        flag = False\n    else:\n        place = input('Place: ')\n        responses[name] = place\n        repeat = input('Continue? (y/n): ')\n        if repeat == 'n':\n            flag = False\n```\n当用户依次输入：\nAlice, Paris, y\nBob, London, y\nquit\n```",
+    "options": [
+      "A. 2 组",
+      "B. 3 组",
+      "C. 1 组",
+      "D. 0 组"
+    ],
+    "answer": 0,
+    "explanation": "用户首先输入 Alice、Paris 和 y，此时字典存入 Alice: Paris，继续循环；输入 Bob、London 和 y，存入 Bob: London，继续循环；输入 quit，由于 flag 被设为 False 且没有执行 else 分支，循环结束。因此字典中只有前两组数据。注意 quit 是直接出现在 name 输入，不会触发 else 块。答案为 2 组。考察标志变量在多种退出条件下的控制流。",
+    "hints": [
+      "当输入 'quit' 时，程序会进入 `if` 分支还是 `else` 分支？",
+      "只有 `else` 分支中才向字典添加数据，并询问是否继续。"
+    ]
+  },
+  {
+    "kp": "循环进阶",
+    "difficulty": "进阶",
+    "question_type": "code",
+    "question": "嵌套循环挑战：请补全函数 multiply_table(n)，返回 n 行的乘法表片段字符串——第 i 行是 1*i 到 i*i 的结果用空格连接，每行之间用换行符分隔。例如 multiply_table(2) 返回 \"1\\n2 4\"。",
+    "options": [],
+    "answer": "",
+    "explanation": "外层循环控制行号 i（1 到 n），内层循环控制每行乘数 j（1 到 i），收集 j*i 后拼接。本题考察嵌套循环与字符串拼接。",
+    "hints": [
+      "外层 for i in range(1, n+1) 控制行，内层 for j in range(1, i+1) 控制列",
+      "每行先把 j*i 收集到列表，再用空格 join 成一行",
+      "最后把所有行用换行符 join 起来返回"
+    ],
+    "code_meta": {
+      "initial_code": "def multiply_table(n):\n    # 返回 n 行乘法表片段，行内用空格、行间用换行符分隔\n    rows = []\n    # 请在这里补全代码\n\n    return \"\\n\".join(rows)\n",
+      "judge_mode": "testcase",
+      "test_code": "assert multiply_table(1) == \"1\"\nassert multiply_table(2) == \"1\\n2 4\"\nassert multiply_table(3) == \"1\\n2 4\\n3 6 9\"",
+      "reference_solution": "def multiply_table(n):\n    rows = []\n    for i in range(1, n + 1):\n        row = [str(j * i) for j in range(1, i + 1)]\n        rows.append(\" \".join(row))\n    return \"\\n\".join(rows)\n",
+      "expected_output": "",
+      "match": "exact"
+    }
+  }
+]

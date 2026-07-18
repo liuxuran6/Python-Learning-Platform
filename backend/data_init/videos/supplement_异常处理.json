@@ -1,0 +1,38 @@
+[
+  {
+    "kp": "异常处理",
+    "bv_id": "BV1rpWjevEip",
+    "title": "【语法基础】异常模块与包（一）",
+    "duration": "37:00",
+    "author": "Python官方课程",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "异常处理",
+    "bv_id": "BV1rpWjevEip",
+    "title": "【语法基础】异常模块与包（二）",
+    "duration": "32:00",
+    "author": "Python官方课程",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "异常处理",
+    "bv_id": "BV1sHU9BmEne",
+    "title": "异常-介绍",
+    "duration": "32:00",
+    "author": "黑马程序员",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "异常处理",
+    "bv_id": "BV1sHU9BmEne",
+    "title": "异常-案例代码完善",
+    "duration": "14:00",
+    "author": "黑马程序员",
+    "difficulty": "基础",
+    "video_type": "实战"
+  }
+]

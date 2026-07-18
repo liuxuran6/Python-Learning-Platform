@@ -1,0 +1,95 @@
+{
+  "books": {
+    "python_crash_course_v3": {
+      "path": "资料/Python编程：从入门到实践（第3版） ([美] 埃里克 · 马瑟斯（Eric Matthes).pdf",
+      "chapters": {
+        "1": {"title": "起步", "start_page": 39, "end_page": 51},
+        "2": {"title": "变量和简单的数据类型", "start_page": 52, "end_page": 70},
+        "3": {"title": "列表简介", "start_page": 71, "end_page": 87},
+        "4": {"title": "操作列表", "start_page": 88, "end_page": 112},
+        "5": {"title": "if 语句", "start_page": 113, "end_page": 134},
+        "6": {"title": "字典", "start_page": 135, "end_page": 158},
+        "7": {"title": "用户输入和 while 循环", "start_page": 159, "end_page": 175},
+        "8": {"title": "函数", "start_page": 176, "end_page": 205},
+        "9": {"title": "类", "start_page": 206, "end_page": 231},
+        "10": {"title": "文件和异常", "start_page": 232, "end_page": 257},
+        "11": {"title": "测试代码", "start_page": 258, "end_page": 280}
+      }
+    },
+    "fluent_python_v2": {
+      "path": "资料/流畅的Python（第2版） -Luciano Ramalho.pdf",
+      "chapters": {
+        "1": {"title": "Python 数据模型", "start_page": 0, "end_page": 0},
+        "2": {"title": "丰富的序列", "start_page": 0, "end_page": 0},
+        "3": {"title": "字典和集合", "start_page": 0, "end_page": 0}
+      }
+    }
+  },
+  "kp_to_pages": {
+    "Python入门": {
+      "book": "python_crash_course_v3",
+      "pages": "39-51",
+      "note": "第 1 章 起步"
+    },
+    "变量": {
+      "book": "python_crash_course_v3",
+      "pages": "52-65",
+      "note": "第 2 章前段：变量、命名、字符串前半"
+    },
+    "数据类型": {
+      "book": "python_crash_course_v3",
+      "pages": "65-75",
+      "note": "第 2 章后段：数字、整数、浮点、布尔"
+    },
+    "字符串与切片": {
+      "book": "python_crash_course_v3",
+      "pages": "60-75",
+      "note": "第 2 章字符串部分（与数据类型有重叠）"
+    },
+    "条件语句": {
+      "book": "python_crash_course_v3",
+      "pages": "113-134",
+      "note": "第 5 章 if 语句"
+    },
+    "循环基础": {
+      "book": "python_crash_course_v3",
+      "pages": "159-175",
+      "note": "第 7 章 while 循环"
+    },
+    "循环进阶": {
+      "book": "python_crash_course_v3",
+      "pages": "159-175",
+      "note": "第 7 章循环后半（嵌套/break/continue）"
+    },
+    "函数入门": {
+      "book": "python_crash_course_v3",
+      "pages": "176-205",
+      "note": "第 8 章 函数"
+    },
+    "列表与字典": {
+      "book": "python_crash_course_v3",
+      "pages": "71-158",
+      "note": "第 3-4 章列表 + 第 6 章字典"
+    },
+    "文件IO": {
+      "book": "python_crash_course_v3",
+      "pages": "232-250",
+      "note": "第 10 章前段：读/写文件、Path"
+    },
+    "异常处理": {
+      "book": "python_crash_course_v3",
+      "pages": "245-257",
+      "note": "第 10 章后段：try/except"
+    },
+    "模块与包": {
+      "book": "python_crash_course_v3",
+      "pages": "200-210,258-280",
+      "note": "第 8 章 8.6 节（导入模块）+ 第 11 章（pytest）"
+    },
+    "面向对象基础": {
+      "book": "python_crash_course_v3",
+      "pages": "206-231",
+      "note": "第 9 章 类"
+    }
+  }
+}

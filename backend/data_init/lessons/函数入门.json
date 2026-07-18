@@ -1,0 +1,33 @@
+{
+  "kp": "函数入门",
+  "title": "编写可复用的代码块",
+  "content": "函数是带名字的代码块，能让你一次编写，多次使用。想象一下，你要在程序里反复打印问候语，每次都重写一遍很麻烦。把问候动作装进名为 greet 的函数里，以后只要喊一声 greet() 就搞定。函数可以接收信息（参数），就像给问候语加上对方的名字。你还能让函数完成任务后把结果交出来（返回值），比如计算并返回格式化的姓名。更棒的是，把函数放进独立的模块文件，就能在多个项目里共享，就像从工具箱里取工具。掌握定义、调用、传参和导入函数，你的代码会更简洁、好读、易修改。",
+  "code_example": "def greet_user(name):\n    \"\"\"打印个性化的问候语\"\"\"\n    print(f\"Hello, {name.title()}!\")\n\ngreet_user('alice')",
+  "sections": [
+    {
+      "title": "定义一个简单函数",
+      "content": "用 def 关键字告诉 Python 你要创建一个函数，后面跟函数名和括号。括号里可以放函数需要的材料（参数），即使没有参数也要写一对括号。冒号后面缩进的代码就是函数体。定义好之后，调用它才会执行。就像写好菜谱，只有下锅炒才出菜。",
+      "code_example": "def greet():\n    \"\"\"显示简单问候\"\"\"\n    print(\"Hello!\")\n\ngreet()"
+    },
+    {
+      "title": "给函数传递信息",
+      "content": "函数括号里的变量叫形参，相当于占位符。调用时你提供具体值，即实参。例如 greet_user('jesse')，'jesse' 就是实参，赋给形参 name。这样函数就能根据不同输入做出不同反应，就像咖啡机根据你选的豆子煮出不同咖啡。",
+      "code_example": "def greet_user(username):\n    print(f\"Hello, {username.title()}!\")\n\ngreet_user('jesse')"
+    },
+    {
+      "title": "运用位置实参和关键字实参",
+      "content": "传参可以按顺序一一对应，这是位置实参，但顺序错了就会闹笑话。也可以指名道姓地传，叫关键字实参，顺序任意。还可以给参数设默认值，比如把动物类型默认为 'dog'，这样养狗的人调用时只需说名字。",
+      "code_example": "def describe_pet(pet_name, animal_type='dog'):\n    print(f\"I have a {animal_type} named {pet_name.title()}.\")\n\ndescribe_pet('willie')  # 默认是狗\ndescribe_pet('harry', animal_type='hamster')"
+    },
+    {
+      "title": "让函数返回结果",
+      "content": "有些函数任务完成后需要把结果交出来，用 return 语句。比如 get_formatted_name 函数把姓和名拼装好，首字母大写后返回。你可以把返回值存进变量，后面继续使用，就像去银行办业务，柜员处理完会递给你凭证。",
+      "code_example": "def get_formatted_name(first, last):\n    full_name = f\"{first} {last}\"\n    return full_name.title()\n\nmusician = get_formatted_name('jimi', 'hendrix')\nprint(musician)"
+    },
+    {
+      "title": "把函数存入模块并导入",
+      "content": "把函数放进单独的 .py 文件里，就成了模块。使用时用 import 语句把代码拉进来，就像借整本词典，用句点调用里面的函数。也可以只导入某个函数，甚至起个简短别名。这样，函数就能在多个程序间旅行了。",
+      "code_example": "# 假设 pizza.py 里有 make_pizza 函数\nimport pizza\npizza.make_pizza(12, 'mushrooms', 'green peppers')"
+    }
+  ]
+}

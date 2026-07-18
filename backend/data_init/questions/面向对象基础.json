@@ -1,0 +1,434 @@
+[
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列关于类与对象关系的描述，正确的是？",
+    "options": [
+      "A. 对象是类的模板，类是对象的实例",
+      "B. 类定义了对象共有的特征和行为",
+      "C. 一个类只能创建一个对象",
+      "D. 对象会继承类的所有私有成员"
+    ],
+    "answer": 1,
+    "explanation": "类是创建对象的模板，它定义了一类事物共有的属性（特征）和方法（行为），就像图纸。对象是根据类创建的具体实例，拥有各自的属性值。A选项说反了；C选项错误，一个类可以创建任意多个实例；D选项不准确，Python 中并没有绝对的私有成员。",
+    "hints": [
+      "回忆“类就像一张蓝图”的说法。",
+      "蓝图规定了物体共同的组成部分和功能，具体物体则是按蓝图制造出来的。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "关于 __init__ 方法，以下哪项说法正确？",
+    "options": [
+      "A. 每次创建实例后都需要手动调用 __init__",
+      "B. __init__ 只能用来给实例属性赋初始值",
+      "C. __init__ 在实例创建时会被自动执行",
+      "D. 每个类都必须显式定义 __init__ 方法"
+    ],
+    "answer": 2,
+    "explanation": "__init__ 是类的初始化方法，在创建实例时自动运行，无需手动调用。它不限于属性赋值，可以执行任何必要的初始化操作。如果类中没有定义 __init__，Python 会使用默认的初始化方法，因此并非必须定义。",
+    "hints": [
+      "想想每次创建类实例时，是否有某个方法会自动执行？",
+      "这个方法就是 __init__，它会在实例化过程中被 Python 自动调用。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "对于代码 class Dog: def __init__(self, name, age): self.name=name，关于 self 的说法正确的是？",
+    "options": [
+      "A. self 是 Python 的关键字，必须写成 self",
+      "B. self 指向当前新创建的实例",
+      "C. self 只在 __init__ 方法中才需要",
+      "D. self 的值是当前类的名称"
+    ],
+    "answer": 1,
+    "explanation": "self 代表当前实例本身，通过它可以访问实例的属性和调用其他方法。self 不是 Python 语言的关键字，只是一个约定俗成的参数名。在类的所有实例方法中，第一个参数都应当写 self，而在 __init__ 和其他方法中都需要它。",
+    "hints": [
+      "self 参数在方法定义中代表了什么？",
+      "它指向的就是调用该方法的那个具体实例。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行 my_dog.sit() 时，下列说法正确的是？",
+    "options": [
+      "A. sit 方法定义时不能有任何参数",
+      "B. Python 会将 my_dog 自动作为第一个参数传给 sit",
+      "C. sit 方法只能通过类名 Dog 来调用",
+      "D. my_dog 对象中必须显式包含 sit 属性"
+    ],
+    "answer": 1,
+    "explanation": "实例方法在定义时，第一个参数通常是 self；调用时，Python 会把调用该方法的实例（如 my_dog）自动绑定到 self 参数上。因此 B 正确。A 错误，方法可以有 self 参数；C 错误，实例也可以调用方法；D 错误，sit 是类的方法，通过实例可以访问。",
+    "hints": [
+      "方法定义时第一个参数是 self，但调用时并没有写 self。",
+      "调用实例方法时，实例会被自动传入 self 参数的位置。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "在 Python 中，定义子类 Dog 继承父类 Animal 的正确语法是？",
+    "options": [
+      "A. class Dog extends Animal:",
+      "B. class Dog(Animal):",
+      "C. class Animal(Dog):",
+      "D. class Dog: parent = Animal"
+    ],
+    "answer": 1,
+    "explanation": "Python 使用括号内指定父类名称的方式实现继承，即 class 子类名(父类名):。A 选项是 Java 的语法；C 选项把父类和子类关系写反；D 选项只是增加了一个类属性，并非继承。",
+    "hints": [
+      "回忆 Python 中继承的写法：在定义子类时，类名后面需要跟一对括号。",
+      "括号里应写父类的名称，而不是子类自己。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "把 Cat 类放入 my_classes.py 文件中，主程序想使用 Cat 类，正确的导入语句是？",
+    "options": [
+      "A. import Cat from my_classes",
+      "B. from my_classes import Cat",
+      "C. import my_classes.Cat",
+      "D. from Cat import my_classes"
+    ],
+    "answer": 1,
+    "explanation": "从模块中导入类使用 'from 模块名 import 类名' 的语法。A 的语序错误；C 是导入模块中某个属性或子模块，但这样使用 Cat 时仍需写 my_classes.Cat；D 将模块和类名写反。因此 B 正确。",
+    "hints": [
+      "导入类需要用到 from…import 的组合。",
+      "模块名写在 from 后面，类名写在 import 后面。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下代码的输出是：\nclass Person:\n    def __init__(self, name):\n        self.name = name\n    def greet(self):\n        print(f\"Hello, {self.name}\")\np = Person(\"Mike\")\np.greet()",
+    "options": [
+      "A. Hello, Mike",
+      "B. Hello, name",
+      "C. 程序报错",
+      "D. 无任何输出"
+    ],
+    "answer": 0,
+    "explanation": "创建实例 p 时传入姓名 'Mike'，通过 __init__ 方法绑定到属性 self.name。调用 greet 方法时，f-string 中的 self.name 被替换成 'Mike'，最终打印 Hello, Mike。代码没有语法错误，也不会无输出。",
+    "hints": [
+      "注意实例化时传入的实参 'Mike' 去哪了。",
+      "self.name 在初始化时被赋值为 'Mike'，打印时就会将其展示出来。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "运行以下代码，体现了面向对象的哪一特征？\nclass Cat:\n    def speak(self):\n        return \"Meow\"\nclass Dog:\n    def speak(self):\n        return \"Woof\"\ndef animal_sound(animal):\n    print(animal.speak())\n\nanimal_sound(Cat())\nanimal_sound(Dog())",
+    "options": [
+      "A. 封装",
+      "B. 继承",
+      "C. 多态",
+      "D. 抽象"
+    ],
+    "answer": 2,
+    "explanation": "不同的类（Cat 和 Dog）拥有同名的 speak 方法，但实现不同。函数 animal_sound 接受任意动物对象并调用其 speak 方法，根据传入对象的不同产生不同的输出（Meow 或 Woof），这正是多态的体现：同一操作作用于不同对象，可以表现出不同的行为。",
+    "hints": [
+      "观察两个不同类的对象，它们调用了同名的方法，但结果不同。",
+      "同一个函数对不同对象执行相同操作，结果却不一样，这正是多态的典型表现。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "关于类和实例，以下哪一项描述是正确的？",
+    "options": [
+      "A. 类是用来创建实例的模板，实例共享类的属性值",
+      "B. 实例是类的具体对象，拥有自己独立的属性值",
+      "C. 类中的方法定义时，self 参数是可选的",
+      "D. 一个类只能创建一个实例"
+    ],
+    "answer": 1,
+    "explanation": "类像蓝图，实例是具体产物。通过__init__方法为self赋值的属性，每个实例都会拥有独立的副本，互不影响，所以B正确。A错误在于实例属性一般独立，不共享；C错误：实例方法的第一个参数必须是self；D错误，一个类可以创建无数实例。本题考察类与实例的区别及self属性独立性。",
+    "hints": [
+      "回想你自己家的狗和邻居家的狗是同一个对象吗？",
+      "每个实例通过__init__中给self.name赋值，它们的name会互相影响吗？"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "关于__init__方法，以下说法正确的是？",
+    "options": [
+      "A. 它是类的一个普通方法，必须通过实例显式调用",
+      "B. 每当根据类创建新实例时，该方法会自动执行",
+      "C. __init__方法可以省略self参数",
+      "D. 一个类中最多只能定义一个__init__方法"
+    ],
+    "answer": 1,
+    "explanation": "__init__是构造器，在实例化对象时Python自动调用，用于初始化属性。self参数必不可少，用来指向当前创建的实例。虽然可以在类中定义多个__init__，但后面的会覆盖前面的，实际只保留一个版本。因此A错在需显式调用，C错在不省略self，D错误地理解了唯一性。正确选项为B。",
+    "hints": [
+      "想一想当你执行Dog('旺财', 6)时，是不是自动调用了某个特殊方法？",
+      "回忆__init__的第一个参数是什么？如果没有它，方法如何知道为哪个实例设置属性？"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "阅读以下代码，运行后的输出是什么？\n\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        print(f\"{self.name} 喵喵叫\")\nmy_cat = Cat(\"咪咪\")\nmy_cat.speak()",
+    "options": [
+      "A. 咪咪 喵喵叫",
+      "B. 输出错误，因为speak()缺少参数self",
+      "C. None",
+      "D. Cat 喵喵叫"
+    ],
+    "answer": 0,
+    "explanation": "代码定义Cat类，实例化时通过__init__给self.name赋值为'咪咪'。调用my_cat.speak()时，Python自动将my_cat作为第一个参数self传入，所以self.name即为'咪咪'，正确输出'咪咪 喵喵叫'。B误解了自动传参机制；C和D与代码逻辑不符。考察实例方法的调用与self的自动绑定。",
+    "hints": [
+      "实例方法的第一个参数self在调用时不需要显式传入，Python会自动处理。",
+      "检查__init__给self.name赋了什么值。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "根据以下代码，哪项说法正确？\nclass Animal:\n    def __init__(self, species):\n        self.species = species\nclass Dog(Animal):\n    def __init__(self, name):\n        super().__init__(\"犬科\")\n        self.name = name",
+    "options": [
+      "A. Dog实例可以直接访问species属性",
+      "B. Dog不可以重写Animal的方法",
+      "C. 创建Dog实例时不需要提供name参数",
+      "D. Dog的__init__中可以不调用super()"
+    ],
+    "answer": 0,
+    "explanation": "Dog通过super().__init__('犬科')调用了父类的初始化方法，为实例添加了species属性，因此Dog实例具有species属性，A正确。子类完全可以重写父类方法，B错误；Dog的__init__需要name参数，C错误；若不调用super().__init__，则父类属性不会被初始化，代码本意需要调用，D表述“可以不调用”易误导，故错误。因此选A。",
+    "hints": [
+      "观察Dog类的__init__中super().__init__传入了什么？",
+      "创建Dog对象后，它有没有species属性？"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "面向对象编程的“封装”特性强调的是什么？",
+    "options": [
+      "A. 子类可以复用父类的属性和方法",
+      "B. 将数据和操作数据的方法捆绑，并隐藏内部实现",
+      "C. 不同对象可以对同一消息做出独特响应",
+      "D. 将类定义在不同模块中以便协作"
+    ],
+    "answer": 1,
+    "explanation": "封装是将数据（属性）与操作数据的函数（方法）打包在一起，并且限制外部直接访问内部细节，只暴露必要的接口。A描述的是继承，C描述的是多态，D描述的是模块化或组织代码的方式。只有B准确对应封装的核心思想。",
+    "hints": [
+      "思考电视遥控器：你只需按钮就可以换台，不需要知道内部电路如何工作，这体现了什么？",
+      "回顾面向对象三大特性：继承、封装、多态，哪一个强调隐藏细节？"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下情景最能体现“多态”特性的是：",
+    "options": [
+      "A. 子类Eagle从父类Bird继承了fly()方法",
+      "B. 将鸟类的代码放入bird.py文件中",
+      "C. 同一份bird.fly()调用，在传入鹰时执行高飞，在传入企鹅时执行无法飞行",
+      "D. 在Bird类内部隐藏了飞行原理的实现"
+    ],
+    "answer": 2,
+    "explanation": "多态指不同对象对同一消息（方法调用）做出不同响应。C选项中bird.fly()根据实际对象类型呈现不同行为，正是多态的体现。A是继承，B是模块化，D是封装。因此选择C。",
+    "hints": [
+      "想象一个通用的“启动”按钮，按下去可能是汽车引擎启动，也可能是火箭发射，对应的面向对象特性是什么？",
+      "多态允许不同类的对象使用相同的接口（方法名）但执行不同的操作。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "假设在dog.py文件中定义了Dog类，要在main.py中使用该类，正确的导入语句是？",
+    "options": [
+      "A. from dog import Dog",
+      "B. import Dog from dog",
+      "C. import dog.Dog",
+      "D. import Dog"
+    ],
+    "answer": 0,
+    "explanation": "Python导入模块中特定类的语法是from 模块名 import 类名。B的写法语法错误；C不能直接import dog.Dog，应该写import dog然后使用dog.Dog，或from dog import Dog；D只写了import Dog，但Dog不是模块名，会报错。因此A正确。",
+    "hints": [
+      "复习一下import语句的两种形式：import 模块名 和 from 模块名 import 对象。",
+      "如果想使用Dog类而不带模块前缀，应该用哪种语法？"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "运行下列代码，输出结果是什么？\nclass Vehicle:\n    def __init__(self, brand):\n        self.brand = brand\n        print(\"Vehicle init\")\nclass Car(Vehicle):\n    def __init__(self, brand, model):\n        super().__init__(brand)\n        self.model = model\n        print(\"Car init\")\nc = Car(\"Toyota\", \"Corolla\")",
+    "options": [
+      "A. Vehicle init\nCar init",
+      "B. 只输出Car init",
+      "C. 输出顺序不确定，可能先Car init后Vehicle init",
+      "D. 运行时抛出TypeError异常"
+    ],
+    "answer": 0,
+    "explanation": "创建Car实例时，自动调用Car.__init__，其中super().__init__(brand)会先执行父类Vehicle的__init__，该父类方法打印'Vehicle init'，然后返回子类__init__继续执行，打印'Car init'。因此输出顺序确定，先Vehicle init后Car init，只有A正确。",
+    "hints": [
+      "注意super().__init__的调用位置，它会在子类__init__中哪里执行？",
+      "super()代表父类，调用其__init__时，父类的打印会先发生。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在面向对象编程中，类的主要作用是什么？",
+    "options": [
+      "A. 作为创建对象的模板或蓝图",
+      "B. 用来存储数据的变量容器",
+      "C. 执行特定任务的函数集合",
+      "D. 记录程序运行日志的工具"
+    ],
+    "answer": 0,
+    "explanation": "类是创建对象的模板（蓝图），定义了一类事物的共同结构和行为。选项 B 描述的是变量，C 是函数，D 是日志功能，均不是类的核心作用。",
+    "hints": [
+      "试想建房子时，图纸和实际盖出的房子的关系。",
+      "类定义了一类对象共同的特征和行为，具体的对象是根据这个定义“生产”出来的。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "下列哪个方法在每次创建类的新实例时会自动执行？",
+    "options": [
+      "A. __init__()",
+      "B. __str__()",
+      "C. __del__()",
+      "D. __new__()"
+    ],
+    "answer": 0,
+    "explanation": "__init__ 是初始化方法，创建实例时自动调用，用于设置初始属性。__new__ 虽然也参与创建对象，但它是更底层的构造方法，通常不需要显式使用；__del__ 在对象被销毁时调用；__str__ 用于打印对象时的字符串表示。题目明确问“自动执行”的初始化方法，答案选 __init__。",
+    "hints": [
+      "回忆我们定义类时，经常写的第一个带双下划线的方法。",
+      "这个方法用来给对象设置 name、age 等属性的初始值。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在类的方法中，第一个参数 self 表示什么？",
+    "options": [
+      "A. 定义该方法的类本身",
+      "B. 调用该方法的当前实例",
+      "C. 当前类的父类引用",
+      "D. 包含该类的模块名称"
+    ],
+    "answer": 1,
+    "explanation": "self 指向方法的调用者——也就是具体的实例对象。通过 self 可以访问属于这个实例的属性和其他方法。选项 A 是指类本身，通常用 cls；C 是父类；D 与 self 无关。正确答案为 B。",
+    "hints": [
+      "尝试打印 self 看看，会发现它和实例本身是同一个对象。",
+      "调用 my_dog.sit() 时，方法内部的 self 就是 my_dog。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "以下代码 my_dog = Dog('旺财', 6) 执行时会发生什么？",
+    "options": [
+      "A. 调用 Dog 类的 __init__ 方法创建对象",
+      "B. 调用 Dog 类的 sit 方法并返回结果",
+      "C. 将字符串 '旺财' 赋给变量 my_dog",
+      "D. 创建 Dog 类的一个文本副本"
+    ],
+    "answer": 0,
+    "explanation": "使用 类名(实参...) 的语法会创建该类的一个实例，这个过程会自动调用 __init__ 方法，并将实参传递给 __init__ 的形参（除 self 外）。选项 B 的方法没有显式调用；C 只是简单赋值；D 的描述不正确。",
+    "hints": [
+      "创建实例时，类名后面跟一对括号，里面是给初始化方法的参数。",
+      "实例化时会为新的对象设置 name 和 age 等属性，这些在 __init__ 中完成。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "子类中定义了与父类同名的方法，子类实例调用该方法时会发生什么？",
+    "options": [
+      "A. 优先执行子类中的方法",
+      "B. 优先执行父类中的方法",
+      "C. 子类和父类的方法都会执行",
+      "D. 程序会抛出语法错误"
+    ],
+    "answer": 0,
+    "explanation": "这是方法重写（override）——子类定义的同名方法会覆盖父类的方法，子类实例调用时执行子类版本，体现了多态特性。选项 B 违背了重写规则；C 双执行不会发生；D 重写是合法操作不会报错。",
+    "hints": [
+      "继承关系中，子类可以对父类的方法进行定制，这就是重写。",
+      "试想一个 Animal 类有 speak 方法，Dog 子类重写 speak 后，狗叫应该是汪汪，而不是通用的叫声。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "执行以下代码后，b.name 的值是什么？\na = Dog('旺财', 6)\nb = Dog('小白', 3)\na.name = '大黄'",
+    "options": [
+      "A. '小白'",
+      "B. '旺财'",
+      "C. '大黄'",
+      "D. 抛出错误"
+    ],
+    "answer": 0,
+    "explanation": "每个实例拥有独立的属性值。修改 a 的 name 不会影响 b 的 name，b 创建时 name 为 '小白'，所以 b.name 仍然是 '小白'。选项 B 是 a 的原始名，C 是 a 修改后的名，D 无错误。正确答案为 A。",
+    "hints": [
+      "每个实例就像独立的个体，各自拥有自己的属性。",
+      "你给你的狗改名字，不影响邻居家狗的名字。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "假设 dog.py 文件中定义了 Dog 类，以下哪种导入方式是正确的？",
+    "options": [
+      "A. from dog import Dog",
+      "B. import Dog from dog",
+      "C. include dog.Dog",
+      "D. using dog.Dog"
+    ],
+    "answer": 0,
+    "explanation": "Python 导入模块或类的正确语法是 from 模块名 import 类名，也可以 import 模块名 后再通过模块名.类名 访问。选项 B 语法顺序错误；C 的 include 不是 Python 关键字；D 的 using 也不是 Python 语法。因此 A 正确。",
+    "hints": [
+      "回顾 Python 模块导入的关键字组合。",
+      "常用形式：from 某个文件 import 其中的一个类，注意顺序。"
+    ]
+  },
+  {
+    "kp": "面向对象基础",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "在面向对象三大特征中，“将数据和操作数据的方法绑定在一起，隐藏内部实现细节”描述的是哪个特征？",
+    "options": [
+      "A. 封装",
+      "B. 继承",
+      "C. 多态",
+      "D. 抽象"
+    ],
+    "answer": 0,
+    "explanation": "封装是指把属性和方法包装在类中，对外只暴露必要的接口，隐藏内部细节。继承是子类复用父类代码；多态是不同对象对同一消息做出不同响应；抽象通常指只定义接口不实现细节，Python 通过抽象基类实现，不是三大特征之一。因此答案为 A。",
+    "hints": [
+      "三大特征是：封装、继承、多态。想想哪个词和“隐藏细节”相关。",
+      "封装就像把东西打包在一个盒子里，只留必要的开口。"
+    ]
+  }
+]

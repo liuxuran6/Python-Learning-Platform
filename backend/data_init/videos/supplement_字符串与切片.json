@@ -1,0 +1,38 @@
+[
+  {
+    "kp": "字符串与切片",
+    "bv_id": "BV1rpWjevEip",
+    "title": "【语法基础】字符串编码与字符串常见操作",
+    "duration": "45:00",
+    "author": "Python官方课程",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "字符串与切片",
+    "bv_id": "BV1rpWjevEip",
+    "title": "【语法基础】字符串的查找、判断、修改",
+    "duration": "33:00",
+    "author": "Python官方课程",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "字符串与切片",
+    "bv_id": "BV1sHU9BmEne",
+    "title": "字符串str-基本操作",
+    "duration": "15:00",
+    "author": "黑马程序员",
+    "difficulty": "基础",
+    "video_type": "讲解"
+  },
+  {
+    "kp": "字符串与切片",
+    "bv_id": "BV1sHU9BmEne",
+    "title": "字符串str-案例",
+    "duration": "10:00",
+    "author": "黑马程序员",
+    "difficulty": "基础",
+    "video_type": "实战"
+  }
+]

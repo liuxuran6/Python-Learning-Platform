@@ -1,0 +1,28 @@
+{
+  "kp": "Python入门",
+  "title": "运行你的第一个Python程序",
+  "content": "欢迎来到Python的世界！无论你使用Windows、macOS还是Linux，本章都会手把手带你搭建编程环境，并运行你的第一个程序——hello_world.py。首先，你需要检查计算机是否安装了Python 3.9或更高版本；如果没有，我们将一起安装。接着，安装一款免费且强大的编辑器VS Code，并为其添加Python扩展，让它能更好地辅助你编写代码。然后，你将在桌面上创建文件夹，新建一个.py文件，输入print('Hello Python world!')并运行，看到屏幕上跳出的问候语。最后，我们还会学习如何从终端运行程序，以及遇到问题时如何冷静排查，比如检查拼写、括号匹配，或者寻求Python社区的帮助。完成这些，你就成功迈出了编程第一步，可以开始享受创造乐趣了！",
+  "code_example": "# 文件名：hello_world.py\n# 这是我的第一个Python程序，它会向世界打招呼\nprint(\"Hello Python world!\")  # 输出问候语\n\n# 你也可以用变量存储消息，再打印出来\nmessage = \"I'm learning Python!\"\nprint(message)\n\n# 试试连续输出多行\nprint(\"Python\")\nprint(\"is\")\nprint(\"fun!\")\n",
+  "sections": [
+    {
+      "title": "检查并安装Python",
+      "content": "就像做饭前要检查炉灶，编程前也得确认Python是否就位。在终端里输入命令 python（或python3），看到>>>提示符就说明装好了；如果提示命令未找到，就要去Python官网下载安装程序。安装时务必勾选Add Python to PATH，这样系统才能找到它。安装完成后，可以打开终端，输入print('Hello Python interpreter!')，看到回复就代表环境正常。",
+      "code_example": null
+    },
+    {
+      "title": "安装编写代码的编辑器",
+      "content": "工欲善其事，必先利其器。VS Code就像一个智能笔记本，能高亮代码、自动补全，免费且支持多种语言。下载安装后，点击齿轮图标进入扩展商店，搜索并安装Microsoft提供的Python扩展。这个扩展能让VS Code识别Python代码，运行程序时更顺手。安装完毕，我们就可以开始写第一行代码了。",
+      "code_example": null
+    },
+    {
+      "title": "编写并运行Hello World",
+      "content": "在桌面上新建一个python_work文件夹，打开VS Code，新建文件并保存为hello_world.py（.py扩展名告诉编辑器这是Python代码）。输入print('Hello Python world!')，然后按Ctrl+F5（或菜单Run -> Run Without Debugging）运行。底部窗口会弹出那句问候，这表示你的程序成功运行了！这个小程序就像学骑车的第一次平衡，顺利通过后，你可以放心学习更多知识。",
+      "code_example": null
+    },
+    {
+      "title": "从终端运行与排除故障",
+      "content": "除了在VS Code里运行，你还可以在终端中直接执行程序。用cd命令进入文件所在文件夹，然后输入python hello_world.py（或python3 hello_world.py），程序就会运行。如果程序出错了，Python会给出traceback（错误报告），仔细阅读它，检查拼写、括号是否匹配。别着急，休息一下再重新检查，或者请教有经验的朋友。每个程序员都曾卡在第一个Hello World，你并不孤单。",
+      "code_example": null
+    }
+  ]
+}

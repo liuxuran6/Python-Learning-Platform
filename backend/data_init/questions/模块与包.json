@@ -1,0 +1,434 @@
+[
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "在 Python 中，模块本质上是什么？",
+    "options": [
+      "A. 以 .py 结尾的 Python 文件",
+      "B. 一种特殊的注释文档",
+      "C. 存放多个项目的文件夹",
+      "D. 内置的数据类型名称"
+    ],
+    "answer": 0,
+    "explanation": "模块就是包含 Python 代码的以 .py 结尾的文件，可以把函数、类等放入其中供其他程序导入。文件夹虽然可以包含模块，但模块本身不是文件夹；注释文档、数据类型名称都不是模块的定义。",
+    "hints": [
+      "它是我们保存代码的文件格式，就像装工具的箱子。",
+      "新建一个 .py 文件，里面写好函数，这个文件就成为了一个模块。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用 import greetings 导入整个模块后，如何正确调用其中的 say_hello 函数？",
+    "options": [
+      "A. greetings.say_hello()",
+      "B. say_hello()",
+      "C. greetings::say_hello()",
+      "D. import.say_hello()"
+    ],
+    "answer": 0,
+    "explanation": "导入整个模块时，必须用“模块名.函数名()”的形式调用，以明确函数来源。直接写函数名会因未定义而报错，C、D 使用的符号和写法都不是 Python 的调用方式。",
+    "hints": [
+      "想一想，调用时需要让解释器知道这个函数来自哪个工具箱子。",
+      "正确的格式是：工具箱的名字 + 一个点 + 工具的名字。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "给导入的模块起一个简短别名的关键字是哪个？",
+    "options": [
+      "A. as",
+      "B. to",
+      "C. alias",
+      "D. rename"
+    ],
+    "answer": 0,
+    "explanation": "as 是 Python 用来给导入的模块或函数起别名的关键字，例如 import greetings as g。to、alias、rename 都不是有效的别名关键字。",
+    "hints": [
+      "你在 import 语句后面加一个单词，然后写新名字。",
+      "语法是 import 原名 ____ 别名，这个单词只有两个字母。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "哪种导入方式会导致当前文件中塞入模块的所有名称，容易引起命名冲突？",
+    "options": [
+      "A. from greetings import *",
+      "B. from greetings import say_hello",
+      "C. import greetings",
+      "D. import greetings as g"
+    ],
+    "answer": 0,
+    "explanation": "from 模块 import * 会把模块中所有非下划线开头的名称导入当前命名空间，极易覆盖已有同名变量，造成混乱，应当避免。B 只导入指定函数，C 和 D 都需加模块前缀，不会直接污染命名空间。",
+    "hints": [
+      "这种写法用一个星号代表“全部”。",
+      "它会把模块里所有的名字都搬进来，就像把工具箱直接倒在地上。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "使用 from greetings import say_hello 导入函数后，调用 say_hello() 时正确的说法是？",
+    "options": [
+      "A. 不必再加模块名作为前缀，可以直接调用",
+      "B. 仍然必须写 greetings.say_hello() 调用",
+      "C. 需要用 from 关键字再次声明才能调用",
+      "D. 该写法只导入名称，不能实际调用函数"
+    ],
+    "answer": 0,
+    "explanation": "使用 from...import... 导入的函数会直接加入到当前作用域，调用时无需模块名，直接使用函数名即可。B 是导入整个模块的调用方式；C、D 都与实际功能不符。",
+    "hints": [
+      "你用这种方式把工具直接拿到手边，不用再从工具箱里取了。",
+      "这意味着函数名可以像自己定义的函数一样直接使用。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下代码中，哪一行正确使用了函数的别名？\nimport greetings as g\nfrom greetings import say_hello as hello",
+    "options": [
+      "A. hello('Tom')",
+      "B. say_hello('Tom')",
+      "C. g.hello('Tom')",
+      "D. greetings.hello('Tom')"
+    ],
+    "answer": 0,
+    "explanation": "from greetings import say_hello as hello 将 say_hello 函数以别名 hello 导入，调用时使用 hello() 即可。B 中的原函数名 say_hello 未直接导入；C 把 hello 当成模块 g 的属性，实际 g 里没有 hello；D 试图访问模块的 hello 属性，也不存在。",
+    "hints": [
+      "仔细看第二行导入语句，等号右边的原名是 say_hello，左边的新名字才是你可以用的。",
+      "别名导入后，原函数名没有被导入当前空间，必须用新名字调用。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "以下哪种导入方式既能让代码清晰，又能在调用时少打字？",
+    "options": [
+      "A. import 模块名 as 短别名，然后以 短别名.函数名() 调用",
+      "B. from 模块 import *，然后直接调用函数",
+      "C. 多次使用 import 语句重复导入",
+      "D. 将所有函数复制到主文件中"
+    ],
+    "answer": 0,
+    "explanation": "import 模块名 as 短别名 既保留了模块前缀避免命名冲突，又缩短了每次调用时输入的长度，是清晰且省力的好习惯。B 会造成命名污染；C 没有减少打字；D 失去了模块复用的意义。",
+    "hints": [
+      "好习惯是保留模块名标识，同时让名字变短。",
+      "使用 as 关键字既可以给模块也给函数起小名，这里针对的是模块。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "以下代码存在两处明显的导入使用错误，请选出描述最准确的一项。\n\n# utils.py 内容：\n# def helper():\n#     print('tool')\n\nimport utils\nfrom utils import *\nhelper()\nutils.helper()",
+    "options": [
+      "A. from utils import * 容易引起命名污染，且工具函数未加模块前缀调用风格不一致",
+      "B. import utils 是多余的，因为下一行已经从模块导入了所有内容",
+      "C. helper() 调用会报错，因为星号导入不会导入函数",
+      "D. utils.helper() 会报错，因为星号导入后的模块名不能再使用"
+    ],
+    "answer": 0,
+    "explanation": "虽然这段代码在此例中可能运行，但 from utils import * 是一种不良实践，会使 helper 直接进入全局命名空间并可能覆盖其他名称；同时代码中混合了加前缀和不加前缀的调用，风格不统一，降低了可读性和可维护性。B 并非多余，import utils 本身可以单独使用；C 和 D 的说法都错误，星号导入后函数可被正常调用，utils 依然存在。",
+    "hints": [
+      "先考虑哪种写法是不推荐的，以及代码中不同调用风格带来的问题。",
+      "星号导入本身可以导入函数，但会带来潜在冲突，并且与带前缀调用混用既不统一又令人困惑。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "Python中的模块本质上是什么？",
+    "options": [
+      "一个包含函数或类的.py文件",
+      "一个专门存放配置的文件夹",
+      "一条Python内置的命令",
+      "一个只属于标准库的代码块"
+    ],
+    "answer": 0,
+    "explanation": "模块就是一个扩展名为.py的Python文件，里面可以定义函数、类等可复用的代码。其他程序通过import语句导入这个文件，即可使用其中的功能。",
+    "hints": [
+      "想想你平时写的Python程序保存时用的是什么文件后缀？",
+      "模块是一个独立的文件，可以被其他程序反复导入和使用。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行import greetings后，下列哪个调用方式是正确的？",
+    "options": [
+      "greetings.say_hello('Alice')",
+      "say_hello('Alice')",
+      "import say_hello from greetings",
+      "greetings:say_hello('Alice')"
+    ],
+    "answer": 0,
+    "explanation": "导入整个模块后，必须使用“模块名.函数名()”的形式调用，这样能明确函数来源，避免与其他同名函数冲突。直接使用函数名或使用冒号等其它符号都会报错。",
+    "hints": [
+      "导入整个模块后，调用里面的函数需要带上模块的名字。",
+      "类似使用工具箱，先说工具箱名字再说工具名字，用点号连接。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行from greetings import say_bye后，下列哪个调用方式是正确的？",
+    "options": [
+      "直接使用say_bye('Bob')",
+      "使用greetings.say_bye('Bob')",
+      "使用from say_bye('Bob')",
+      "使用import say_bye('Bob')"
+    ],
+    "answer": 0,
+    "explanation": "通过from...import导入的函数，可以直接用函数名调用，不再需要模块名前缀。这样代码更简洁，适合只需要模块中个别函数的情况。其他选项的语法均不正确。",
+    "hints": [
+      "用from...import导入的函数，就像直接从工具箱里拿出一个工具，拿在手里直接用。",
+      "调用时不需要再带上模块的名字。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "已知greetings.py中定义了函数say_hello，该函数的功能是打印问候语。执行下列代码后，输出结果是什么？\nimport greetings\ngreetings.say_hello('Python')",
+    "options": [
+      "输出问候语，如Hello, Python",
+      "程序提示找不到greetings模块",
+      "没有任何输出",
+      "只打印函数名，不执行函数"
+    ],
+    "answer": 0,
+    "explanation": "import greetings 导入了模块，greetings.say_hello('Python') 正常调用函数，因此会输出函数内部打印的问候语。只要模块存在且路径正确，不会报错。",
+    "hints": [
+      "代码中已经导入了模块并调用了函数，函数内部有print语句。",
+      "注意代码里并没有语法错误，函数被正确调用。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "执行from greetings import say_hello as hello后，怎样正确调用say_hello？",
+    "options": [
+      "hello('Charlie')",
+      "say_hello('Charlie')",
+      "greetings.hello('Charlie')",
+      "import hello('Charlie')"
+    ],
+    "answer": 0,
+    "explanation": "使用as给导入的函数起了别名hello，那么原函数名say_hello在当前命名空间不再直接可用，只能通过别名hello来调用。选项B因未导入原名称而报错，C语法错误，D是无效语法。",
+    "hints": [
+      "as的作用是给导入的东西起一个新名字，旧名字不再可以直接使用。",
+      "调用时应该使用那个简短的新名字。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "执行import greetings as g后，下面哪个调用是正确的？",
+    "options": [
+      "g.say_hello('Tom')",
+      "greetings.say_hello('Tom')",
+      "say_hello('Tom')",
+      "greetings:say_hello('Tom')"
+    ],
+    "answer": 0,
+    "explanation": "import...as给模块起了别名g，那么原模块名greetings在当前作用域不再有效，只能通过别名g来访问其中的函数。选项B会因greetings未定义而报错。",
+    "hints": [
+      "给模块起别名后，原来的模块名就不能用了。",
+      "调用时应该用新的简短别名加点号连接函数名。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "关于from greetings import *的叙述，下面哪一项是正确的？",
+    "options": [
+      "会导入模块中所有公开的名称，容易引起命名冲突",
+      "只会导入模块中带有下划线前缀的内部函数",
+      "是Python官方推荐的生产环境导入方式",
+      "等同于先导入整个模块再调用每个函数"
+    ],
+    "answer": 0,
+    "explanation": "星号导入会将模块中所有不以下划线开头的名称全部导入当前命名空间，可能导致变量或函数名被意外覆盖，属于不推荐的偷懒写法。Python官方提倡明确导入或带模块名前缀的导入方式。",
+    "hints": [
+      "这种写法会把模块里的东西一股脑搬过来，可能会和你已有的东西重名。",
+      "为了避免混乱，应该优先使用明确的导入方式。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "假设greetings.py中定义了say_hello和say_bye两个函数。运行下列代码会出现什么情况？\nfrom greetings import say_hello\nsay_hello('Tom')\ngreetings.say_bye('Jerry')",
+    "options": [
+      "先输出问候语，然后程序报错",
+      "依次输出两条问候语，程序正常",
+      "第一行代码就直接报错",
+      "程序没有任何输出"
+    ],
+    "answer": 0,
+    "explanation": "from greetings import say_hello 只导入了say_hello这一个函数，并没有导入整个greetings模块，因此名字greetings未定义。调用say_hello成功，但执行greetings.say_bye时触发NameError报错。",
+    "hints": [
+      "注意代码只导入了其中一个函数，没有导入模块本身。",
+      "试着思考greetings这个名字在当前代码中是否有效。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "Python 模块实际是什么类型的文件？",
+    "options": [
+      "A. 以 .py 结尾的 Python 文件",
+      "B. 以 .txt 结尾的文本文件",
+      "C. 以 .doc 结尾的文档文件",
+      "D. 以 .class 结尾的编译文件"
+    ],
+    "answer": 0,
+    "explanation": "Python 模块就是普通的以 .py 扩展名结尾的文件，其中可以定义函数、类等内容。.txt 是纯文本，.doc 是 Word 文档，.class 是 Java 编译文件，都不能作为 Python 模块被导入。",
+    "hints": [
+      "想一想写好 Python 代码后保存的文件后缀是什么。",
+      "Python 解释器直接执行的文件都是用 '.py' 作为扩展名。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "使用 import greetings 导入模块后，调用 say_hello 函数的正确方式是？",
+    "options": [
+      "A. greetings.say_hello('Alice')",
+      "B. say_hello('Alice')",
+      "C. import say_hello('Alice')",
+      "D. from greetings say_hello('Alice')"
+    ],
+    "answer": 0,
+    "explanation": "导入整个模块后，必须使用“模块名.函数名()”的形式调用，以明确函数来源。选项 B 缺少模块前缀，选项 C 和 D 都是错误的语法。",
+    "hints": [
+      "导入整个模块时，函数前面需要带上它的“主人”名字。",
+      "点号前面的部分正是模块名，用来指明命名空间。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行 from greetings import say_bye 后，以下哪个调用是正确的？",
+    "options": [
+      "A. say_bye('Bob')",
+      "B. greetings.say_bye('Bob')",
+      "C. from say_bye('Bob')",
+      "D. import say_bye('Bob')"
+    ],
+    "answer": 0,
+    "explanation": "使用 from...import 直接导入函数后，函数被加入到当前命名空间，可以直接通过函数名调用，不需要再加模块名前缀。选项 B 是导入整个模块时的写法，C 和 D 语法错误。",
+    "hints": [
+      "从工具箱里拿出一个工具后，就可以直接使用它的名字了。",
+      "这种导入方式让函数名变得不带前缀，写起来更简洁。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "入门",
+    "question_type": "choice",
+    "question": "执行 from greetings import say_hello as hello 后，如何调用原模块中的 say_hello 函数？",
+    "options": [
+      "A. hello('Charlie')",
+      "B. say_hello('Charlie')",
+      "C. greetings.hello('Charlie')",
+      "D. as hello('Charlie')"
+    ],
+    "answer": 0,
+    "explanation": "as 关键字为函数创建别名 hello，之后只能通过该别名调用。原函数名 say_hello 未导入当前空间，故不能直接使用，选项 C 的模块名拼写方式也是错误的。",
+    "hints": [
+      "as 后面的名字才是你在代码中能用的名字。",
+      "就像给人起外号，叫外号才有回应，原名在这里已经不认识了。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "关于 from greetings import * 的说法，正确的是？",
+    "options": [
+      "A. 会导入所有名称，容易造成命名冲突",
+      "B. 只导入模块中标记为公开的函数",
+      "C. 这种方式在生产代码中推荐使用",
+      "D. 可以精确选择需要导入的函数"
+    ],
+    "answer": 0,
+    "explanation": "星号导入会把模块中所有不以单下划线开头的名称导入当前命名空间，极易与已有名称冲突，降低代码可读性，因此不推荐。选项 B 不准确，Python 没有强制公开标记；选项 C 错误，不推荐；选项 D 错误，星号不能精确选择。",
+    "hints": [
+      "星号就像一个“全部拿来”的指令，不管你需要不需要。",
+      "过多名字混在一起，很容易和已有的名字撞车。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "假设 greetings 模块中有函数 say_hello(name) 打印 'Hello, name!'，执行以下代码后输出是什么？\nimport greetings as g\ng.say_hello('Alice')",
+    "options": [
+      "A. Hello, Alice!",
+      "B. Goodbye, Alice!",
+      "C. 没有任何输出",
+      "D. 程序报错"
+    ],
+    "answer": 0,
+    "explanation": "import...as 为模块创建别名 g，g.say_hello('Alice') 等价于 greetings.say_hello('Alice')，正常输出 'Hello, Alice!'。选项 B 的再见逻辑不存在；选项 C 错误，函数打印了内容；选项 D 错误，语法完全正确。",
+    "hints": [
+      "关注模块别名 g 最终指向的是哪个模块。",
+      "say_hello 函数的作用就是打印一句问候语。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "基础",
+    "question_type": "choice",
+    "question": "使用 import greetings 导入后，调用时加前缀 greetings. 的主要好处是什么？",
+    "options": [
+      "A. 明确函数来源，避免与其他函数重名",
+      "B. 减少内存占用，让代码运行更快",
+      "C. 实现装饰器功能，增强函数能力",
+      "D. 将函数自动变为局部变量"
+    ],
+    "answer": 0,
+    "explanation": "前缀指明了命名空间，即使不同模块存在同名函数也不会冲突，使代码更易理解和维护。选项 B 错误，不影响性能；选项 C 混淆了装饰器语法 @；选项 D 错误，前缀并不改变变量的作用域。",
+    "hints": [
+      "试想两个模块都有叫 save 的函数，你如何区分？",
+      "模块名就像姓氏，函数名是名字，组合起来就是独一无二的全名。"
+    ]
+  },
+  {
+    "kp": "模块与包",
+    "difficulty": "进阶",
+    "question_type": "choice",
+    "question": "执行以下代码后，调用 hi() 的输出是什么？\nimport greetings\nfrom greetings import say_hello as hi\ndef say_hello():\n    print('local')\nhi('Kitty')",
+    "options": [
+      "A. Hello, Kitty!",
+      "B. local",
+      "C. 既不输出 Hello 也不输出 local",
+      "D. 程序报错"
+    ],
+    "answer": 0,
+    "explanation": "hi 是通过 as 绑定到原模块 greetings 中 say_hello 函数的别名，后续即使定义了同名本地函数，也不影响 hi 的指向。调用 hi('Kitty') 仍执行原模块函数输出 'Hello, Kitty!'。选项 B 是本地函数的效果，但不会被触发；C、D 均错误。",
+    "hints": [
+      "注意别名 hi 是在什么时候赋值给哪个函数的。",
+      "一旦起了别名，它就固定指向原本的函数对象，不会被后来的同名函数覆盖。"
+    ]
+  }
+]
