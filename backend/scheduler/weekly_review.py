@@ -179,10 +179,14 @@ def start_scheduler(db_session_factory, llm_client, interval_hours: int = 1):
 
         # 下一轮
         if _scheduler_running:
-            threading.Timer(interval_hours * 3600, _tick).start()
+            t = threading.Timer(interval_hours * 3600, _tick)
+            t.daemon = True
+            t.start()
 
     # 首次延迟 30 秒启动（等服务完全就绪）
-    threading.Timer(30, _tick).start()
+    t = threading.Timer(30, _tick)
+    t.daemon = True
+    t.start()
     print(f"[scheduler] 周测评调度器已启动 (每 {interval_hours}h 检查)")
 
 

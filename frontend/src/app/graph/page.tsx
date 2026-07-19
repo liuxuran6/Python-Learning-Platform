@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Sidebar from '@/components/Sidebar';
 import KnowledgeGraph from '@/components/KnowledgeGraph';
-import { api, StudentData, GraphData } from '@/lib/api';
+import { api, StudentData, GraphData, MapLevelData } from '@/lib/api';
 import { userProgress } from '@/lib/data';
 
 const TYPE_LEGEND = [
@@ -28,24 +29,29 @@ const SIZE_LEGEND = [
 ];
 
 export default function GraphPage() {
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [student, setStudent] = useState<StudentData | null>(null);
   const [graph, setGraph] = useState<GraphData>({ nodes: [], edges: [], related_edges: [] });
+  const [mapData, setMapData] = useState<MapLevelData[]>([]);
   const [loading, setLoading] = useState(true);
   const [showMastery, setShowMastery] = useState(true);
+  const [clickHint, setClickHint] = useState<{ text: string; type: 'info' | 'warn' } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadData() {
       try {
-        const [studentData, graphData] = await Promise.all([
+        const [studentData, graphData, mp] = await Promise.all([
           api.getStudent(1).catch(() => null),
           api.getGraph(1),
+          api.getMap(1).catch(() => []),
         ]);
         if (cancelled) return;
         setStudent(studentData);
         setGraph(graphData);
+        setMapData(mp || []);
       } catch (err) {
         console.error('加载知识图谱失败:', err);
       } finally {
@@ -56,6 +62,30 @@ export default function GraphPage() {
     loadData();
     return () => { cancelled = true; };
   }, []);
+
+  // 点击节点 → 跳转到对应关卡的学阶段页；子知识点或找不到关卡时显示提示
+  const handleNodeClick = (node: { name: string; is_leaf?: boolean; parent?: string | null }) => {
+    // 子知识点没独立关卡，跳转到父知识点对应的关卡
+    const kpName = node.is_leaf ? (node.parent || '') : node.name;
+    if (!kpName) {
+      setClickHint({ text: `「${node.name}」是细分子概念，没有独立关卡`, type: 'info' });
+      setTimeout(() => setClickHint(null), 3000);
+      return;
+    }
+    const level = mapData.find((l) => l.kp === kpName);
+    if (!level) {
+      setClickHint({ text: `找不到「${kpName}」对应的关卡`, type: 'warn' });
+      setTimeout(() => setClickHint(null), 3000);
+      return;
+    }
+    if (level.status === 'locked') {
+      setClickHint({ text: `🔒 「${level.name}」尚未解锁，先完成前面的关卡吧`, type: 'warn' });
+      setTimeout(() => setClickHint(null), 3000);
+      return;
+    }
+    // 已解锁：跳转到学阶段（已通关会自动进入复习模式）
+    router.push(`/level/learn?level=${level.id}`);
+  };
 
   const hasMastery = graph.nodes.some((n) => n.mastery !== undefined);
 
@@ -92,9 +122,19 @@ export default function GraphPage() {
             <h1 className="text-2xl font-bold text-[var(--text-default)] mb-1">🗺️ Python 知识图谱</h1>
             <p className="text-[var(--text-secondary)] text-sm">
               数据源自 Neo4j 图数据库。<span className="mx-1">实线箭头</span>=学习顺序，
-              <span className="mx-1">虚线</span>=横向关联。拖动节点、滚轮缩放。
+              <span className="mx-1">虚线</span>=横向关联。<strong className="text-[var(--text-brand)]">点击节点跳转到对应关卡</strong>，拖动节点、滚轮缩放。
             </p>
           </div>
+
+          {clickHint && (
+            <div className={`mb-4 p-3 rounded-xl text-sm animate-fade-in
+              ${clickHint.type === 'warn'
+                ? 'bg-[var(--status-warning-default)]/10 text-[var(--status-warning-default)] border border-[var(--status-warning-default)]/30'
+                : 'bg-[var(--bg-brand)]/10 text-[var(--text-brand)] border border-[var(--bg-brand)]/30'
+              }`}>
+              {clickHint.text}
+            </div>
+          )}
 
           <div className="bg-white rounded-2xl shadow-sm p-4 lg:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
@@ -169,6 +209,7 @@ export default function GraphPage() {
                 containsEdges={graph.contains_edges || []}
                 width={1200}
                 height={800}
+                onNodeClick={handleNodeClick}
               />
             )}
           </div>

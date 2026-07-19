@@ -97,6 +97,16 @@ def _get_embed_fn():
     return _embed_fn
 
 
+def clear_embed_cache():
+    """清除 embedding 函数缓存，下次调用 _get_embed_fn 时会重新读取 .env 配置。
+    前端保存 Embedding 设置后调用此函数，使新配置立即生效。"""
+    global _embed_fn, _embed_is_semantic, _mem_vectors, _mem_chunks
+    _embed_fn = None
+    _embed_is_semantic = False
+    _mem_vectors = []
+    _mem_chunks = []
+
+
 # ── 简易 TF-IDF（纯 Python，零依赖）──────────────────────────────
 
 import re
@@ -200,7 +210,13 @@ def _get_chroma_collection(persist_path: str):
 
     try:
         import chromadb
-        _chroma_client = chromadb.PersistentClient(path=persist_path)
+        from chromadb.config import Settings as _ChromaSettings
+        # 禁用 ChromaDB 匿名 telemetry：避免后台 posthog 上报线程阻塞进程退出，
+        # 也去掉每次操作时的 "Failed to send telemetry event" 噪声
+        _chroma_client = chromadb.PersistentClient(
+            path=persist_path,
+            settings=_ChromaSettings(anonymized_telemetry=False),
+        )
         _chroma_collection = _chroma_client.get_or_create_collection(
             name="textbook_chunks",
             metadata={"hnsw:space": "cosine"}
@@ -297,16 +313,24 @@ def build_index(
     collection = _get_chroma_collection(persist_path) if persist_path else None
 
     if collection is not None:
-        # 用 ChromaDB + Sentence-Transformers
+        # 已有 collection 记录且 chunk 数一致 → 认为索引已就绪，跳过重建避免重复调 API
+        try:
+            existing_ids = collection.get()["ids"]
+        except Exception:
+            existing_ids = []
+        if existing_ids and len(existing_ids) == len(chunks):
+            print(f"[vector_store] ChromaDB 索引已存在（{len(existing_ids)} 个块），跳过重建")
+            return len(chunks)
+
+        # 需要重建：调 embedding API 编码所有 chunk
         embed_fn = _get_embed_fn()
         embeddings = embed_fn([c["content"] for c in chunks])
         ids = [f"{source_name}_{i}" for i in range(len(chunks))]
         metadatas = [{"char_start": c["char_start"], "char_end": c["char_end"]} for c in chunks]
 
-        # 清除旧数据
-        existing = collection.get()["ids"]
-        if existing:
-            collection.delete(ids=existing)
+        # 清除旧数据（若数量不匹配才走到这里）
+        if existing_ids:
+            collection.delete(ids=existing_ids)
 
         collection.add(
             ids=ids,

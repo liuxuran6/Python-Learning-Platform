@@ -1,3 +1,11 @@
+import os
+
+# 禁用 ChromaDB / posthog telemetry（必须在 import 任何 chromadb 相关模块之前设置）
+# 否则 posthog 会起非守护后台线程，导致 Ctrl+C 无法退出
+os.environ["ANONYMIZED_TELEMETRY"] = "False"
+os.environ["POSTHOG_DISABLED"] = "True"
+os.environ["POSTHOG_ANONYMOUS_ID"] = "disabled"
+
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -55,12 +63,20 @@ async def lifespan(app: FastAPI):
             if not lp:
                 init_level_progress(db, student.id)
 
-        # 初始化 RAG 教材索引（D1）
+        # 初始化 RAG 教材索引（D1）— 后台运行，不阻塞启动
+        import threading
         try:
             from rag.retriever import initialize_textbook
-            initialize_textbook()
+            def _init_rag():
+                print("[Startup] RAG 教材索引后台构建中…（首次调 embedding API 约 1-2 分钟，之后缓存加速）")
+                try:
+                    count = initialize_textbook()
+                    print(f"[Startup] RAG 教材索引就绪: {count} chunks")
+                except Exception as e:
+                    print(f"[Startup] RAG 教材索引构建失败 (非致命): {e}")
+            threading.Thread(target=_init_rag, daemon=True).start()
         except Exception as e:
-            print(f"[Startup] RAG 教材索引初始化失败 (非致命): {e}")
+            print(f"[Startup] RAG 模块加载失败 (非致命): {e}")
     except Exception as e:
         print(f"[Startup] ERROR: {e}")
         import traceback

@@ -376,7 +376,10 @@ export default function HomePage() {
           <div className="mb-8 animate-slide-up" style={{ animationDelay: '200ms' }}>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-2xl font-bold text-[var(--text-default)]">知识星球</h2>
-              <button className="flex items-center gap-1 text-sm text-[var(--text-brand)] hover:underline">
+              <button
+                onClick={() => router.push('/graph')}
+                className="flex items-center gap-1 text-sm text-[var(--text-brand)] hover:underline"
+              >
                 查看全部 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -385,7 +388,24 @@ export default function HomePage() {
               {levelNodes.slice(0, 6).map((node, i) => (
                 <div
                   key={node.id}
-                  className="bg-white rounded-xl p-5 shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] transition-all duration-300 cursor-pointer"
+                  onClick={() => {
+                    if (node.status === 'locked') return;
+                    // 已通关 → 学阶段复习；进行中 → 按当前阶段跳
+                    if (node.status === 'completed') {
+                      router.push(`/level/learn?level=${node.id}`);
+                    } else if (node.status === 'learn') {
+                      router.push('/level/learn');
+                    } else if (node.status === 'practice') {
+                      router.push('/level/practice');
+                    } else if (node.status === 'boss') {
+                      router.push('/level/boss');
+                    }
+                  }}
+                  className={`bg-white rounded-xl p-5 shadow-[var(--shadow-sm)] transition-all duration-300 ${
+                    node.status === 'locked'
+                      ? 'opacity-60 cursor-not-allowed'
+                      : 'hover:shadow-[var(--shadow-md)] hover:-translate-y-0.5 cursor-pointer'
+                  }`}
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"

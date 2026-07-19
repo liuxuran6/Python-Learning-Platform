@@ -8,20 +8,21 @@
 
 ```
 .
-├── backend/               # FastAPI 后端（Python）
+├── backend/               # FastAPI 后端（Python 3.12）
 │   ├── agents/            #   6 个智能体（辅导员、出题官、规划师、推荐官、游戏主持人、画像官）
-│   ├── api/               #   HTTP 接口层
-│   ├── knowledge/         #   数据访问层（图谱、题库、视频库、画像）
+│   ├── api/               #   HTTP 接口层（含 SSE 流式聊天、周测评、错题本、知识图谱、设置等)
+│   ├── knowledge/         #   数据访问层（图谱 / 题库 / 视频库 / 画像 / 讲解）
 │   ├── rag/               #   RAG 教材语义检索（向量库 + embedding）
 │   ├── models/            #   数据库模型（SQLAlchemy + SQLite）
-│   ├── data_init/         #   数据初始化脚本（题库、讲解、视频导入）
-│   └── data/              #   SQLite 数据库 + Chroma 向量缓存（RAG）
+│   ├── data_init/         #   数据初始化脚本（题库、讲解、视频、知识图谱）
+│   └── data/              #   SQLite 数据库 + Chroma 向量缓存（已随仓库提供）
 ├── frontend/              # Next.js 前端（TypeScript + React）
 │   └── src/
 │       ├── app/           #   页面（地图、关卡、图谱、周测、错题本、报告、设置）
-│       ├── components/    #   通用组件（聊天框、侧边栏、知识图谱可视化）
+│       ├── components/    #   组件（聊天框、侧边栏、D3 知识图谱可视化）
+│       ├── lib/           #   API 客户端 + Markdown 渲染器
 │       └── workers/       #   Pyodide Web Worker（浏览器端运行 Python）
-├── 资料/                   # 教材 PDF（RAG 检索源）
+├── 资料/                   # 教材 PDF（RAG 检索源，已随仓库提供）
 ├── docker-compose.yml     # Docker 一键部署（Neo4j + Backend + Frontend + Nginx）
 ├── nginx.conf
 └── 方案.md                # 项目方案文档
@@ -31,26 +32,31 @@
 
 | 层 | 技术 |
 |---|---|
-| 后端框架 | Python + FastAPI |
+| 后端框架 | Python 3.12 + FastAPI |
 | 数据库 | SQLite（通过 SQLAlchemy ORM） |
-| 知识图谱 | Neo4j（生产）/ 内存字典（降级） |
+| 知识图谱 | Neo4j（推荐）/ 内存字典（降级） |
 | 智能体编排 | LangGraph（StateGraph + SqliteCheckpointer） |
+| 流式推送 | SSE (Server-Sent Events) 实时展示智能体思考过程 |
 | 向量检索 | ChromaDB / 内存向量索引（OpenAI 兼容 embedding） |
 | 大模型 | OpenAI 兼容协议（DeepSeek / 讯飞星火 / 火山方舟 等） |
 | 前端框架 | Next.js 16 + React 19 + TypeScript |
 | 代码编辑器 | Monaco Editor |
 | 在线 Python | Pyodide（浏览器端 WebAssembly，不用装 Python） |
-| 可视化 | D3.js（力导向图） |
+| 图谱可视化 | D3.js 力导向图 |
+| Markdown | react-markdown + remark-gfm |
 | 部署 | Docker Compose + Nginx |
 
 ## 系统亮点
 
-- **6 智能体协同**：辅导员（前台）+ 出题官/规划师/推荐官/游戏主持人/画像官（后台），多智能体对话时实时展示思考过程
-- **智慧知识图谱**：13 大知识点 + 49 子知识点，标注难度/类型/考频，前端 D3 力导向图可视化
-- **学→练→战三段式闯关**：学（视频+讲解）、练（出题+辅导）、战（Boss 代码挑战/选择题），通过后解锁下一关
-- **动态学习画像**：入学诊断 + 每周小测，画像自动更新，学习路径按薄弱点调整
-- **RAG 教材问答**：基于教材 PDF 的向量语义检索，自由提问即答（火山方舟 embedding）
-- **在线代码实操**：浏览器端 Pyodide 运行 Python，代码题 real 判定
+- **6 智能体协同**：辅导员（前台）+ 出题官/规划师/推荐官/游戏主持人/画像官（后台），SSE 流式**实时展示每一步智能体调度**（辅导员·意图识别 → 出题官·抽题 → 推荐官·配套视频…）
+- **智慧知识图谱**：13 大知识点 + 49 子知识点、48 条前后序 + 49 条横向关联 + 49 条包含关系，Neo4j 存储，前端 D3 力导向图交互（拖拽/缩放/**点击跳转到对应关卡**）
+- **学→练→战三段式闯关**：学（讲解+B 站视频卡片）、练（多题连做+讲解按钮）、战（Boss 代码题真实 testcase 判定 / 选择题正确率 ≥ 2/3 击败）
+- **已通关关卡复习模式**：点已 ✅ 的关卡进入复习页，"再练一次""再战 Boss" 不影响进度、不重复奖励
+- **动态学习画像**：入学诊断 + 每周小测更新画像（掌握度/学习风格/薄弱点），规划师自动为薄弱点插入隐藏强化关
+- **RAG 教材问答**：基于《Python 编程：从入门到实践》PDF 的 642 段向量索引，自由提问引用教材原文回答
+- **智能视频推荐**：LLM 从固定知识点列表分类问题主题，从 43 条 B 站视频库精准匹配
+- **在线代码实操**：浏览器端 Pyodide 运行 Python 代码，Boss 代码题按测试用例真实判定
+- **聊天窗交互按钮**：AI 出题时直接显示 A/B/C/D 可点按钮，不用打字提交答案
 
 ## 部署前你要准备
 
@@ -66,18 +72,14 @@
 
 ### 2) Embedding API Key（可选）
 
-用于 RAG 教材问答。不配不影响系统运行（自由问答降级为纯 LLM 回答，无教材检索）。
+用于 RAG 教材问答和知识点分类。不配不影响系统运行——自由问答会降级为纯 LLM 回答，视频推荐降级为按当前关卡推荐。
 
-推荐**火山方舟**的 `doubao-embedding-vision`（或因其他原因另外申请同类服务）。
+推荐**火山方舟**的 `doubao-embedding-vision`（Agent Plan 版本）。
 
-### 3) Neo4j（可选）
-
-Docker Compose 会自动启动 Neo4j 容器。不需要手动安装。
-
-### 4) Docker Desktop（推荐部署方式）
+### 3) Docker Desktop（推荐部署方式）
 
 - Windows：[下载 Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- 安装后可能需要配国内镜像源（Docker Engine 配置里加 `https://docker.m.daocloud.io` 等）
+- 网络问题时配国内镜像源（Docker Engine 配置里加 `https://docker.m.daocloud.io` 等）
 
 ---
 
@@ -100,41 +102,46 @@ docker exec a3-backend python -m data_init.build_kg --clear
 # 5. 打开浏览器
 #    前端：http://localhost
 #    Neo4j Browser：http://localhost:7474 (neo4j / password)
-#    后端文档：http://localhost:8000/docs
+#    后端 API 文档：http://localhost:8000/docs
 ```
 
-**停止服务**：`docker compose stop`（保留数据）  
+**停止服务**：`docker compose stop`（保留数据）
 **完全删除**：`docker compose down -v`（清数据）
 
 ---
 
 ## 方式二：本地开发运行
 
+**要求：Python 3.12**（不能用 3.13+，`tokenizers` 没 wheel）
+
 ### 后端
 
 ```bash
 cd backend
-python -m venv venv
+
+# 用 3.12 建 venv（Windows 上确保 py 命令能找到 3.12）
+py -3.12 -m venv venv
 # Windows: venv\Scripts\activate
 # macOS/Linux: source venv/bin/activate
+
 pip install -r requirements.txt
 
 # 配置密钥
-cp .env.example .env
+cp .env.example .env       # macOS/Linux
+# Windows: copy .env.example .env
 # 编辑 .env，填入 LLM_API_KEY（必须）和 EMBEDDING_API_KEY（可选）
 
-# 初始化数据库（仅首次）
-python -m data_init.seed_data    # 导入题库 + 讲解 + 视频 + 关卡模板
+# （可选）启用 Neo4j 知识图谱
+docker compose up -d neo4j                 # 需要 Docker Desktop 已启动
+# 在 .env 中设 GRAPH_BACKEND=neo4j
+python -m data_init.build_kg --clear       # 首次灌数据
 
-# 可选：启用 Neo4j（需要 Docker 启动 neo4j 服务）
-# docker compose up -d neo4j
-# 并在 .env 中设 GRAPH_BACKEND=neo4j
-# python -m data_init.build_kg --clear
-
-# 启动
+# 启动后端
 python main.py
 # 服务运行在 http://localhost:8000
 ```
+
+**数据库和 RAG 向量缓存已随仓库提供**（`backend/data/app.db`、`backend/data/chroma/`），不需要重新导入题库和构建 RAG 索引。
 
 ### 前端
 
@@ -145,7 +152,7 @@ npm run dev           # 开发模式
 # 打开 http://localhost:3000
 ```
 
-> **注意**：前后端都启动后，前端默认连接 `http://localhost:8000/api`。如果后端换了端口，在 [frontend/src/lib/api.ts](frontend/src/lib/api.ts) 第 1 行改 `API_BASE`。
+前端默认连 `http://localhost:8000/api`。如需修改，编辑 [frontend/src/lib/api.ts](frontend/src/lib/api.ts) 第 1 行。
 
 ---
 
@@ -155,82 +162,140 @@ npm run dev           # 开发模式
 |---|---|---|
 | `LLM_BASE_URL` | LLM 服务地址（OpenAI 兼容） | ✅ 是 |
 | `LLM_API_KEY` | LLM API Key | ✅ 是 |
-| `LLM_MODEL` | 模型名称 | 是（有默认值） |
+| `LLM_MODEL` | LLM 模型名称 | 是（有默认值） |
 | `EMBEDDING_BASE_URL` | Embedding 服务地址 | 否 |
-| `EMBEDDING_API_KEY` | Embedding API Key | 否（不配则降级为纯 LLM） |
+| `EMBEDDING_API_KEY` | Embedding API Key | 否（不配则降级） |
 | `EMBEDDING_MODEL` | Embedding 模型名称 | 否 |
-| `GRAPH_BACKEND` | 知识图谱后端：`dict`（内存）或 `neo4j`（图数据库） | 否（默认 dict） |
+| `EMBEDDING_DIM` | 向量维度（火山方舟 2048） | 否 |
+| `GRAPH_BACKEND` | 图谱后端：`dict`（内存）或 `neo4j`（图数据库） | 否（默认 dict） |
 | `NEO4J_URI` / `NEO4J_USER` / `NEO4J_PASSWORD` | Neo4j 连接信息 | 仅 `GRAPH_BACKEND=neo4j` 时需要 |
+
+**火山方舟 Agent Plan embedding 的正确地址**：
+```
+EMBEDDING_BASE_URL=https://ark.cn-beijing.volces.com/api/plan/v3
+EMBEDDING_MODEL=doubao-embedding-vision
+EMBEDDING_DIM=2048
+```
 
 ---
 
 ## 功能验收清单
 
-部署完成后，按以下顺序验收：
+部署完成后按以下顺序验收（配 LLM key 后所有功能都能测）：
 
-### 基础功能
-- [ ] 打开 http://localhost → 见到学习地图主页，有 17 个蛇形排列的关卡图标
-- [ ] 没有做诊断时顶部有"先做个 5 题小测"横幅 → 点进去答 5 题 → 提交 → 返回首页，看到第一关 unlocked
-- [ ] 点第一关图标 → 进入**学阶段**页，看到文字讲解 + 代码示例 + **B 站视频卡片**（粉色卡片带 📺 图标可点）
-- [ ] 点"开始练习" → 3 道选择题，选 A/B/C/D 按钮提交 → 查看解析
-- [ ] 点"挑战 Boss" → 进入 Boss 页（选择题展现"第 X/3 招"进度，正确率 ≥ 2/3 击败）
-- [ ] Boss 通过 → 返回首页，第一关变 ✅，第二关已解锁
+### 基础学习流程
+- [ ] 首页 → 学习地图 17 个关卡蛇形排列，"知识星球"板块展示前 6 关
+- [ ] 没做诊断时顶部有"先做个 5 题小测"横幅 → 答完 → 首页第一关变可点
+- [ ] 点第一关 → 学阶段：文字讲解 + 代码示例（复制按钮）+ B 站视频卡片（粉色卡片可点跳转）
+- [ ] 学阶段完成 → 练阶段：3-5 道选择题，A/B/C/D 按钮提交
+- [ ] 练阶段答错时点"AI 讲解"按钮 → 展开思维链讲解 + 视频推荐
+- [ ] 练阶段完成 → Boss 战："第 X/3 招"进度徽章，正确率 ≥ 2/3 击败
+- [ ] 部分知识点（循环基础/循环进阶/函数入门/列表与字典/字符串与切片）的 Boss 是**代码题**（Monaco 编辑器 + Pyodide 判定）
+- [ ] Boss 通过 → 首页第一关变 ✅，第二关解锁
+- [ ] 点已通关 ✅ 的关卡 → 进入**复习模式**（绿色 banner + "再练一次""再战 Boss" 按钮，不影响进度）
 
-### AI 智能体协同（聊天窗）
-- [ ] 首页右侧聊天框输入"给我出个题" → 展示 trace 折叠面板（辅导员·加载上下文 → 辅导员·意图识别 → …）
-- [ ] 聊天里出的题带有 **A/B/C/D 可点按钮**
-- [ ] 点按钮直接提交答案，得到反馈
+### AI 智能体协同（右侧聊天窗）
+- [ ] 输入"给我出个题" → 折叠面板展示 trace（辅导员·加载上下文 → 意图识别 → 出题官·抽题…）
+- [ ] AI 出的题带 **A/B/C/D 可点按钮**，选中后置灰 + 显示 ✓
+- [ ] 提问一般问题（如"什么是循环"）→ 走 RAG，回答里引用教材内容
+- [ ] 回答末尾附**相关 B 站视频卡片**（推荐官根据问题分类到知识点后匹配）
 
-### 知识图谱
-- [ ] 侧边栏 → 知识图谱 → 看到 **62 个节点 + 3 种颜色的边**（前后序灰色实线、横向相关紫色虚线、包含浅色粗线）
-- [ ] 大节点带粗字、子节点小字、悬停显示 tooltip（难度/类型/描述）
-- [ ] 拖拽节点可调整布局，滚轮缩放
+### 知识图谱（侧边栏）
+- [ ] 62 个节点 + 3 种颜色边：灰实线箭头（学习顺序）+ 紫虚线（横向关联）+ 浅色粗线（包含）
+- [ ] 大节点带粗字、子节点小字、悬停显示 tooltip
+- [ ] **点击节点** → 跳到对应关卡（未解锁给黄色提示）
+- [ ] 拖动节点、滚轮缩放
 
-### 其他页面
-- [ ] 侧边栏 → 学习报告 → 显示掌握度、徽章、本周 vs 上周对比
-- [ ] 侧边栏 → 周测评 → 答 5 题 → 提交后展开"周报"面板（得分、薄弱点、隐藏关卡）
-- [ ] 侧边栏 → 错题本 → 显示答错的题目，正确答案高亮，可按知识点筛选
-
-### RAG 教材问答
-- [ ] 聊天窗问一个超纲问题（如"Python 中列表和元组有什么区别"）
-  - 如果配了 Embedding Key → 回答基于教材内容，可能引用教材原话
-  - 如果没配 → 纯 LLM 回答
+### 周测评 / 错题本 / 报告
+- [ ] 周测评（画像超过 7 天）→ 顶部提示 → 答 5 题 → 展开"周报"面板
+- [ ] 错题本 → 答错过的题按知识点分类，可筛选
+- [ ] 学习报告 → 掌握度 / 徽章 / 本周 vs 上周对比
 
 ### 设置
-- [ ] 侧边栏 → 设置 → 能看到 LLM 配置（当前 base_url、model、key 掩码）
+- [ ] 侧边栏 → 设置 → 分开的 LLM 配置和 Embedding 配置
 - [ ] 修改 base_url / model / key 后点"保存配置" → 后端即时生效
-- [ ] 点"测试连接" → 展示延迟和回复
+- [ ] "测试连接"按钮显示延迟和示例响应
 
 ---
 
 ## 常见问题
 
-### Q：启动报 `node:child_process` 错误
-Docker 部署不会遇到。本地 `npm run dev` 遇到的话确认 `node_modules` 已安装，`next.config.ts` 里有 webpack IgnorePlugin 配置处理 pyodide 的 Node 引用。
+### Q1：后端启动报 `Client.__init__() got an unexpected keyword argument 'proxies'`
 
-### Q：学阶段页的视频卡片看不到
-确认后端已启动，`data/app.db` 里有 videos 表的数据（库内 43 条视频）。如果没有，运行 `python -m data_init.seed_data` 初始化。
+`openai` 库版本太旧，跟新版 `httpx` 不兼容。解决：
+```bash
+pip install --upgrade "openai>=1.55"
+```
 
-### Q：Boss 页的代码编辑器一直显示"Python 加载中"
-Pyodide 首次从 CDN 下载约 12MB 的 Python 运行时，需要 10-30 秒。加载完成后按钮从灰色变为可点击。如果一直不行，刷新页面。
+### Q2：Ctrl+C 停不掉后端，卡在 `Application shutdown complete`
 
-### Q：聊天 AI 没回复
-检查两处：
-1. `backend/.env` 里 `LLM_API_KEY` 是否已填非空值
-2. 后端终端是否有报错（通常是 key 无效或额度用完）
+ChromaDB 后台 telemetry 线程阻塞了进程退出。已在 `main.py` 顶部设置了禁用环境变量，如果依然卡住：
 
-### Q：怎么进入已完成关卡复习
-首页地图上**点已通关（✅）的关卡** → 学阶段页顶部出现绿色复习 banner，点"再练一次"或"再战 Boss"即可重新做题，不影响进度。
+**Windows**：新开 CMD 跑 `taskkill /F /IM python.exe`
+**Linux/Mac**：`pkill -9 -f "python main.py"`
 
-### Q：知识图谱只有一条线，不是网
-确认 Neo4j 容器是 healthy 的（`docker compose ps`），并已运行 `build_kg --clear` 初始化。如果还是线状，看 `backend/.env` 里 `GRAPH_BACKEND` 是否为 `neo4j`。
+或者直接关掉终端窗口。
+
+### Q3：`Failed to send telemetry event: capture() takes 1 positional argument but 3 were given`
+
+ChromaDB 内部依赖版本冲突产生的**无害日志**。不影响任何功能，可忽略。
+
+### Q4：启动时 RAG 建索引报 429（Rate Limit）
+
+Embedding API 短期速率限流。做法：
+- 等 5-10 分钟让配额恢复
+- 或临时把 `.env` 里 `EMBEDDING_API_KEY` 清空，降级 TF-IDF
+
+**注意**：`backend/data/chroma/` 里的 ChromaDB 数据是持久化的，只要建成一次，后续启动会自动跳过重建（打印 `ChromaDB 索引已存在（642 个块），跳过重建`）。
+
+### Q5：知识图谱只显示 13 个节点（一条链），不是 62 节点的网
+
+Neo4j 容器没跑，后端回退到 dict 后端了。启动 neo4j：
+```bash
+docker compose up -d neo4j
+docker exec a3-backend python -m data_init.build_kg --clear   # 首次要灌数据
+```
+然后**重启后端**（重启前端不用）。
+
+### Q6：Boss 页代码编辑器一直显示"Python 加载中"
+
+Pyodide 首次从 CDN 下载约 12MB 的 Python 运行时，需要 10-30 秒。加载完成后按钮可用。一直不行则刷新页面。
+
+### Q7：聊天 AI 没回复 / 只有本地兜底回复
+
+- 检查 `backend/.env` 里 `LLM_API_KEY` 是否有效
+- 后端启动日志有没有 `SparkClient 创建 OpenAI 客户端失败，进入开发模式` 字样
+- 打开 http://localhost:8000/api/health 确认后端还活着
+
+### Q8：本地开发 Python 3.13+ 装 chromadb 失败
+
+`tokenizers` 官方 wheel 只支持到 Python 3.13，3.13+ 需要从源码编译。推荐**用 Python 3.12**：
+```bash
+py -3.12 -m venv venv
+```
+
+### Q9：Docker 拉镜像超慢或失败
+
+Docker Engine 配置国内镜像源：Docker Desktop → Settings → Docker Engine，在 JSON 里加：
+```json
+{
+  "registry-mirrors": ["https://docker.m.daocloud.io"]
+}
+```
+Apply & Restart 后重试。
+
+### Q10：教材 PDF 版权
+
+仓库里的两个 PDF（《Python 编程：从入门到实践》《流畅的 Python》）仅供**学习和答辩演示**使用，不用于任何商业目的。请尊重原作者版权。
 
 ---
 
 ## 开发者注意事项
 
-- `backend/.env` 已在 `.gitignore`，**不要提交到 Git**
-- `backend/data/app.db` 包含所有初始化数据（题库、教程、视频），**可以提交**以便别人开箱即用
-- `backend/data/chroma/mem_vectors.json`（28MB）是 RAG 向量缓存，提交与否取决于你
-- 数据库结构有变动时，删 `backend/data/app.db` 重新 `seed_data` 即可重建
-- Windows 下 Python 路径避免中文目录
+- `backend/.env` 已在 `.gitignore`，**不要提交真实 key 到 Git**
+- `backend/data/app.db` 和 `backend/data/chroma/` 已提交，供开箱即用
+- 修改数据库结构时删掉 `app.db` 重新跑 `python -m data_init.seed_data` 即可重建
+- 首次 embedding 建索引会调 API 65 次（642 chunks / 每批 10）耗时约 1-2 分钟，建成后 `chroma/` 目录持久化保存
+- Windows 下 Python 路径避免中文目录（部分老包的 Path 处理不了）
+- 前端 dev 模式（`npm run dev`）支持热更新，改代码不用重启
+- 后端修改 Python 代码需要 Ctrl+C 后重新 `python main.py`

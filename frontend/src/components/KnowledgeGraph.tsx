@@ -38,6 +38,7 @@ interface KnowledgeGraphProps {
   containsEdges?: KpEdge[];     // CONTAINS 大→子
   width?: number;
   height?: number;
+  onNodeClick?: (node: KpNode) => void;   // 节点点击回调
 }
 
 // 按类型着色
@@ -73,6 +74,7 @@ export default function KnowledgeGraph({
   containsEdges = [],
   width = 1200,
   height = 800,
+  onNodeClick,
 }: KnowledgeGraphProps) {
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -164,7 +166,13 @@ export default function KnowledgeGraph({
       .selectAll('g')
       .data(simNodes)
       .join('g')
-      .style('cursor', 'grab')
+      .style('cursor', 'pointer')
+      .on('click', (event: any, d: any) => {
+        // 拖拽后触发的 click 会被 dragEnd 抑制，纯点击才走 onNodeClick
+        if (!event.defaultPrevented && onNodeClick) {
+          onNodeClick(d as KpNode);
+        }
+      })
       .call(
         d3drag<SVGGElement, any>()
           .on('start', (event: any, d: any) => {

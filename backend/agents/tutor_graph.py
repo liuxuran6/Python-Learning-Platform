@@ -680,23 +680,44 @@ def handle_free_question(state: TutorState) -> Dict[str, Any]:
         ]
         answer = client.chat(messages, temperature=0.7)
 
-    # 如果有当前关卡的 kp，追加相关 B 站视频推荐
-    if kp and answer:
-        emit_trace("推荐官", "🎥", "配套视频", f"从视频库找「{kp}」相关讲解")
+    # 用 LLM 从固定 kp 列表分类问题主题，再推荐视频。
+    # 这样保证视频跟"问题本身"相关，而不是跟"当前关卡"相关。
+    if answer:
+        classified_kp = kp  # 默认回退到当前关卡 kp
         try:
-            videos = agents["recommender"].recommend_videos(kp, count=2, student_id=student_id)
-            if videos:
-                answer += "\n\n---\n\n🎥 **相关视频推荐**（来自 B 站教学视频库）：\n"
-                for i, v in enumerate(videos[:2], 1):
-                    title = v.get('title', '')
-                    duration = v.get('duration', '')
-                    url = v.get('url', '')
-                    if url:
-                        answer += f"{i}. [{title}]({url}) · {duration}\n"
-                    else:
-                        answer += f"{i}. {title} · {duration}\n"
-        except Exception as e:
-            print(f"[free_question] 视频推荐失败: {e}")
+            from knowledge.graph import KNOWNLEDGE_GRAPH
+            all_kps = list(KNOWNLEDGE_GRAPH.keys())
+            classify_prompt = f"""从以下 Python 知识点列表中，选出**用户问题**最相关的一个（只回复知识点名称，不要其他文字）。
+知识点列表：{', '.join(all_kps)}
+
+如果问题不属于任何知识点或过于宽泛，回复"无"。"""
+            emit_trace("推荐官", "🎯", "定位问题知识点", "从固定知识点列表中选出问题的主题")
+            cls_msgs = [
+                {"role": "system", "content": classify_prompt},
+                {"role": "user", "content": message},
+            ]
+            llm_kp = client.chat(cls_msgs, temperature=0.1).strip()
+            if llm_kp in all_kps:
+                classified_kp = llm_kp
+        except Exception:
+            pass
+
+        if classified_kp:
+            emit_trace("推荐官", "🎥", "配套视频", f"从视频库找「{classified_kp}」相关讲解")
+            try:
+                videos = agents["recommender"].recommend_videos(classified_kp, count=2, student_id=student_id)
+                if videos:
+                    answer += "\n\n---\n\n🎥 **相关视频推荐**（来自 B 站教学视频库）：\n"
+                    for i, v in enumerate(videos[:2], 1):
+                        title = v.get('title', '')
+                        duration = v.get('duration', '')
+                        url = v.get('url', '')
+                        if url:
+                            answer += f"{i}. [{title}]({url}) · {duration}\n"
+                        else:
+                            answer += f"{i}. {title} · {duration}\n"
+            except Exception as e:
+                print(f"[free_question] 视频推荐失败: {e}")
 
     return {"response": answer or "（无法生成回答，请稍后重试）"}
 
@@ -952,8 +973,11 @@ def save_record(state: TutorState) -> Dict[str, Any]:
     phase = state.get("phase")
     kp = state.get("kp")
 
+    # 透传一个 state 字段满足 LangGraph 严格模式（0.2.x 之后 node 返回空 dict 会报错）
+    _pass = {"intent": intent}
+
     if intent in ["答题"]:
-        return {}
+        return _pass
 
     record = StudyRecord(
         student_id=student_id,
@@ -967,7 +991,7 @@ def save_record(state: TutorState) -> Dict[str, Any]:
     db.add(record)
     db.commit()
 
-    return {}
+    return _pass
 
 
 def route_by_intent(state: TutorState) -> str:

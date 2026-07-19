@@ -535,11 +535,11 @@ function BossPageInner() {
               </div>
 
               <div className="bg-white rounded-xl p-4 mb-4">
-                <h3 className="text-lg font-bold text-[var(--text-default)] mb-2 flex items-center gap-2">
-                  <span className="text-2xl">⚔️</span>
-                  {challenge.title}
+                <h3 className="text-lg font-bold text-[var(--text-default)] mb-2 flex items-start gap-2">
+                  <span className="text-2xl flex-shrink-0 leading-tight">⚔️</span>
+                  <span className="whitespace-pre-wrap break-words flex-1">{challenge.title}</span>
                 </h3>
-                <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
+                <p className="text-[var(--text-secondary)] text-sm leading-relaxed whitespace-pre-wrap">
                   {challenge.description}
                 </p>
               </div>
