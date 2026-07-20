@@ -672,8 +672,12 @@ def handle_free_question(state: TutorState) -> Dict[str, Any]:
             emit_trace("RAG 引擎", "⚠", "教材无匹配", "回退到纯 LLM 回答")
         emit_trace("辅导员", "💬", "组织回答", "结合教材内容生成完整回答")
         answer = rag_answer(client, message)
-    except Exception:
-        emit_trace("辅导员", "⚠", "RAG 不可用", "改用纯 LLM 回答")
+    except Exception as rag_err:
+        # 打印真实异常到后端日志，方便排查
+        import traceback
+        print(f"[free_question] RAG 失败，回退到纯 LLM: {type(rag_err).__name__}: {rag_err}")
+        traceback.print_exc()
+        emit_trace("辅导员", "⚠", "RAG 不可用", f"改用纯 LLM 回答（{type(rag_err).__name__}）")
         messages = [
             {"role": "system", "content": "你是一位亲切友好的Python编程辅导员，擅长回答学生的编程问题。回答要清晰易懂，适合初学者，多举例子。如果涉及代码，给出可运行的示例。语气要鼓励积极。"},
             {"role": "user", "content": message}

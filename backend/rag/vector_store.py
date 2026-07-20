@@ -53,7 +53,8 @@ def _make_remote_embed_fn():
                         raise
                     time.sleep(2 ** attempt)  # 1,2,4,8,16s
             # 批次间节流，控制在 ~1 QPS 以内
-            time.sleep(1.0)
+            # 批次间节流，保守设为 3 秒避免高频触发限流
+            time.sleep(3.0)
         return out
 
     return _embed
